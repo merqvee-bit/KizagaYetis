@@ -1,0 +1,5 @@
+{
+    "name": "Oyun",
+    "references": ["Unity.TextMeshPro", "UnityEngine.UI"],
+    "autoReferenced": true
+}

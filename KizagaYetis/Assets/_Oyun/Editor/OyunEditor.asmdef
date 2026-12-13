@@ -1,0 +1,6 @@
+{
+    "name": "OyunEditor",
+    "references": ["Oyun", "Unity.TextMeshPro", "UnityEngine.UI"],
+    "includePlatforms": ["Editor"],
+    "autoReferenced": true
+}

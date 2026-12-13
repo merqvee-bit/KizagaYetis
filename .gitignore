@@ -1,0 +1,36 @@
+# Unity'nin kendi urettigi klasorler
+/KizagaYetis/[Ll]ibrary/
+/KizagaYetis/[Tt]emp/
+/KizagaYetis/[Oo]bj/
+/KizagaYetis/[Ll]ogs/
+/KizagaYetis/[Uu]ser[Ss]ettings/
+/KizagaYetis/[Mm]emoryCaptures/
+/KizagaYetis/[Rr]ecordings/
+
+# Build ciktilari ve teslim klasoru
+/KizagaYetis/[Bb]uild/
+/KizagaYetis/[Bb]uilds/
+/Builds/
+/*_Oyunlastirma_Final/
+
+# Kod editoru dosyalari
+.vs/
+.vscode/
+.idea/
+*.csproj
+*.sln
+*.slnx
+*.user
+*.pdb
+*.pdb.meta
+*.mdb
+*.mdb.meta
+
+# Diger
+sysinfo.txt
+crashlytics-build.properties
+*_BurstDebugInformation_DoNotShip/
+*_BackUpThisFolder_ButDontShipItWithYourGame/
+.DS_Store
+Thumbs.db
+Desktop.ini
