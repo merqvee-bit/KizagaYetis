@@ -1,0 +1,82 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &8635978633643668091
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1909500590053634095}
+  - component: {fileID: 5632439220717990005}
+  m_Layer: 0
+  m_Name: Boyama
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1909500590053634095
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8635978633643668091}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5632439220717990005
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8635978633643668091}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6a9895dfd03aced46822a8928cae195f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Oyun::BoyamaGorevi
+  baslik: Boyama
+  ipucu: "Bas\u0131l\u0131 tut, f\u0131r\xE7ay\u0131 gezdir!"
+  tamPuan: 300
+  cizimler:
+  - ad: Firca
+    resim: {fileID: 21300000, guid: 816fb40a53a0dab4598880d43e60c4aa, type: 3}
+    yeriVar: 1
+    yer: {x: 128, y: 35}
+    boyut: {x: 128, y: 150}
+  - ad: RoketBos
+    resim: {fileID: 21300000, guid: ee35fbce613f46f4886f3c778f966a8c, type: 3}
+    yeriVar: 1
+    yer: {x: 1, y: 20}
+    boyut: {x: 250, y: 394}
+  - ad: RoketBoyali
+    resim: {fileID: 21300000, guid: 1f08d91961a7ffd4a90fde27cf9c82d4, type: 3}
+    yeriVar: 1
+    yer: {x: 1, y: 20}
+    boyut: {x: 250, y: 394}
+  - ad: Sus
+    resim: {fileID: 21300000, guid: 3d7f190762924e0408a5f07c799a66ce, type: 3}
+    yeriVar: 1
+    yer: {x: -105.5, y: -108}
+    boyut: {x: 619, y: 208}
+  - ad: IlerlemeCubugu
+    resim: {fileID: 21300000, guid: d401a231e21ab1a438589d2eee9a3813, type: 3}
+    yeriVar: 0
+    yer: {x: 0, y: 0}
+    boyut: {x: 0, y: 0}
+  sekiller:
+    kare: {fileID: 21300000, guid: 57029ef3286e22e429861dd703c2cd92, type: 3}
+    daire: {fileID: 21300000, guid: 7931587ea8a6042449cf3bbba6190607, type: 3}
+    kutu: {fileID: 21300000, guid: 8c8c5bb4378cfb14cbd9674458e346dd, type: 3}
+    font: {fileID: 11400000, guid: 7e9fa97d861cf3945a8b601ccdab00ae, type: 2}
+  fircaYaricapi: 26
+  hedefOran: 0.9

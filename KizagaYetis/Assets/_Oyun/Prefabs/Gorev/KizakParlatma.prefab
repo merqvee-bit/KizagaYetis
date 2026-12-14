@@ -1,0 +1,83 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &1475671873758552226
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8226812176347099466}
+  - component: {fileID: 8945047749421736543}
+  m_Layer: 0
+  m_Name: KizakParlatma
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8226812176347099466
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1475671873758552226}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8945047749421736543
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1475671873758552226}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ae27999de7f5e6542a62333c6b132fd0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Oyun::KizakParlatmaGorevi
+  baslik: "K\u0131zak parlatma"
+  ipucu: Lekeleri ileri geri ov!
+  tamPuan: 300
+  cizimler:
+  - ad: Bez
+    resim: {fileID: 21300000, guid: 38dbd7ebc76f268468d6a2c401eb1d02, type: 3}
+    yeriVar: 1
+    yer: {x: 22.5, y: -70}
+    boyut: {x: 145, y: 102}
+  - ad: Kizak
+    resim: {fileID: 21300000, guid: 1d72c6e86ecf10145a4f212b04b20cf1, type: 3}
+    yeriVar: 1
+    yer: {x: 18, y: -4}
+    boyut: {x: 636, y: 390}
+  - ad: Leke
+    resim: {fileID: 21300000, guid: 84d0c99dc7cd1574bbfa6de3707aebc6, type: 3}
+    yeriVar: 1
+    yer: {x: 140, y: -76}
+    boyut: {x: 132, y: 60}
+  - ad: Sus
+    resim: {fileID: 21300000, guid: d314ecdaa8d444b49a980e07a17b8a3b, type: 3}
+    yeriVar: 1
+    yer: {x: 10, y: -214}
+    boyut: {x: 668, y: 36}
+  - ad: IlerlemeCubugu
+    resim: {fileID: 21300000, guid: d401a231e21ab1a438589d2eee9a3813, type: 3}
+    yeriVar: 0
+    yer: {x: 0, y: 0}
+    boyut: {x: 0, y: 0}
+  sekiller:
+    kare: {fileID: 21300000, guid: 57029ef3286e22e429861dd703c2cd92, type: 3}
+    daire: {fileID: 21300000, guid: 7931587ea8a6042449cf3bbba6190607, type: 3}
+    kutu: {fileID: 21300000, guid: 8c8c5bb4378cfb14cbd9674458e346dd, type: 3}
+    font: {fileID: 11400000, guid: 7e9fa97d861cf3945a8b601ccdab00ae, type: 2}
+  lekeSayisi: 5
+  ovmaYolu: 1100
+  bezPayi: 22

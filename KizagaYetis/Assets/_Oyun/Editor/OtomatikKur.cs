@@ -5,7 +5,7 @@ using UnityEditor.TestTools.TestRunner.Api;
 using UnityEngine;
 
 // Geliştirme aracı (oyuna girmez). Proje klasöründe şu dosyalar varsa derlemeden sonra çalışır, yoksa hiçbir şey yapmaz:
-//   Temp/SahneKurIstegi.txt -> Bolum1 sahnesini kurar, Logs/Goruntu/ altına ekran görüntüsü alır.
+//   Temp/SahneKurIstegi.txt -> sahneleri kurar, Logs/Goruntu/ altına ekran görüntüsü alır.
 //   Temp/TestIstegi.txt     -> otomatik testleri çalıştırır, sonucu Logs/TestSonucu.txt dosyasına yazar.
 // Editör açıkken sahne kurma, test ve build işlerini elle tıklamadan yaptırmak için var.
 [InitializeOnLoad]
@@ -69,17 +69,7 @@ public static class OtomatikKur
         try
         {
             SahneKurucu.Kur();
-            // Oyunda Awake'in gizlediği parçaları görüntü için gizle, sonra geri aç.
-            GameObject sonuc = GameObject.Find("SonucPaneli");
-            GameObject perde = GameObject.Find("DuraklatmaPaneli");
-            GameObject yakalandin = GameObject.Find("Yakalandin");
-            sonuc.SetActive(false); perde.SetActive(false); yakalandin.SetActive(false);
-            Goruntu("kurulum_1_oyun");
-            perde.SetActive(true);
-            Goruntu("kurulum_2_duraklatildi");
-            perde.SetActive(false); sonuc.SetActive(true);
-            Goruntu("kurulum_3_sonuc");
-            perde.SetActive(true); yakalandin.SetActive(true);
+            Goruntu("kurulum_sahne"); // Play'e basmadan görünen hâli
             Debug.Log("OTOMATIK_KUR_BITTI");
         }
         catch (System.Exception hata)
@@ -91,13 +81,14 @@ public static class OtomatikKur
     private static void Goruntu(string ad)
     {
         Camera kamera = Camera.main;
-        var hedef = new RenderTexture(1080, 1080, 24);
+        var hedef = new RenderTexture(1920, 1080, 24);
+        kamera.rect = new Rect(0f, 0f, 1f, 1f);
         kamera.targetTexture = hedef;
         Canvas.ForceUpdateCanvases();
         kamera.Render();
         RenderTexture.active = hedef;
-        var doku = new Texture2D(1080, 1080, TextureFormat.RGB24, false);
-        doku.ReadPixels(new Rect(0, 0, 1080, 1080), 0, 0);
+        var doku = new Texture2D(1920, 1080, TextureFormat.RGB24, false);
+        doku.ReadPixels(new Rect(0, 0, 1920, 1080), 0, 0);
         RenderTexture.active = null;
         kamera.targetTexture = null;
         Directory.CreateDirectory("Logs/Goruntu");

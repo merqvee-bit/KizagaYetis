@@ -1,0 +1,102 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &1082866898754754768
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1103081545791932876}
+  - component: {fileID: 8676993005939822639}
+  m_Layer: 0
+  m_Name: Ksilofon
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1103081545791932876
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1082866898754754768}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8676993005939822639
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1082866898754754768}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9d848065c4413c64e8df9d263d6d5dd9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Oyun::KsilofonGorevi
+  baslik: Ksilofon
+  ipucu: "G\xF6sterilen s\u0131rayla \xE7al!"
+  tamPuan: 300
+  cizimler:
+  - ad: Cubuk1
+    resim: {fileID: 21300000, guid: cb65899a27826954790cabba5b31a7dd, type: 3}
+    yeriVar: 1
+    yer: {x: -208.5, y: -38}
+    boyut: {x: 121, y: 338}
+  - ad: Cubuk2
+    resim: {fileID: 21300000, guid: 5dd8b7b683dac3a41ad54d1a5c4a2768, type: 3}
+    yeriVar: 1
+    yer: {x: -68.5, y: -38}
+    boyut: {x: 121, y: 302}
+  - ad: Cubuk3
+    resim: {fileID: 21300000, guid: 8ccc7d01114da9c4b95fd4ac8176e54d, type: 3}
+    yeriVar: 1
+    yer: {x: 71.5, y: -38}
+    boyut: {x: 121, y: 262}
+  - ad: Cubuk4
+    resim: {fileID: 21300000, guid: 78d43c66174f5e8459d51c62a3966756, type: 3}
+    yeriVar: 1
+    yer: {x: 211.5, y: -38}
+    boyut: {x: 121, y: 222}
+  - ad: Govde
+    resim: {fileID: 21300000, guid: 2ae02de25221ca242a2bf96ca85bb25e, type: 3}
+    yeriVar: 1
+    yer: {x: 1.5, y: -39}
+    boyut: {x: 581, y: 290}
+  - ad: NotaSeridi
+    resim: {fileID: 21300000, guid: f257cb9788e98074c800ae6195b3195a, type: 3}
+    yeriVar: 1
+    yer: {x: 1.5, y: 187.5}
+    boyut: {x: 293, y: 81}
+  - ad: Sus
+    resim: {fileID: 21300000, guid: 4383289350fd6d04bad2bebc3af52a25, type: 3}
+    yeriVar: 1
+    yer: {x: -32, y: -27.5}
+    boyut: {x: 672, y: 405}
+  - ad: Tokmak
+    resim: {fileID: 21300000, guid: 5f036d2156166d44faa503931a6810dc, type: 3}
+    yeriVar: 1
+    yer: {x: -245, y: -89}
+    boyut: {x: 168, y: 200}
+  - ad: IlerlemeCubugu
+    resim: {fileID: 21300000, guid: d401a231e21ab1a438589d2eee9a3813, type: 3}
+    yeriVar: 0
+    yer: {x: 0, y: 0}
+    boyut: {x: 0, y: 0}
+  sekiller:
+    kare: {fileID: 21300000, guid: 57029ef3286e22e429861dd703c2cd92, type: 3}
+    daire: {fileID: 21300000, guid: 7931587ea8a6042449cf3bbba6190607, type: 3}
+    kutu: {fileID: 21300000, guid: 8c8c5bb4378cfb14cbd9674458e346dd, type: 3}
+    font: {fileID: 11400000, guid: 7e9fa97d861cf3945a8b601ccdab00ae, type: 2}
+  notaSayilari: 020000000300000004000000
+  gostermeAraligi: 0.5
