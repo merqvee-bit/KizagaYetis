@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 525 615" width="525" height="615">
+<g id="NoelBaba_yeni" transform="scale(.75)" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+  <g id="Govde">
+    <path id="govde" d="M215 800C195 700 230 610 350 610C470 610 505 700 485 800Z" fill="#FF4A5E" stroke="#B01F3C"/>
+    <rect id="kurkSerit" x="330" y="612" width="40" height="188" fill="#FFF" stroke="#8D8FC4"/>
+    <rect id="kemer" x="204" y="728" width="292" height="44" rx="10" fill="#6A3350" stroke="#3F1C30"/>
+    <rect id="toka" x="318" y="720" width="64" height="60" rx="12" fill="#FFD93F" stroke="#C07A0C"/>
+    <rect id="tokaIc" x="336" y="737" width="28" height="26" rx="5" fill="#6A3350"/>
+  </g>
+  <g id="KolSol">
+    <path id="kolSol" d="M238 616C180 618 118 660 112 716C108 754 138 784 178 784L222 784L222 732C238 716 256 696 260 668C262 646 254 626 238 616Z" fill="#FF4A5E" stroke="#B01F3C"/>
+    <ellipse id="basparmakSol" cx="278" cy="729" rx="13" ry="18" fill="#37B394" stroke="#1B7A58" transform="rotate(15 278 729)"/>
+    <ellipse id="eldivenSol" cx="272" cy="757" rx="36" ry="28" fill="#37B394" stroke="#1B7A58"/>
+    <rect id="mansetSol" x="208" y="724" width="32" height="66" rx="14" fill="#FFF" stroke="#8D8FC4"/>
+  </g>
+  <g id="KolSag">
+    <path id="kolSag" d="M462 616C520 618 582 660 588 716C592 754 562 784 522 784L478 784L478 732C462 716 444 696 440 668C438 646 446 626 462 616Z" fill="#FF4A5E" stroke="#B01F3C"/>
+    <ellipse id="basparmakSag" cx="422" cy="729" rx="13" ry="18" fill="#37B394" stroke="#1B7A58" transform="rotate(-15 422 729)"/>
+    <ellipse id="eldivenSag" cx="428" cy="757" rx="36" ry="28" fill="#37B394" stroke="#1B7A58"/>
+    <rect id="mansetSag" x="460" y="724" width="32" height="66" rx="14" fill="#FFF" stroke="#8D8FC4"/>
+  </g>
+  <g id="Kafa">
+    <ellipse id="yuz" cx="350" cy="370" rx="215" ry="130" fill="#FFCDA8" stroke="#C0603C"/>
+    <g id="Sakal">
+      <path id="sakal" d="M128 380C95 420 100 480 135 505C120 550 160 600 205 590C225 640 300 660 350 625C400 660 475 640 495 590C540 600 580 550 565 505C600 480 605 420 572 380C560 430 520 455 470 448C440 440 400 445 350 462C300 445 260 440 230 448C180 455 140 430 128 380Z" fill="#FFF" stroke="#8D8FC4"/>
+      <path id="sakalCizgi1" d="M196 524C211 549 241 556 264 544" fill="none" stroke="#C4C8EC" stroke-width="8"/>
+      <path id="sakalCizgi2" d="M424 580C449 587 479 575 492 553" fill="none" stroke="#C4C8EC" stroke-width="8"/>
+      <path id="sakalCizgi3" d="M326 596C341 606 361 604 374 594" fill="none" stroke="#C4C8EC" stroke-width="8"/>
+      <path id="agiz" d="M334 512C342 504 358 504 366 512" fill="none" stroke="#6B2A22" stroke-width="7"/>
+    </g>
+    <g id="Bere">
+      <path id="bereUcu" d="M470 95C560 110 618 190 622 290L584 296C578 240 556 205 515 185Z" fill="#DB2A48" stroke="#B01F3C"/>
+      <path id="bere" d="M148 245C140 120 240 48 350 48C460 48 552 120 552 245Z" fill="#FF4A5E" stroke="#B01F3C"/>
+      <path id="bereParlama" d="M200 170C215 125 250 95 290 82" fill="none" stroke="#FFB0B8" stroke-width="16"/>
+      <path id="bereKurk" d="M130 250C120 225 135 205 160 208C280 170 420 170 540 208C565 205 580 225 570 250C562 275 540 280 520 272C420 240 280 240 180 272C160 280 138 275 130 250Z" fill="#FFF" stroke="#8D8FC4"/>
+      <circle id="ponpon" cx="606" cy="312" r="32" fill="#FFF" stroke="#8D8FC4"/>
+    </g>
+    <ellipse id="yanakSol" cx="188" cy="428" rx="24" ry="14" fill="#FF8E86"/>
+    <ellipse id="yanakSag" cx="512" cy="428" rx="24" ry="14" fill="#FF8E86"/>
+    <g id="GozSol">
+      <circle id="gozAkiSol" cx="262" cy="350" r="62" fill="#FFF" stroke="#6B2A22" stroke-width="5"/>
+      <circle id="irisSol" cx="242" cy="374" r="20" fill="#3F7FC2"/>
+      <circle id="bebekSol" cx="240" cy="376" r="11" fill="#1E2A4A"/>
+      <circle id="parlamaSol" cx="235" cy="370" r="5" fill="#FFF"/>
+      <path id="gozKapagi" d="M203.7 328.8A62 62 0 0 1 323.1 360.8Z" fill="#F5B48A"/>
+      <path id="kapakCizgisi" d="M203.7 328.8L323.1 360.8" fill="none" stroke="#6B2A22" stroke-width="8"/>
+    </g>
+    <g id="GozSag">
+      <circle id="gozAkiSag" cx="438" cy="350" r="62" fill="#FFF" stroke="#6B2A22" stroke-width="5"/>
+      <circle id="irisSag" cx="420" cy="366" r="22" fill="#3F7FC2"/>
+      <circle id="bebekSag" cx="418" cy="368" r="12" fill="#1E2A4A"/>
+      <circle id="parlamaSag" cx="412" cy="361" r="6" fill="#FFF"/>
+    </g>
+    <path id="kasSol" d="M196 300C226 280 286 288 318 314C322 324 312 330 302 326C272 308 232 304 206 314C194 316 188 308 196 300Z" fill="#FFF" stroke="#8D8FC4"/>
+    <path id="kasSag" d="M384 268C412 240 468 240 498 268C504 278 494 286 484 280C460 264 424 264 400 282C388 286 378 278 384 268Z" fill="#FFF" stroke="#8D8FC4"/>
+    <path id="biyik" d="M350 440C310 420 250 433 228 478C268 498 325 486 350 456C375 486 432 498 472 478C450 433 390 420 350 440Z" fill="#FFF" stroke="#8D8FC4"/>
+    <g id="Burun">
+      <ellipse id="burun" cx="350" cy="420" rx="36" ry="30" fill="#FF8090" stroke="#C23A55"/>
+      <ellipse id="burunParlama" cx="338" cy="409" rx="11" ry="7" fill="#FFDDE1"/>
+    </g>
+  </g>
+</g>
+</svg>

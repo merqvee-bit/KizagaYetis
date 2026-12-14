@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 520" width="320" height="520">
+<!-- Yilbasi agaci. Arka plan esyasi: dis cizgi yok. -->
+<g id="YilbasiAgaci" stroke-linejoin="round" stroke-linecap="round">
+  <g id="Saksi">
+    <rect id="govdeAgac" x="146" y="420" width="28" height="46" fill="#A8683A"/>
+    <path id="saksi" d="M112 462L208 462L198 514L122 514Z" fill="#F0624F"/>
+    <path id="saksiGolge" d="M176 462L208 462L198 514L170 514Z" fill="#D94F40"/>
+    <rect id="saksiAgiz" x="106" y="452" width="108" height="18" rx="9" fill="#FF8A73"/>
+  </g>
+  <g id="Dallar">
+    <path id="kat4" d="M160 270C140 318 78 376 24 416C44 432 70 426 84 414C98 432 136 436 160 420C184 436 222 432 236 414C250 426 276 432 296 416C242 376 180 318 160 270Z" fill="#2E9E5B"/>
+    <path id="kat3Golge" transform="translate(0 14)" d="M160 180C142 226 90 280 46 318C64 332 86 326 98 316C110 332 140 334 160 320C180 334 210 332 222 316C234 326 256 332 274 318C230 280 178 226 160 180Z" fill="#23864B"/>
+    <path id="kat3" d="M160 180C142 226 90 280 46 318C64 332 86 326 98 316C110 332 140 334 160 320C180 334 210 332 222 316C234 326 256 332 274 318C230 280 178 226 160 180Z" fill="#38AE66"/>
+    <path id="kat2Golge" transform="translate(0 14)" d="M160 100C146 140 104 190 70 224C86 236 104 230 114 222C124 236 146 238 160 226C174 238 196 236 206 222C216 230 234 236 250 224C216 190 174 140 160 100Z" fill="#2B9455"/>
+    <path id="kat2" d="M160 100C146 140 104 190 70 224C86 236 104 230 114 222C124 236 146 238 160 226C174 238 196 236 206 222C216 230 234 236 250 224C216 190 174 140 160 100Z" fill="#43BD72"/>
+    <path id="kat1Golge" transform="translate(0 12)" d="M160 40C150 70 120 110 96 138C110 146 124 142 132 136C140 146 152 148 160 140C168 148 180 146 188 136C196 142 210 146 224 138C200 110 170 70 160 40Z" fill="#35A862"/>
+    <path id="kat1" d="M160 40C150 70 120 110 96 138C110 146 124 142 132 136C140 146 152 148 160 140C168 148 180 146 188 136C196 142 210 146 224 138C200 110 170 70 160 40Z" fill="#4FCB7E"/>
+  </g>
+  <g id="Susler">
+    <path id="zincir2" d="M92 204C120 216 150 200 176 208C196 214 214 212 232 206" fill="none" stroke="#FFF4D6" stroke-width="5"/>
+    <path id="zincir3" d="M72 300C108 314 140 292 172 302C200 310 232 312 252 302" fill="none" stroke="#FFF4D6" stroke-width="5"/>
+    <path id="zincir4" d="M52 396C96 412 130 386 166 398C200 408 240 410 270 398" fill="none" stroke="#FFF4D6" stroke-width="5"/>
+    <circle id="top01" cx="146" cy="112" r="8" fill="#FF4A5E"/>
+    <circle id="top02" cx="180" cy="124" r="8" fill="#FFD93F"/>
+    <circle id="top03" cx="118" cy="190" r="9" fill="#5566C8"/>
+    <circle id="top04" cx="166" cy="182" r="9" fill="#FF4A5E"/>
+    <circle id="top05" cx="208" cy="196" r="9" fill="#FFD93F"/>
+    <circle id="top06" cx="94" cy="282" r="10" fill="#FFD93F"/>
+    <circle id="top07" cx="150" cy="274" r="10" fill="#5566C8"/>
+    <circle id="top08" cx="202" cy="284" r="10" fill="#FF4A5E"/>
+    <circle id="top09" cx="70" cy="378" r="11" fill="#FF4A5E"/>
+    <circle id="top10" cx="122" cy="366" r="11" fill="#FFD93F"/>
+    <circle id="top11" cx="176" cy="376" r="11" fill="#5566C8"/>
+    <circle id="top12" cx="230" cy="372" r="11" fill="#FF4A5E"/>
+    <circle id="parlama01" cx="143" cy="109" r="2.5" fill="#FFF"/>
+    <circle id="parlama02" cx="177" cy="121" r="2.5" fill="#FFF"/>
+    <circle id="parlama03" cx="115" cy="187" r="3" fill="#FFF"/>
+    <circle id="parlama04" cx="163" cy="179" r="3" fill="#FFF"/>
+    <circle id="parlama05" cx="205" cy="193" r="3" fill="#FFF"/>
+    <circle id="parlama06" cx="91" cy="279" r="3" fill="#FFF"/>
+    <circle id="parlama07" cx="147" cy="271" r="3" fill="#FFF"/>
+    <circle id="parlama08" cx="199" cy="281" r="3" fill="#FFF"/>
+    <circle id="parlama09" cx="66" cy="374" r="3.5" fill="#FFF"/>
+    <circle id="parlama10" cx="118" cy="362" r="3.5" fill="#FFF"/>
+    <circle id="parlama11" cx="172" cy="372" r="3.5" fill="#FFF"/>
+    <circle id="parlama12" cx="226" cy="368" r="3.5" fill="#FFF"/>
+  </g>
+  <g id="Yildiz">
+    <path id="yildiz" d="M160 4L167.6 23.5L188.5 24.7L172.4 38L177.6 58.3L160 47L142.4 58.3L147.6 38L131.5 24.7L152.4 23.5Z" fill="#FFD93F" stroke="#FFD93F" stroke-width="6"/>
+    <circle id="yildizOrta" cx="160" cy="33" r="8" fill="#FFF1A8"/>
+  </g>
+</g>
+</svg>

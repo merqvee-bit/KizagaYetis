@@ -1,0 +1,277 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 5400 2100" width="5400" height="2100"><defs>
+<clipPath id="roketKirp"><path d="M500 335C566 400 588 520 572 672L428 672C412 520 434 400 500 335Z"/></clipPath>
+<g id="tekerlek" stroke="#A81E45" stroke-width="6"><circle r="52" fill="#FF5C7A"/><circle r="28" fill="#FFF6DF"/><circle r="9" fill="#A81E45" stroke="none"/><path d="M-36 -20C-31 -32 -21 -39 -10 -41" stroke="#FFC6D0" stroke-width="10" fill="none" stroke-linecap="round"/></g>
+<g id="kamyon" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M580 700L905 700C918 700 925 708 925 720L925 835L580 835Z" fill="#FFD93F" stroke="#C07A0C"/><path d="M583 800L922 800L922 832L583 832Z" fill="#F7AE2C"/><path d="M605 724L770 724" stroke="#FFF6C6" stroke-width="15" fill="none"/>
+  <path d="M470 835L470 770C470 730 500 690 540 690L590 690L590 835Z" fill="#55BDF7" stroke="#2468B0"/><path d="M490 772C494 738 515 712 545 712L568 712L568 772Z" fill="#E6F8FF" stroke="#2468B0"/><path d="M503 760C507 744 517 732 529 728" stroke="#FFF" stroke-width="10" fill="none"/><circle cx="484" cy="805" r="12" fill="#FFF3B0" stroke="#2468B0"/>
+</g>
+<g id="yuva"><circle r="50" fill="#4B3563" stroke="#2E1C45" stroke-width="7"/><circle r="12" fill="#8E78AB"/></g>
+<g id="yildizAcik"><path d="M0 -30L9 -10L31 -8L14 7L19 28L0 17L-19 28L-14 7L-31 -8L-9 -10Z" fill="#FFF0A8"/></g>
+<g id="parilti"><path d="M0 -26L7 -7L26 0L7 7L0 26L-7 7L-26 0L-7 -7Z" fill="#FFF"/></g>
+<g id="imlec"><path d="M0 0L0 50L13 39L22 60L33 55L24 35L41 35Z" fill="#FFF" stroke="#2E1C45" stroke-width="5" stroke-linejoin="round"/></g>
+<g id="ilerleme"><rect x="-150" y="-14" width="300" height="28" rx="14" fill="#FFF" stroke="#C07A0C" stroke-width="5"/></g>
+<g id="zemin"><rect width="1000" height="1000" fill="#D6F3FA"/><g fill="#C8EEF8"><rect x="90" width="90" height="1000"/><rect x="270" width="90" height="1000"/><rect x="450" width="90" height="1000"/><rect x="630" width="90" height="1000"/><rect x="810" width="90" height="1000"/></g></g>
+<g id="pencere">
+  <rect x="230" y="108" width="540" height="94" rx="47" fill="#FF5C7A" stroke="#FFF" stroke-width="8"/>
+  <rect x="50" y="300" width="900" height="500" rx="40" fill="#FFE066" stroke="#FFF" stroke-width="12"/>
+  <path d="M56 570C200 540 350 600 520 570C680 542 820 590 944 566L944 760C944 780 930 794 910 794L90 794C70 794 56 780 56 760Z" fill="#FFD23F"/>
+  <use xlink:href="#yildizAcik" transform="translate(118 372) scale(.8)"/><use xlink:href="#yildizAcik" transform="translate(868 430) scale(.6)"/><use xlink:href="#yildizAcik" transform="translate(700 348) scale(.5)"/>
+  <circle cx="930" cy="316" r="40" fill="#FFF"/><circle cx="930" cy="316" r="31" fill="#3DBE7B"/><path d="M917 303L943 329M943 303L917 329" stroke="#FFF" stroke-width="9" stroke-linecap="round" fill="none"/>
+  <rect x="50" y="840" width="900" height="100" rx="30" fill="#FFE066" stroke="#FFF" stroke-width="10"/>
+</g>
+<g id="ayi" stroke="#8A4A22" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+  <circle cx="-72" cy="-222" r="34" fill="#E9A66C"/><circle cx="72" cy="-222" r="34" fill="#E9A66C"/>
+  <circle cx="-72" cy="-222" r="17" fill="#D98E54" stroke="none"/><circle cx="72" cy="-222" r="17" fill="#D98E54" stroke="none"/>
+  <ellipse cx="-128" cy="-10" rx="42" ry="70" fill="#E9A66C" transform="rotate(24 -128 -10)"/><ellipse cx="128" cy="-10" rx="42" ry="70" fill="#E9A66C" transform="rotate(-24 128 -10)"/>
+  <ellipse cx="-78" cy="132" rx="52" ry="36" fill="#E9A66C"/><ellipse cx="78" cy="132" rx="52" ry="36" fill="#E9A66C"/>
+  <ellipse cx="-80" cy="136" rx="26" ry="18" fill="#FFEBD0" stroke="none"/><ellipse cx="80" cy="136" rx="26" ry="18" fill="#FFEBD0" stroke="none"/>
+  <ellipse cx="0" cy="30" rx="128" ry="125" fill="#E9A66C"/>
+  <ellipse cx="0" cy="42" rx="78" ry="82" fill="#FFEBD0" stroke="none"/>
+  <circle cx="0" cy="-150" r="92" fill="#E9A66C"/>
+  <ellipse cx="0" cy="-122" rx="40" ry="30" fill="#FFEBD0"/>
+  <ellipse cx="0" cy="-136" rx="13" ry="9" fill="#55190F" stroke="none"/>
+  <path d="M-14 -114C-6 -104 6 -104 14 -114" fill="none"/>
+  <circle cx="-36" cy="-166" r="9" fill="#55190F" stroke="none"/><circle cx="36" cy="-166" r="9" fill="#55190F" stroke="none"/>
+  <ellipse cx="-64" cy="-134" rx="15" ry="9" fill="#FF8E86" stroke="none"/><ellipse cx="64" cy="-134" rx="15" ry="9" fill="#FF8E86" stroke="none"/>
+</g>
+<g id="pil"><rect x="-62" y="-22" width="118" height="44" rx="9" fill="#4FD6A0" stroke="#1B7A58" stroke-width="5"/><rect x="18" y="-22" width="38" height="44" rx="9" fill="#FFD93F" stroke="#C07A0C" stroke-width="5"/><rect x="56" y="-9" width="10" height="18" rx="3" fill="#C9CEDA" stroke="#5F7090" stroke-width="4"/><path d="M-46 -8L-10 -8" stroke="#BFF5E0" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M28 0L46 0M37 -9L37 9" stroke="#8A4A0C" stroke-width="5" stroke-linecap="round" fill="none"/></g>
+<g id="nota"><rect x="9" y="-54" width="7" height="56" rx="3" fill="#6C35A8"/><ellipse cx="0" cy="0" rx="14" ry="10" fill="#6C35A8" transform="rotate(-20)"/><path d="M16 -52C36 -44 40 -30 32 -16" stroke="#6C35A8" stroke-width="7" fill="none" stroke-linecap="round"/></g>
+</defs>
+
+<g id="G01_Tekerlek">
+  <g id="ArkaPlan_01"><use xlink:href="#zemin"/></g>
+  <g id="Arayuz_01" font-family="SegoeUIBlack, 'Segoe UI Black'" font-weight="800" text-anchor="middle"><use xlink:href="#pencere"/><text x="500" y="172" font-size="44" fill="#FFF">1  Tekerlek takma</text><text x="500" y="258" font-size="30" fill="#2C8FB5">Bölüm 1 ve 3</text><text x="500" y="904" font-size="38" fill="#8A3410">Tekerleği sürükle, basılı tutup sık!</text></g>
+  <g id="Parcalar_01">
+    <ellipse cx="500" cy="626" rx="300" ry="20" fill="#F2B92E"/>
+    <g transform="translate(-267 -359) scale(1.1)"><use xlink:href="#kamyon"/><use xlink:href="#yuva" transform="translate(680 838)"/><use xlink:href="#yuva" transform="translate(850 838)"/><use xlink:href="#tekerlek" transform="translate(535 838)"/></g>
+    <use xlink:href="#tekerlek" transform="translate(430 722) scale(.9)"/><use xlink:href="#tekerlek" transform="translate(585 722) scale(.9)"/>
+  </g>
+  <g id="Arayuz_01_ust"><g transform="translate(322 652) scale(.5)"><use xlink:href="#ilerleme"/><rect x="-144" y="-8" width="180" height="16" rx="8" fill="#3DBE7B"/></g><use xlink:href="#imlec" transform="translate(330 572)"/></g>
+</g>
+
+<g id="G02_Dikme" transform="translate(1100 0)">
+  <g id="ArkaPlan_02"><use xlink:href="#zemin"/></g>
+  <g id="Arayuz_02" font-family="SegoeUIBlack, 'Segoe UI Black'" font-weight="800" text-anchor="middle"><use xlink:href="#pencere"/><text x="500" y="172" font-size="44" fill="#FFF">2  Ayıcık dikme</text><text x="500" y="258" font-size="30" fill="#2C8FB5">Bölüm 1 ve 2</text><text x="500" y="904" font-size="38" fill="#8A3410">Noktalara sırayla tıkla!</text></g>
+  <g id="Parcalar_02" stroke-linejoin="round" stroke-linecap="round">
+    <ellipse cx="500" cy="764" rx="210" ry="14" fill="#F2B92E"/>
+    <g transform="translate(180 655)"><rect x="-50" y="-70" width="100" height="18" rx="6" fill="#E5A45C" stroke="#A8621E" stroke-width="5"/><rect x="-50" y="52" width="100" height="18" rx="6" fill="#E5A45C" stroke="#A8621E" stroke-width="5"/><rect x="-38" y="-52" width="76" height="104" rx="8" fill="#FF5C7A" stroke="#A81E45" stroke-width="5"/><path d="M-36 -28L36 -16M-36 -2L36 10M-36 24L36 36" stroke="#FFC6D0" stroke-width="5" fill="none"/></g>
+    <g transform="translate(820 700)"><path d="M-74 34C-74 -44 74 -44 74 34Z" fill="#FF8090" stroke="#C23A55" stroke-width="5"/><rect x="-84" y="30" width="168" height="26" rx="13" fill="#4FD6A0" stroke="#1B7A58" stroke-width="5"/><path d="M-30 -14L-50 -70M10 -22L16 -82M40 -8L66 -58" stroke="#8A93A8" stroke-width="5" fill="none"/><circle cx="-50" cy="-72" r="9" fill="#FFD93F" stroke="#C07A0C" stroke-width="4"/><circle cx="16" cy="-84" r="9" fill="#55BDF7" stroke="#2468B0" stroke-width="4"/><circle cx="66" cy="-60" r="9" fill="#FFF" stroke="#8A93A8" stroke-width="4"/></g>
+    <use xlink:href="#ayi" transform="translate(500 592)"/>
+    <path d="M500 562C524 600 524 668 500 708C476 668 476 600 500 562Z" fill="#FFF" stroke="#8A4A22" stroke-width="5"/>
+    <path d="M478 572L522 588M522 572L478 588M478 599L522 615M522 599L478 615" stroke="#FF5C7A" stroke-width="7" fill="none"/>
+    <path d="M522 607C570 632 612 604 644 558" stroke="#FF5C7A" stroke-width="5" fill="none"/>
+    <path d="M644 558L546 630" stroke="#8A93A8" stroke-width="8" fill="none"/>
+  </g>
+  <g id="Arayuz_02_ust" font-family="SegoeUIBlack, 'Segoe UI Black'" font-weight="800" text-anchor="middle" font-size="20">
+    <circle cx="500" cy="636" r="25" fill="none" stroke="#FFF" stroke-width="6"/>
+    <circle cx="500" cy="636" r="15" fill="#FFF" stroke="#FF5C7A" stroke-width="5"/><text x="500" y="643" fill="#A81E45">3</text>
+    <circle cx="500" cy="666" r="13" fill="#FFF" stroke="#FF5C7A" stroke-width="4"/><text x="500" y="673" fill="#A81E45" font-size="17">4</text>
+    <circle cx="500" cy="694" r="13" fill="#FFF" stroke="#FF5C7A" stroke-width="4"/><text x="500" y="701" fill="#A81E45" font-size="17">5</text>
+    <use xlink:href="#imlec" transform="translate(516 644)"/>
+  </g>
+</g>
+
+<g id="G03_Boyama" transform="translate(2200 0)">
+  <g id="ArkaPlan_03"><use xlink:href="#zemin"/></g>
+  <g id="Arayuz_03" font-family="SegoeUIBlack, 'Segoe UI Black'" font-weight="800" text-anchor="middle"><use xlink:href="#pencere"/><text x="500" y="172" font-size="44" fill="#FFF">3  Boyama</text><text x="500" y="258" font-size="30" fill="#2C8FB5">Bölüm 1 ve 2</text><text x="500" y="904" font-size="38" fill="#8A3410">Basılı tut, fırçayı gezdir!</text></g>
+  <g id="Parcalar_03" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <ellipse cx="500" cy="742" rx="200" ry="16" fill="#F2B92E"/>
+    <path d="M436 560C392 590 372 650 380 715L446 660Z" fill="#55BDF7" stroke="#2468B0"/>
+    <path d="M564 560C608 590 628 650 620 715L554 660Z" fill="#DDE2EC" stroke="#8A93A8"/>
+    <path d="M452 668L548 668L560 722L440 722Z" fill="#C9CEDA" stroke="#8A93A8"/>
+    <path d="M500 335C566 400 588 520 572 672L428 672C412 520 434 400 500 335Z" fill="#DDE2EC" stroke="#8A93A8"/>
+    <g clip-path="url(#roketKirp)"><path d="M400 320L600 320L600 548C572 578 546 542 516 572C486 602 456 566 400 594Z" fill="#FF5C7A"/><path d="M452 470C456 430 470 400 490 378" stroke="#FFB0C0" stroke-width="14" fill="none"/></g>
+    <circle cx="500" cy="470" r="52" fill="#FFD93F" stroke="#C07A0C"/><circle cx="500" cy="470" r="36" fill="#BFE9FF" stroke="#2468B0" stroke-width="5"/><path d="M480 462C484 452 492 446 502 444" stroke="#FFF" stroke-width="8" fill="none"/>
+    <g transform="translate(130 700)"><rect x="-40" y="-35" width="80" height="72" rx="8" fill="#FFF" stroke="#8A93A8" stroke-width="5"/><ellipse cx="0" cy="-35" rx="40" ry="13" fill="#FF5C7A" stroke="#A81E45" stroke-width="5"/><path d="M-22 -28L-22 -6" stroke="#FF5C7A" stroke-width="10" fill="none"/></g>
+    <g transform="translate(232 700)"><rect x="-40" y="-35" width="80" height="72" rx="8" fill="#FFF" stroke="#8A93A8" stroke-width="5"/><ellipse cx="0" cy="-35" rx="40" ry="13" fill="#55BDF7" stroke="#2468B0" stroke-width="5"/><path d="M18 -28L18 0" stroke="#55BDF7" stroke-width="10" fill="none"/></g>
+    <g transform="translate(180 606)"><rect x="-40" y="-35" width="80" height="72" rx="8" fill="#FFF" stroke="#8A93A8" stroke-width="5"/><ellipse cx="0" cy="-35" rx="40" ry="13" fill="#FFD93F" stroke="#C07A0C" stroke-width="5"/><path d="M-10 -28L-10 -10" stroke="#FFD93F" stroke-width="10" fill="none"/></g>
+    <g transform="translate(585 562) rotate(40)"><rect x="-9" y="-150" width="18" height="112" rx="8" fill="#FFB05E" stroke="#B5601C" stroke-width="5"/><rect x="-20" y="-44" width="40" height="27" rx="4" fill="#DDE7F3" stroke="#5F7090" stroke-width="5"/><path d="M-19 -18C-19 8 -8 6 0 26C8 6 19 8 19 -18Z" fill="#FF5C7A" stroke="#A81E45" stroke-width="5"/></g>
+    <use xlink:href="#parilti" transform="translate(455 395) scale(.7)"/><use xlink:href="#parilti" transform="translate(400 640) scale(.5)"/>
+  </g>
+  <g id="Arayuz_03_ust"><g transform="translate(790 730) scale(.6)"><use xlink:href="#ilerleme"/><rect x="-144" y="-8" width="170" height="16" rx="8" fill="#3DBE7B"/></g><use xlink:href="#imlec" transform="translate(652 482)"/></g>
+</g>
+
+<g id="G04_Paketleme" transform="translate(3300 0)">
+  <g id="ArkaPlan_04"><use xlink:href="#zemin"/></g>
+  <g id="Arayuz_04" font-family="SegoeUIBlack, 'Segoe UI Black'" font-weight="800" text-anchor="middle"><use xlink:href="#pencere"/><text x="500" y="172" font-size="44" fill="#FFF">4  Hediye paketleme</text><text x="500" y="258" font-size="30" fill="#2C8FB5">Bölüm 2 ve 3</text><text x="500" y="904" font-size="38" fill="#8A3410">Kapakları sırayla kapat, fiyongu tak!</text></g>
+  <g id="Parcalar_04" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <ellipse cx="500" cy="752" rx="230" ry="16" fill="#F2B92E"/>
+    <g transform="translate(170 640) rotate(-14)"><rect x="-32" y="-110" width="64" height="220" rx="30" fill="#4FD6A0" stroke="#1B7A58"/><ellipse cx="0" cy="-96" rx="26" ry="10" fill="#2E9E7A" stroke="none"/><circle cx="-8" cy="-40" r="8" fill="#FFF6DF" stroke="none"/><circle cx="10" cy="10" r="8" fill="#FFF6DF" stroke="none"/><circle cx="-10" cy="60" r="8" fill="#FFF6DF" stroke="none"/></g>
+    <path d="M370 470L630 470L642 388L358 388Z" fill="#C493F7" stroke="#6C35A8"/>
+    <path d="M340 520L660 520L630 470L370 470Z" fill="#6C35A8" stroke="#6C35A8"/>
+    <circle cx="462" cy="432" r="20" fill="#E9A66C" stroke="#8A4A22"/><circle cx="538" cy="432" r="20" fill="#E9A66C" stroke="#8A4A22"/>
+    <circle cx="500" cy="474" r="48" fill="#E9A66C" stroke="#8A4A22"/><ellipse cx="500" cy="490" rx="21" ry="15" fill="#FFEBD0" stroke="none"/><circle cx="483" cy="466" r="5" fill="#55190F" stroke="none"/><circle cx="517" cy="466" r="5" fill="#55190F" stroke="none"/><ellipse cx="500" cy="484" rx="7" ry="5" fill="#55190F" stroke="none"/>
+    <path d="M340 520L370 470L288 438L252 492Z" fill="#C493F7" stroke="#6C35A8"/>
+    <path d="M660 520L630 470L712 438L748 492Z" fill="#C493F7" stroke="#6C35A8"/>
+    <rect x="340" y="520" width="320" height="222" rx="10" fill="#B57BF2" stroke="#6C35A8"/>
+    <g fill="#CDA0FA" stroke="none"><circle cx="385" cy="640" r="13"/><circle cx="430" cy="700" r="13"/><circle cx="600" cy="650" r="13"/><circle cx="560" cy="708" r="13"/><circle cx="625" cy="712" r="10"/><circle cx="372" cy="712" r="10"/></g>
+    <rect x="478" y="592" width="44" height="147" fill="#FF7C9A" stroke="none"/>
+    <path d="M340 520L660 520L650 592L350 592Z" fill="#CDA0FA" stroke="#6C35A8"/>
+    <path d="M772 560C726 478 660 430 580 420" stroke="#FFF" stroke-width="7" stroke-dasharray="3 16" fill="none"/>
+    <g transform="translate(815 620) scale(1.15)"><path d="M-4 6L-34 66L-14 58L-2 74L10 20Z" fill="#F0607F" stroke="#B8305A" stroke-width="5"/><path d="M4 6L34 66L14 58L2 74L-10 20Z" fill="#F0607F" stroke="#B8305A" stroke-width="5"/><path d="M0 0C-44 -52 -92 -26 -74 16C-60 46 -22 28 0 0Z" fill="#FF7C9A" stroke="#B8305A" stroke-width="5"/><path d="M0 0C44 -52 92 -26 74 16C60 46 22 28 0 0Z" fill="#FF7C9A" stroke="#B8305A" stroke-width="5"/><circle r="17" fill="#FF9FB5" stroke="#B8305A" stroke-width="5"/></g>
+  </g>
+  <g id="Arayuz_04_ust" font-family="SegoeUIBlack, 'Segoe UI Black'" font-weight="800" text-anchor="middle" font-size="24">
+    <circle cx="590" cy="424" r="29" fill="none" stroke="#FFF" stroke-width="6"/>
+    <circle cx="590" cy="424" r="19" fill="#FFF" stroke="#FF5C7A" stroke-width="5"/><text x="590" y="433" fill="#A81E45">1</text>
+    <circle cx="312" cy="482" r="19" fill="#FFF" stroke="#FF5C7A" stroke-width="5"/><text x="312" y="491" fill="#A81E45">2</text>
+    <circle cx="688" cy="482" r="19" fill="#FFF" stroke="#FF5C7A" stroke-width="5"/><text x="688" y="491" fill="#A81E45">3</text>
+    <circle cx="500" cy="556" r="19" fill="#FFF" stroke="#FF5C7A" stroke-width="5"/><text x="500" y="565" fill="#A81E45">4</text>
+    <use xlink:href="#imlec" transform="translate(602 432)"/>
+  </g>
+</g>
+
+<g id="G05_RobotPili" transform="translate(4400 0)">
+  <g id="ArkaPlan_05"><use xlink:href="#zemin"/></g>
+  <g id="Arayuz_05" font-family="SegoeUIBlack, 'Segoe UI Black'" font-weight="800" text-anchor="middle"><use xlink:href="#pencere"/><text x="500" y="172" font-size="44" fill="#FFF">5  Robot pili</text><text x="500" y="258" font-size="30" fill="#2C8FB5">Bölüm 3</text><text x="500" y="904" font-size="38" fill="#8A3410">Pilleri doğru yöne tak!</text></g>
+  <g id="Parcalar_05" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <ellipse cx="500" cy="764" rx="190" ry="14" fill="#F2B92E"/>
+    <rect x="432" y="700" width="50" height="48" rx="10" fill="#6E9ED6" stroke="#466089"/><rect x="518" y="700" width="50" height="48" rx="10" fill="#6E9ED6" stroke="#466089"/>
+    <rect x="416" y="738" width="82" height="24" rx="12" fill="#FFD93F" stroke="#C07A0C"/><rect x="502" y="738" width="82" height="24" rx="12" fill="#FFD93F" stroke="#C07A0C"/>
+    <rect x="318" y="500" width="50" height="150" rx="22" fill="#9CC7EE" stroke="#466089"/><circle cx="343" cy="664" r="24" fill="#FF5C7A" stroke="#A81E45"/>
+    <rect x="632" y="500" width="50" height="150" rx="22" fill="#9CC7EE" stroke="#466089"/><circle cx="657" cy="664" r="24" fill="#FF5C7A" stroke="#A81E45"/>
+    <rect x="372" y="470" width="256" height="240" rx="28" fill="#7FB2E6" stroke="#466089"/>
+    <rect x="410" y="512" width="180" height="156" rx="14" fill="#2E3A55" stroke="#1E2740" stroke-width="5"/>
+    <use xlink:href="#pil" transform="translate(498 553)"/>
+    <rect x="428" y="602" width="144" height="46" rx="9" fill="#1E2740" stroke="none"/><rect x="428" y="602" width="144" height="46" rx="9" fill="none" stroke="#FFF" stroke-width="4" stroke-dasharray="10 8"/>
+    <path d="M540 625L558 625M549 616L549 634M442 625L460 625" stroke="#FFF" stroke-width="5" fill="none"/>
+    <rect x="470" y="450" width="60" height="26" fill="#466089" stroke="none"/>
+    <path d="M500 345L500 328" stroke="#466089" fill="none"/><circle cx="500" cy="324" r="9" fill="#FF5C7A" stroke="#A81E45" stroke-width="4"/>
+    <rect x="381" y="380" width="18" height="38" rx="6" fill="#FF5C7A" stroke="#A81E45" stroke-width="5"/><rect x="601" y="380" width="18" height="38" rx="6" fill="#FF5C7A" stroke="#A81E45" stroke-width="5"/>
+    <rect x="395" y="345" width="210" height="112" rx="26" fill="#9CC7EE" stroke="#466089"/>
+    <circle cx="455" cy="393" r="27" fill="#FFF" stroke="#466089" stroke-width="5"/><circle cx="455" cy="393" r="15" fill="#FFE14A" stroke="none"/>
+    <circle cx="545" cy="393" r="27" fill="#FFF" stroke="#466089" stroke-width="5"/><circle cx="545" cy="393" r="15" fill="#B9C2D3" stroke="none"/>
+    <rect x="462" y="430" width="76" height="12" rx="6" fill="#466089" stroke="none"/>
+    <path d="M760 410L736 456L756 456L748 490L784 440L764 440Z" fill="#FFD93F" stroke="#C07A0C" stroke-width="5"/>
+    <use xlink:href="#pil" transform="translate(190 700) rotate(168)"/>
+    <use xlink:href="#pil" transform="translate(815 705) rotate(18)"/>
+    <use xlink:href="#pil" transform="translate(735 575) rotate(-14)"/>
+  </g>
+  <g id="Arayuz_05_ust"><use xlink:href="#imlec" transform="translate(745 582)"/></g>
+</g>
+
+<g id="G06_Kurma" transform="translate(0 1100)">
+  <g id="ArkaPlan_06"><use xlink:href="#zemin"/></g>
+  <g id="Arayuz_06" font-family="SegoeUIBlack, 'Segoe UI Black'" font-weight="800" text-anchor="middle"><use xlink:href="#pencere"/><text x="500" y="172" font-size="44" fill="#FFF">6  Oyuncağı kurma</text><text x="500" y="258" font-size="30" fill="#2C8FB5">Bölüm 1 ve 3</text><text x="500" y="904" font-size="38" fill="#8A3410">Anahtarı daire çizerek çevir!</text></g>
+  <g id="Parcalar_06" transform="translate(0 45)" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <ellipse cx="510" cy="688" rx="240" ry="15" fill="#F2B92E"/>
+    <path d="M250 560L200 560M262 600L196 600M250 640L210 640" stroke="#FFF" stroke-width="8" fill="none"/>
+    <path d="M305 628C250 625 228 580 258 558C284 542 304 572 282 586" stroke="#FF9FB0" stroke-width="10" fill="none"/>
+    <rect x="410" y="400" width="20" height="112" rx="6" fill="#FFD93F" stroke="#C07A0C" stroke-width="5"/>
+    <circle cx="388" cy="375" r="31" fill="#FFD93F" stroke="#C07A0C" stroke-width="5"/><circle cx="452" cy="375" r="31" fill="#FFD93F" stroke="#C07A0C" stroke-width="5"/>
+    <circle cx="388" cy="375" r="13" fill="#FFE066" stroke="#C07A0C" stroke-width="4"/><circle cx="452" cy="375" r="13" fill="#FFE066" stroke="#C07A0C" stroke-width="4"/>
+    <path d="M300 640C296 545 400 470 525 495C640 518 712 580 725 640Z" fill="#C9D3E6" stroke="#6B7A99"/>
+    <path d="M340 600C380 540 450 512 520 518" stroke="#E6ECF7" stroke-width="12" fill="none"/>
+    <circle cx="395" cy="648" r="28" fill="#4B3563" stroke="#2E1C45"/><circle cx="395" cy="648" r="9" fill="#8E78AB" stroke="none"/>
+    <circle cx="630" cy="648" r="28" fill="#4B3563" stroke="#2E1C45"/><circle cx="630" cy="648" r="9" fill="#8E78AB" stroke="none"/>
+    <circle cx="565" cy="500" r="46" fill="#C9D3E6" stroke="#6B7A99"/><circle cx="565" cy="500" r="27" fill="#FF9FB0" stroke="none"/>
+    <circle cx="655" cy="575" r="11" fill="#2E1C45" stroke="none"/><circle cx="651" cy="571" r="4" fill="#FFF" stroke="none"/>
+    <ellipse cx="682" cy="610" rx="15" ry="9" fill="#FF9FB0" stroke="none"/>
+    <path d="M704 606L764 592M706 620L768 622" stroke="#6B7A99" stroke-width="4" fill="none"/>
+    <circle cx="727" cy="632" r="15" fill="#FF5C7A" stroke="#A81E45" stroke-width="5"/>
+    <path d="M356 420A78 78 0 1 1 484 420" stroke="#FFF" stroke-width="10" fill="none"/>
+    <path d="M471 440L497 428L472 410Z" fill="#FFF" stroke="#FFF" stroke-width="4"/>
+  </g>
+  <g id="Arayuz_06_ust"><g transform="translate(510 768) scale(.6)"><use xlink:href="#ilerleme"/><rect x="-144" y="-8" width="120" height="16" rx="8" fill="#3DBE7B"/></g><use xlink:href="#imlec" transform="translate(394 428)"/></g>
+</g>
+
+<g id="G07_Pamuk" transform="translate(1100 1100)">
+  <g id="ArkaPlan_07"><use xlink:href="#zemin"/></g>
+  <g id="Arayuz_07" font-family="SegoeUIBlack, 'Segoe UI Black'" font-weight="800" text-anchor="middle"><use xlink:href="#pencere"/><text x="500" y="172" font-size="44" fill="#FFF">7  Pamuk doldurma</text><text x="500" y="258" font-size="30" fill="#2C8FB5">Bölüm 1</text><text x="500" y="904" font-size="38" fill="#8A3410">Basılı tut, yeşilde bırak!</text></g>
+  <g id="Parcalar_07" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <ellipse cx="540" cy="766" rx="200" ry="13" fill="#F2B92E"/>
+    <path d="M130 520C120 600 125 700 150 762L310 762C335 700 340 600 330 520Z" fill="#FFF6DF" stroke="#C49A5E"/>
+    <path d="M135 525C118 490 150 462 182 476C192 442 242 438 257 470C292 452 328 484 324 525Z" fill="#FFF" stroke="#B9C2DE" stroke-width="5"/>
+    <path d="M160 590L300 590" stroke="#E8D5B0" stroke-width="8" fill="none"/>
+    <path d="M312 630C346 596 378 634 414 604" stroke="#466089" stroke-width="42" fill="none"/>
+    <path d="M312 630C346 596 378 634 414 604" stroke="#9CC7EE" stroke-width="30" fill="none"/>
+    <use xlink:href="#ayi" transform="translate(540 600) scale(.95)"/>
+    <path d="M700 430C690 415 705 400 720 408C728 392 752 396 752 414C768 414 772 436 756 442C750 456 716 456 700 430Z" fill="#FFF" stroke="#B9C2DE" stroke-width="5"/>
+    <rect x="820" y="380" width="60" height="360" rx="30" fill="#FFF" stroke="#8A93A8"/>
+    <rect x="831" y="391" width="38" height="338" rx="19" fill="#E6EAF2" stroke="none"/>
+    <path d="M831 470L831 410C831 398 839 391 850 391C861 391 869 398 869 410L869 470Z" fill="#FF5C7A" stroke="none"/>
+    <rect x="831" y="470" width="38" height="84" fill="#3DBE7B" stroke="none"/>
+    <path d="M831 566L869 566L869 710C869 722 861 729 850 729C839 729 831 722 831 710Z" fill="#FFD93F" stroke="none"/>
+    <path d="M786 550L814 566L786 582Z" fill="#FFF" stroke="#8A93A8" stroke-width="5"/>
+  </g>
+  <g id="Arayuz_07_ust"><circle cx="552" cy="640" r="42" fill="none" stroke="#FFF" stroke-width="6"/><use xlink:href="#imlec" transform="translate(552 640)"/></g>
+</g>
+
+<g id="G08_Tren" transform="translate(2200 1100)">
+  <g id="ArkaPlan_08"><use xlink:href="#zemin"/></g>
+  <g id="Arayuz_08" font-family="SegoeUIBlack, 'Segoe UI Black'" font-weight="800" text-anchor="middle"><use xlink:href="#pencere"/><text x="500" y="172" font-size="44" fill="#FFF">8  Tren dizme</text><text x="500" y="258" font-size="30" fill="#2C8FB5">Bölüm 2</text><text x="500" y="904" font-size="38" fill="#8A3410">Vagonları sırasına diz!</text></g>
+  <g id="Parcalar_08" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M95 694L905 694" stroke="#C49A5E" stroke-width="16" stroke-dasharray="26 30" stroke-linecap="butt" fill="none"/>
+    <path d="M80 676L920 676" stroke="#6B7A99" stroke-width="9" fill="none"/>
+    <circle cx="236" cy="462" r="18" fill="#FFF" stroke="#B9C2DE" stroke-width="5"/><circle cx="264" cy="424" r="24" fill="#FFF" stroke="#B9C2DE" stroke-width="5"/><circle cx="306" cy="384" r="30" fill="#FFF" stroke="#B9C2DE" stroke-width="5"/>
+    <rect x="268" y="614" width="30" height="10" fill="#6B7A99" stroke="none"/>
+    <rect x="215" y="508" width="34" height="58" rx="6" fill="#4B3563" stroke="#2E1C45"/><rect x="206" y="496" width="52" height="20" rx="8" fill="#FFD93F" stroke="#C07A0C"/>
+    <rect x="100" y="560" width="172" height="82" rx="12" fill="#FF5C7A" stroke="#A81E45"/>
+    <rect x="100" y="490" width="82" height="84" rx="10" fill="#FF8090" stroke="#A81E45"/><rect x="114" y="505" width="54" height="42" rx="8" fill="#BFE9FF" stroke="#2468B0" stroke-width="5"/>
+    <rect x="90" y="476" width="102" height="22" rx="11" fill="#FFD93F" stroke="#C07A0C"/>
+    <circle cx="258" cy="592" r="12" fill="#FFE14A" stroke="#C07A0C" stroke-width="4"/>
+    <circle cx="142" cy="648" r="27" fill="#FFD93F" stroke="#C07A0C"/><circle cx="142" cy="648" r="8" fill="#C07A0C" stroke="none"/><circle cx="226" cy="648" r="27" fill="#FFD93F" stroke="#C07A0C"/><circle cx="226" cy="648" r="8" fill="#C07A0C" stroke="none"/>
+    <g transform="translate(298 568)"><rect x="18" y="-36" width="36" height="36" rx="5" fill="#FFD93F" stroke="#C07A0C" stroke-width="5"/><rect x="60" y="-44" width="44" height="44" rx="5" fill="#FF5C7A" stroke="#A81E45" stroke-width="5"/><rect x="140" y="46" width="24" height="10" fill="#6B7A99" stroke="none"/><rect x="0" y="0" width="140" height="74" rx="10" fill="#55BDF7" stroke="#2468B0"/><rect x="-4" y="-8" width="148" height="18" rx="8" fill="#8ED4FF" stroke="#2468B0" stroke-width="5"/><circle cx="34" cy="80" r="21" fill="#FFD93F" stroke="#C07A0C" stroke-width="5"/><circle cx="34" cy="80" r="6" fill="#C07A0C" stroke="none"/><circle cx="106" cy="80" r="21" fill="#FFD93F" stroke="#C07A0C" stroke-width="5"/><circle cx="106" cy="80" r="6" fill="#C07A0C" stroke="none"/><circle cx="70" cy="42" r="22" fill="#FFF" stroke="#2468B0" stroke-width="5"/></g>
+    <rect x="464" y="568" width="140" height="74" rx="10" fill="none" stroke="#FFF" stroke-width="6" stroke-dasharray="14 12"/>
+    <rect x="630" y="568" width="140" height="74" rx="10" fill="none" stroke="#FFF" stroke-width="6" stroke-dasharray="14 12"/>
+    <g transform="translate(330 392) rotate(-6)"><rect x="46" y="-40" width="48" height="40" rx="5" fill="#B57BF2" stroke="#6C35A8" stroke-width="5"/><rect x="64" y="-40" width="12" height="40" fill="#FF7C9A" stroke="none"/><rect x="0" y="0" width="140" height="74" rx="10" fill="#4FD6A0" stroke="#1B7A58"/><rect x="-4" y="-8" width="148" height="18" rx="8" fill="#8FEBC8" stroke="#1B7A58" stroke-width="5"/><circle cx="34" cy="80" r="21" fill="#FFD93F" stroke="#C07A0C" stroke-width="5"/><circle cx="34" cy="80" r="6" fill="#C07A0C" stroke="none"/><circle cx="106" cy="80" r="21" fill="#FFD93F" stroke="#C07A0C" stroke-width="5"/><circle cx="106" cy="80" r="6" fill="#C07A0C" stroke="none"/><circle cx="70" cy="42" r="22" fill="#FFF" stroke="#1B7A58" stroke-width="5"/></g>
+    <g transform="translate(600 408) rotate(5)"><circle cx="70" cy="-22" r="26" fill="#FFF" stroke="#2468B0" stroke-width="5"/><path d="M46 -30C60 -18 80 -18 94 -30" stroke="#FF5C7A" stroke-width="8" fill="none"/><rect x="0" y="0" width="140" height="74" rx="10" fill="#B57BF2" stroke="#6C35A8"/><rect x="-4" y="-8" width="148" height="18" rx="8" fill="#CDA0FA" stroke="#6C35A8" stroke-width="5"/><circle cx="34" cy="80" r="21" fill="#FFD93F" stroke="#C07A0C" stroke-width="5"/><circle cx="34" cy="80" r="6" fill="#C07A0C" stroke="none"/><circle cx="106" cy="80" r="21" fill="#FFD93F" stroke="#C07A0C" stroke-width="5"/><circle cx="106" cy="80" r="6" fill="#C07A0C" stroke="none"/><circle cx="70" cy="42" r="22" fill="#FFF" stroke="#6C35A8" stroke-width="5"/></g>
+  </g>
+  <g id="Arayuz_08_ust" font-family="SegoeUIBlack, 'Segoe UI Black'" font-weight="800" text-anchor="middle" font-size="30">
+    <text x="368" y="621" fill="#2468B0">1</text>
+    <text x="534" y="622" fill="#FFF" font-size="40">2</text><text x="700" y="622" fill="#FFF" font-size="40">3</text>
+    <text transform="translate(330 392) rotate(-6)" x="70" y="53" fill="#1B7A58">3</text>
+    <text transform="translate(600 408) rotate(5)" x="70" y="53" fill="#6C35A8">2</text>
+    <use xlink:href="#imlec" transform="translate(700 452)"/>
+  </g>
+</g>
+
+<g id="G09_Ksilofon" transform="translate(3300 1100)">
+  <g id="ArkaPlan_09"><use xlink:href="#zemin"/></g>
+  <g id="Arayuz_09" font-family="SegoeUIBlack, 'Segoe UI Black'" font-weight="800" text-anchor="middle"><use xlink:href="#pencere"/><text x="500" y="172" font-size="44" fill="#FFF">9  Ksilofon</text><text x="500" y="258" font-size="30" fill="#2C8FB5">Bölüm 2</text><text x="500" y="904" font-size="38" fill="#8A3410">Gösterilen sırayla çal!</text></g>
+  <g id="Parcalar_09" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <ellipse cx="500" cy="762" rx="300" ry="14" fill="#F2B92E"/>
+    <path d="M215 448L785 494L785 520L215 474Z" fill="#E5A45C" stroke="#A8621E"/>
+    <path d="M215 700L785 654L785 680L215 726Z" fill="#E5A45C" stroke="#A8621E"/>
+    <rect x="223" y="411" width="134" height="350" rx="26" fill="#FFF" stroke="none" opacity=".75"/>
+    <rect x="235" y="423" width="110" height="326" rx="18" fill="#FF5C7A" stroke="#A81E45"/><rect x="250" y="447" width="14" height="278" rx="7" fill="#FF8CA1" stroke="none"/><circle cx="290" cy="461" r="9" fill="#FFF6DF" stroke="#A81E45" stroke-width="4"/><circle cx="290" cy="711" r="9" fill="#FFF6DF" stroke="#A81E45" stroke-width="4"/>
+    <rect x="375" y="441" width="110" height="290" rx="18" fill="#FFD93F" stroke="#C07A0C"/><rect x="390" y="465" width="14" height="242" rx="7" fill="#FFF0A0" stroke="none"/><circle cx="430" cy="479" r="9" fill="#FFF6DF" stroke="#C07A0C" stroke-width="4"/><circle cx="430" cy="693" r="9" fill="#FFF6DF" stroke="#C07A0C" stroke-width="4"/>
+    <rect x="515" y="461" width="110" height="250" rx="18" fill="#4FD6A0" stroke="#1B7A58"/><rect x="530" y="485" width="14" height="202" rx="7" fill="#9AF0CF" stroke="none"/><circle cx="570" cy="499" r="9" fill="#FFF6DF" stroke="#1B7A58" stroke-width="4"/><circle cx="570" cy="673" r="9" fill="#FFF6DF" stroke="#1B7A58" stroke-width="4"/>
+    <rect x="655" y="481" width="110" height="210" rx="18" fill="#55BDF7" stroke="#2468B0"/><rect x="670" y="505" width="14" height="162" rx="7" fill="#A5DEFF" stroke="none"/><circle cx="710" cy="519" r="9" fill="#FFF6DF" stroke="#2468B0" stroke-width="4"/><circle cx="710" cy="653" r="9" fill="#FFF6DF" stroke="#2468B0" stroke-width="4"/>
+    <use xlink:href="#nota" transform="translate(150 500) rotate(-12)"/><use xlink:href="#nota" transform="translate(178 420) scale(.8) rotate(10)"/>
+    <path d="M300 575L186 724" stroke="#A8621E" stroke-width="22" fill="none"/><path d="M300 575L186 724" stroke="#E5A45C" stroke-width="12" fill="none"/>
+    <circle cx="300" cy="575" r="32" fill="#FF7C9A" stroke="#B8305A"/><path d="M286 562C290 554 296 550 304 548" stroke="#FFD0DA" stroke-width="8" fill="none"/>
+    <path d="M344 540L366 526M350 580L376 582M330 518L340 496" stroke="#FFF" stroke-width="7" fill="none"/>
+    <rect x="360" y="326" width="280" height="68" rx="34" fill="#FFF" stroke="#C07A0C" stroke-width="5"/>
+    <circle cx="410" cy="360" r="20" fill="#FFD93F" stroke="#C07A0C" stroke-width="4"/><circle cx="470" cy="360" r="20" fill="#55BDF7" stroke="#2468B0" stroke-width="4"/>
+    <circle cx="530" cy="360" r="27" fill="none" stroke="#FF5C7A" stroke-width="5"/><circle cx="530" cy="360" r="20" fill="#FF5C7A" stroke="#A81E45" stroke-width="4"/>
+    <circle cx="590" cy="360" r="20" fill="#C8F2E2" stroke="#9FD9C4" stroke-width="4"/>
+    <path d="M401 360L408 368L420 353M461 360L468 368L480 353" stroke="#FFF" stroke-width="6" fill="none"/>
+  </g>
+  <g id="Arayuz_09_ust"><use xlink:href="#imlec" transform="translate(196 708)"/></g>
+</g>
+
+<g id="G10_KizakParlatma" transform="translate(4400 1100)">
+  <g id="ArkaPlan_10"><use xlink:href="#zemin"/></g>
+  <g id="Arayuz_10" font-family="SegoeUIBlack, 'Segoe UI Black'" font-weight="800" text-anchor="middle"><use xlink:href="#pencere"/><text x="500" y="172" font-size="44" fill="#FFF">10  Kızak parlatma</text><text x="500" y="258" font-size="30" fill="#2C8FB5">Bölüm 3</text><text x="500" y="904" font-size="38" fill="#8A3410">Fareyi ileri geri sürt!</text></g>
+  <g id="Parcalar_10" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <ellipse cx="510" cy="764" rx="330" ry="14" fill="#F2B92E"/>
+    <path d="M340 668L340 730M640 668L640 730" stroke="#C07A0C" stroke-width="14" fill="none"/>
+    <path d="M215 734L730 734C800 734 832 694 816 642" stroke="#C07A0C" stroke-width="22" fill="none"/>
+    <path d="M215 734L730 734C800 734 832 694 816 642" stroke="#FFD93F" stroke-width="11" fill="none"/>
+    <g transform="rotate(12 425 392)"><rect x="398" y="368" width="54" height="48" rx="5" fill="#B57BF2" stroke="#6C35A8" stroke-width="5"/><rect x="419" y="368" width="12" height="48" fill="#FF7C9A" stroke="none"/></g>
+    <path d="M300 520C278 430 322 386 372 396C402 374 452 386 456 424C482 446 476 486 462 520Z" fill="#E5A45C" stroke="#A8621E"/>
+    <path d="M330 440C350 425 380 425 400 440" stroke="#C98B45" stroke-width="7" fill="none"/>
+    <path d="M235 440C222 530 240 620 290 668L720 668C790 668 815 610 790 560C780 596 745 606 705 596L705 548L440 548C415 548 398 530 390 498C378 452 300 425 235 440Z" fill="#FF4A5E" stroke="#B01F3C"/>
+    <path d="M235 440C300 425 378 452 390 498C398 530 415 548 440 548L705 548" stroke="#FFD93F" stroke-width="11" fill="none"/>
+    <path d="M330 606C330 576 384 576 384 610C384 650 306 650 306 596" stroke="#FFD93F" stroke-width="9" fill="none"/>
+    <path d="M268 492L262 588" stroke="#FFB0B8" stroke-width="15" fill="none"/>
+    <g fill="#D9606E" stroke="none"><ellipse cx="640" cy="626" rx="62" ry="26"/><ellipse cx="740" cy="622" rx="36" ry="20"/><ellipse cx="560" cy="594" rx="34" ry="16"/></g>
+    <g fill="#EBD3B0" stroke="none"><circle cx="610" cy="612" r="6"/><circle cx="660" cy="640" r="5"/><circle cx="720" cy="614" r="6"/><circle cx="760" cy="636" r="4"/><circle cx="575" cy="590" r="5"/><circle cx="690" cy="592" r="4"/></g>
+    <use xlink:href="#parilti" transform="translate(300 468) scale(.8)"/><use xlink:href="#parilti" transform="translate(250 630) scale(.6)"/><use xlink:href="#parilti" transform="translate(420 640) scale(.7)"/><use xlink:href="#parilti" transform="translate(196 700) scale(.5)"/>
+    <path d="M462 588C492 566 556 570 578 596C600 622 584 656 548 662C508 668 462 648 456 618C453 604 456 596 462 588Z" fill="#8ED4FF" stroke="#2468B0"/>
+    <path d="M486 606C504 596 528 598 544 610M494 634C512 640 534 638 548 628" stroke="#55BDF7" stroke-width="6" fill="none"/>
+    <path d="M462 528L590 528" stroke="#FFF" stroke-width="11" fill="none"/><path d="M442 528L470 510L470 546Z" fill="#FFF" stroke="#FFF" stroke-width="4"/><path d="M610 528L582 510L582 546Z" fill="#FFF" stroke="#FFF" stroke-width="4"/>
+  </g>
+  <g id="Arayuz_10_ust"><g transform="translate(560 346) scale(.7)"><use xlink:href="#ilerleme"/><rect x="-144" y="-8" width="130" height="16" rx="8" fill="#3DBE7B"/></g><use xlink:href="#imlec" transform="translate(524 616)"/></g>
+</g>
+</svg>

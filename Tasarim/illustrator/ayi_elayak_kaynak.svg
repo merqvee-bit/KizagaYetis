@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 0 150 180" width="150" height="180">
+<!-- Dolabin ustundeki ayicik (RafAyi) icin el ve ayak. cerceve = RafAyi grubunun siniri (110x152). Arka plan esyasi: dis cizgi yok. -->
+<g id="AyiElAyak">
+  <rect id="cerceve" x="0" y="0" width="110" height="152" fill="#00FF00"/>
+  <ellipse id="AyiKolSol" cx="12" cy="110" rx="13" ry="27" fill="#C98F5C" transform="rotate(14 12 110)"/>
+  <ellipse id="AyiKolSag" cx="98" cy="110" rx="13" ry="27" fill="#C98F5C" transform="rotate(-14 98 110)"/>
+  <g id="AyiAyakSol">
+    <ellipse id="ayakSol" cx="30" cy="145" rx="21" ry="16" fill="#E5B182"/>
+    <ellipse id="patiSol" cx="29" cy="146" rx="11" ry="9" fill="#FFE9CC"/>
+  </g>
+  <g id="AyiAyakSag">
+    <ellipse id="ayakSag" cx="80" cy="145" rx="21" ry="16" fill="#E5B182"/>
+    <ellipse id="patiSag" cx="81" cy="146" rx="11" ry="9" fill="#FFE9CC"/>
+  </g>
+</g>
+</svg>

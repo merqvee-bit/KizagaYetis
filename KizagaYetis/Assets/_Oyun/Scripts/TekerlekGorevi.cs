@@ -1,8 +1,9 @@
 using UnityEngine;
 
 // Görev: tekerleği yuvaya sürükle, sonra üstüne basılı tutup sık.
-public class TekerlekGorevi : MonoBehaviour
+public class TekerlekGorevi : Gorev
 {
+    [SerializeField] private int tekerlekPuani = 100; // geçici kural: sıkılan her tekerlek
     [SerializeField] private Tekerlek[] tekerlekler;
     [SerializeField] private Transform[] yuvalar;
     [SerializeField] private float tutmaMesafesi = 0.8f;
@@ -18,7 +19,9 @@ public class TekerlekGorevi : MonoBehaviour
         yuvaDolu = new bool[yuvalar.Length];
     }
 
-    public bool Bitti
+    public override int Puan => SikilanSayisi * tekerlekPuani;
+
+    public override bool Bitti
     {
         get
         {
@@ -28,8 +31,20 @@ public class TekerlekGorevi : MonoBehaviour
         }
     }
 
+    // Skor için: kaç tekerlek tamamen sıkıldı.
+    public int SikilanSayisi
+    {
+        get
+        {
+            int sayi = 0;
+            foreach (Tekerlek t in tekerlekler)
+                if (t.SikildiMi) sayi++;
+            return sayi;
+        }
+    }
+
     // Fareye basıldığı an: en yakın bitmemiş tekerleği seç.
-    public void Bas(Vector2 fare)
+    public override void Bas(Vector2 fare)
     {
         secili = null;
         float enYakin = tutmaMesafesi;
@@ -44,14 +59,14 @@ public class TekerlekGorevi : MonoBehaviour
     }
 
     // Fare basılı tutulurken her karede.
-    public void Tut(Vector2 fare, float gecenSure)
+    public override void Tut(Vector2 fare, float gecenSure)
     {
         if (secili == null) return;
         if (secili.YuvadaMi) Sik(fare, gecenSure);
         else Surukle(fare);
     }
 
-    public void Birak()
+    public override void Birak()
     {
         secili = null;
     }
