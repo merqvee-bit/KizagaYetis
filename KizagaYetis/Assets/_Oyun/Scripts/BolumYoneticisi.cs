@@ -22,7 +22,8 @@ public class BolumYoneticisi : MonoBehaviour
     [Header("Arayüz")]
     [SerializeField] private TMP_Text sureYazisi;
     [SerializeField] private TMP_Text skorYazisi;
-    [SerializeField] private TMP_Text seriYazisi;   // "Seri x1,2"; seri yokken gizli
+    [SerializeField] private GameObject seriKutusu; // seri yokken gizli
+    [SerializeField] private TMP_Text seriYazisi;   // kutunun içinde: "Seri x1,2"
     [SerializeField] private TMP_Text kazancYazisi; // oyun bitince kısa süre "+330"
     [SerializeField] private Image[] canlar; // her hak bir çan
     [SerializeField] private Sprite canDolu;
@@ -266,7 +267,7 @@ public class BolumYoneticisi : MonoBehaviour
         int saniye = Mathf.CeilToInt(KalanSure);
         sureYazisi.text = $"{saniye / 60}:{saniye % 60:00}";
         skorYazisi.text = Skor.ToString();
-        seriYazisi.gameObject.SetActive(Seri > 0);
+        seriKutusu.SetActive(Seri > 0);
         seriYazisi.text = "Seri " + Puanlama.CarpanYazisi(Seri); // sıradaki oyunun çarpanı
         for (int i = 0; i < canlar.Length; i++)
             canlar[i].sprite = i < KalanHak ? canDolu : canSoluk;

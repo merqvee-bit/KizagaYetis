@@ -270,8 +270,9 @@ public static partial class SahneKurucu
         Yerlestir(yer, ust, x, y, en, boy);
         if (logo == null) return;
         ResimKoy("Menu/LogoYeri", yer.transform, 0f, 0f, en);
+        KutuKoy("Beyaz", yer.transform, "#FFFFFF", 0f, 0f, en * 0.95f, boy * 0.86f, en * 0.045f); // logonun zemini beyaz, kartınki hafif mor; kare belli olmasın
         var nesne = new GameObject("ToyzzShopLogosu", typeof(Image));
-        Yerlestir(nesne, yer.transform, 0f, 0f, en * 0.88f, boy * 0.74f);
+        Yerlestir(nesne, yer.transform, 0f, 0f, en * 0.9f, boy * 0.85f);
         var resim = nesne.GetComponent<Image>();
         resim.sprite = logo;
         resim.preserveAspect = true; // logonun oranı bozulmaz

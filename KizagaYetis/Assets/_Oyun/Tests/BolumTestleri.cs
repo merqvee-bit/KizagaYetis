@@ -33,6 +33,7 @@ public class BolumTestleri : TestTemeli
             while (!gorev.Bitti && !bolum.BolumBitti) HareketYap(gorev);
             Assert.AreEqual(puan, bolum.Skor, gorev.name + " bitince");
             while (bolum.AcikGorev != null && !bolum.BolumBitti) Bekle(0.1f);
+            if (oyun == 2) Goruntu("seri_oda" + no); // "Seri x1,2" kutusu üç odada da okunmalı
         }
         Debug.Log("ROBOT_BOLUM_KALAN " + no + ": " + bolum.KalanSure.ToString("0.0") + " sn");
         Assert.IsTrue(bolum.Kazandi);

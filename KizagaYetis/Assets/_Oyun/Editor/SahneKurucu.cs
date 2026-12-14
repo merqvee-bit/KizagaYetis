@@ -405,8 +405,11 @@ public static partial class SahneKurucu
         for (int i = 0; i < canlar.Length; i++)
             canlar[i] = Gorsel("Can", "Can" + (i + 1), t, 80f * (i - (canlar.Length - 1) / 2f), 469f, false);
 
-        TMP_Text seri = Yazi("SeriYazisi", t, "Seri x1,1", 40f, 0f, 400f, 240f, 60f, TextAlignmentOptions.Center, "#FFE14D", true);
-        seri.gameObject.SetActive(false);
+        // Çanların altında beyaz kenarlı koyu yeşil kutu: arkasında ne çizili olursa olsun okunur.
+        Image seriKutusu = KutuKoy("SeriYazisi", t, "#FFFFFF", 0f, 396f, 216f, 60f, 26f);
+        KutuKoy("Zemin", seriKutusu.transform, "#1C7A5E", 0f, 0f, 204f, 48f, 20f);
+        TMP_Text seri = Yazi("Yazi", seriKutusu.transform, "Seri x1,1", 36f, 0f, 1f, 196f, 46f, TextAlignmentOptions.Center, "#FFFFFF", false);
+        seriKutusu.gameObject.SetActive(false);
         TMP_Text kazanc = Yazi("KazancYazisi", t, "+300", 84f, 90f, 130f, 500f, 110f, TextAlignmentOptions.Center, "#FFE14D", true);
         kazanc.gameObject.SetActive(false);
 
@@ -445,6 +448,7 @@ public static partial class SahneKurucu
         UnityEventTools.AddPersistentListener(kapat.GetComponent<Button>().onClick, bolum.PencereyiKapat);
         Bagla(bolum, "sureYazisi", sure);
         Bagla(bolum, "skorYazisi", skor);
+        Bagla(bolum, "seriKutusu", seriKutusu.gameObject);
         Bagla(bolum, "seriYazisi", seri);
         Bagla(bolum, "kazancYazisi", kazanc);
         ListeBagla(bolum, "canlar", canlar);

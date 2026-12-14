@@ -18,6 +18,7 @@ public class AkisTestleri : TestTemeli
         yield return SahneAc(Menu);
         yield return null;
         Goruntu("menu_ana");
+        LogoGorunmeli("ana menü");
         Assert.AreEqual("OynaDugmesi", Alttaki(GameObject.Find("OynaDugmesi").transform.position), "Görünmeyen ışık da tıklanır");
         var dugmeler = (RectTransform)GameObject.Find("Dugmeler").transform;
         var ilk = (RectTransform)dugmeler.GetChild(0);
@@ -67,12 +68,14 @@ public class AkisTestleri : TestTemeli
             yield return new WaitForSeconds(0.5f);
             Assert.AreEqual(no != 2, GameObject.Find("RozetBildirimi") != null, "Bildirim sadece yeni rozette çıkar");
             Goruntu("sonuc_bolum" + no);
+            LogoGorunmeli("sonuç " + no);
             Assert.AreEqual(toplam, Kayit.Skorlar().Single().skor, "Her bölümden sonra toplam tabloya yazılır, aynı yarış tek satırdır");
             Tikla("AnaDugme");
         }
 
         yield return null;
         Goruntu("isim_yazma");
+        LogoGorunmeli("isim yazma");
         Assert.AreEqual(toplam, Kayit.Skorlar()[0].skor, "Toplam, isim yazılmadan önce de kayıtlı olmalı");
         GameObject.Find("IsimKutusu").GetComponent<TMP_InputField>().text = "Ayşegül";
         Tikla("KaydetDugmesi");
@@ -85,6 +88,7 @@ public class AkisTestleri : TestTemeli
         Tikla("SkorlarDugmesi");
         yield return null;
         Goruntu("menu_skorlar");
+        Assert.AreEqual(2, LogoGorunmeli("skor tablosu"), "Skor tablosunun kendi logosu perdenin önünde durur");
         Assert.AreEqual("Ayşegül", GameObject.Find("Satir1").transform.Find("Isim").GetComponent<TMP_Text>().text);
         Tikla("GeriDugmesi");
         Tikla("RozetlerDugmesi");
@@ -95,6 +99,14 @@ public class AkisTestleri : TestTemeli
         yield return null;
         Goruntu("menu_bolum_secimi_acik");
         Assert.IsTrue(GameObject.Find("BolumKarti3").GetComponent<Button>().interactable);
+    }
+
+    private static int LogoGorunmeli(string ekran)
+    {
+        Image[] logolar = Object.FindObjectsByType<Image>(FindObjectsSortMode.None).Where(i => i.name == "ToyzzShopLogosu").ToArray();
+        Assert.Greater(logolar.Length, 0, ekran + " ekranında logo yok");
+        foreach (Image logo in logolar) Assert.IsTrue(logo.sprite != null && logo.preserveAspect, ekran + ": logonun oranı korunmalı");
+        return logolar.Length;
     }
 
     private static string CalanMuzik() =>

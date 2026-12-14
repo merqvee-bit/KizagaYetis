@@ -37,7 +37,7 @@ public static partial class SahneKurucu
         CikisKoy(sira, MenuDugmeEni, MenuDugmeBoyu);
 
         Bagla(menu, "bolumPaneli", BolumSecimiKur(t, menu));
-        Bagla(menu, "skorPaneli", SkorPaneliKur(t, menu));
+        Bagla(menu, "skorPaneli", SkorPaneliKur(t, menu, logoYeri));
         Bagla(menu, "rozetPaneli", RozetPaneliKur(t, menu));
         SeslerKoy("MuzikMenu");
         EditorSceneManager.SaveScene(sahne, MenuYolu);
@@ -98,11 +98,12 @@ public static partial class SahneKurucu
         Yazi("No", kart, (i + 1).ToString(), 64f, -186f, 267f, 90f, 90f, TextAlignmentOptions.Center, numaraRengi, false);
         Sigdir(Yazi("Ad", kart, ayarlar[i].ad, 42f, 10f, -112f, 380f, 70f, TextAlignmentOptions.Center, adRengi, false));
     }
-    private static GameObject SkorPaneliKur(Transform t, AnaMenu menu)
+    private static GameObject SkorPaneliKur(Transform t, AnaMenu menu, YerlesimSatiri logoYeri)
     {
         Transform govde = PanelKur("SkorPaneli", t, "Skor tablosu", 1.15f);
         TabloKur(govde);
         GeriKoy(govde, menu);
+        LogoKoy(govde.parent, logoYeri.x * 100f, logoYeri.y * 100f, logoYeri.en * 100f); // ana menüdekiyle aynı yerde, perdenin önünde
         govde.parent.gameObject.SetActive(false);
         return govde.parent.gameObject;
     }
