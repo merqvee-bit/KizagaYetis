@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12100 1000" width="12100" height="1000">
+<!-- ELF: 700'luk elf olcusu -->
+<g id="YuzEyvah"><rect id="Cerceve" width="1000" height="1000" fill="#010203"/>
+  <g stroke-linecap="round" stroke-linejoin="round">
+  <ellipse cx="235" cy="545" rx="74" ry="72" fill="#A9705A"/><ellipse cx="232" cy="540" rx="74" ry="72" fill="#FFF"/><ellipse cx="471" cy="545" rx="74" ry="72" fill="#A9705A"/><ellipse cx="468" cy="540" rx="74" ry="72" fill="#FFF"/>
+  <circle cx="238" cy="540" r="17" fill="#8A3A20"/><circle cx="238" cy="540" r="10" fill="#3A120C"/><circle cx="233" cy="534" r="5" fill="#FFF"/>
+  <circle cx="462" cy="540" r="17" fill="#8A3A20"/><circle cx="462" cy="540" r="10" fill="#3A120C"/><circle cx="457" cy="534" r="5" fill="#FFF"/>
+  <path d="M312 626C312 600 330 596 350 596C370 596 388 600 388 626C388 646 370 652 350 652C330 652 312 646 312 626Z" fill="#8A2A22"/><path d="M324 640C332 628 368 628 376 640C368 650 332 650 324 640Z" fill="#FF8090"/></g>
+</g>
+<g id="YuzMutlu" transform="translate(1100 0)"><rect id="Cerceve" width="1000" height="1000" fill="#010203"/>
+  <ellipse cx="235" cy="545" rx="70" ry="66" fill="#A9705A"/><ellipse cx="232" cy="540" rx="70" ry="66" fill="#FFF"/><ellipse cx="471" cy="545" rx="70" ry="66" fill="#A9705A"/><ellipse cx="468" cy="540" rx="70" ry="66" fill="#FFF"/>
+  <circle cx="256" cy="540" r="33" fill="#8A3A20"/><circle cx="256" cy="540" r="20" fill="#3A120C"/><circle cx="246" cy="529" r="10" fill="#FFF"/><circle cx="268" cy="552" r="5" fill="#FFF"/>
+  <circle cx="492" cy="540" r="33" fill="#8A3A20"/><circle cx="492" cy="540" r="20" fill="#3A120C"/><circle cx="482" cy="529" r="10" fill="#FFF"/><circle cx="504" cy="552" r="5" fill="#FFF"/>
+  <path d="M302 604C330 612 370 612 398 604C396 636 378 652 350 652C322 652 304 636 302 604Z" fill="#8A2A22"/><path d="M322 638C334 628 366 628 378 638C370 648 362 652 350 652C338 652 330 648 322 638Z" fill="#FF8090"/>
+</g>
+<g id="YuzSevgi" transform="translate(2200 0)"><rect id="Cerceve" width="1000" height="1000" fill="#010203"/>
+  <g fill="none" stroke="#55190F" stroke-width="13" stroke-linecap="round"><path d="M172 566C186 512 278 512 292 566"/><path d="M408 566C422 512 514 512 528 566"/></g>
+  <path d="M302 598C330 606 370 606 398 598C396 634 378 650 350 650C322 650 304 634 302 598Z" fill="#8A2A22"/><path d="M322 636C334 626 366 626 378 636C370 646 362 650 350 650C338 650 330 646 322 636Z" fill="#FF8090"/>
+</g>
+<g id="KollarEyvah" transform="translate(3300 0)"><rect id="Cerceve" width="1000" height="1000" fill="#010203"/>
+  <g fill="none" stroke-linecap="round"><path d="M276 728C224 760 168 742 152 682" stroke="#3A56B5" stroke-width="54"/><path d="M276 728C224 760 168 742 152 682" stroke="#83A6FA" stroke-width="42"/><path d="M424 728C476 760 532 742 548 682" stroke="#3A56B5" stroke-width="54"/><path d="M424 728C476 760 532 742 548 682" stroke="#6F93F0" stroke-width="42"/></g>
+  <g fill="#FFD3AE" stroke="#C04A20" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M122 676C112 642 118 606 136 600C148 596 154 604 156 612C160 602 174 602 176 614C184 606 196 612 194 628C192 650 188 664 180 678Z"/><path d="M156 612L155 636M176 614L174 638" fill="none"/><path d="M578 676C588 642 582 606 564 600C552 596 546 604 544 612C540 602 526 602 524 614C516 606 504 612 506 628C508 650 512 664 520 678Z"/><path d="M544 612L545 636M524 614L526 638" fill="none"/></g>
+</g>
+<g id="KollarHavada" transform="translate(4400 0)"><rect id="Cerceve" width="1000" height="1000" fill="#010203"/>
+  <g fill="none" stroke-linecap="round"><path d="M268 714C238 735 226 765 230 800" stroke="#3A56B5" stroke-width="54"/><path d="M268 714C238 735 226 765 230 800" stroke="#83A6FA" stroke-width="42"/><path d="M430 724C490 768 586 748 622 690" stroke="#3A56B5" stroke-width="54"/><path d="M430 724C490 768 586 748 622 690" stroke="#6F93F0" stroke-width="42"/></g>
+  <g fill="#FFD3AE" stroke="#C04A20" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M203 800C192 830 210 850 234 849C260 848 268 826 258 800Z"/><path d="M222 847L222 830M240 848L240 830" fill="none"/><path d="M600 676C590 646 604 622 630 622C656 622 672 648 660 676C652 696 610 696 600 676Z"/><path d="M622 640L622 660M642 640L642 660" fill="none"/></g>
+</g>
+<g id="KollarVerir" transform="translate(5500 0)"><rect id="Cerceve" width="1000" height="1000" fill="#010203"/>
+  <g fill="none" stroke-linecap="round"><path d="M430 724C490 778 590 786 690 752" stroke="#3A56B5" stroke-width="54"/><path d="M430 724C490 778 590 786 690 752" stroke="#6F93F0" stroke-width="42"/><path d="M268 714C238 735 226 765 230 800" stroke="#3A56B5" stroke-width="54"/><path d="M268 714C238 735 226 765 230 800" stroke="#83A6FA" stroke-width="42"/></g>
+  <g fill="#FFD3AE" stroke="#C04A20" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><g transform="translate(168 -26) rotate(-12 560 766)"><path d="M532 742C562 724 604 734 606 762C608 792 566 806 538 798C520 790 518 754 532 742Z"/><path d="M576 752L600 750M578 772L604 772" fill="none"/></g></g>
+</g>
+<!-- NOEL BABA: 1000'lik kaynak olcusu -->
+<g id="NoelGozMutlu" transform="translate(6600 0)"><rect id="Cerceve" width="1000" height="1000" fill="#010203"/>
+  <g fill="none" stroke="#6B2A22" stroke-width="11" stroke-linecap="round"><path d="M692 416C704 372 750 372 762 416"/><path d="M800 414C812 368 862 368 874 414"/></g>
+</g>
+<g id="NoelAgizMutlu" transform="translate(7700 0)"><rect id="Cerceve" width="1000" height="1000" fill="#010203"/>
+  <path d="M744 497C758 502 772 494 780 486C788 494 802 502 816 497C814 528 800 544 780 544C760 544 746 528 744 497Z" fill="#8A1F35"/><path d="M757 528C766 518 794 518 803 528C797 539 789 544 780 544C771 544 763 539 757 528Z" fill="#FF8090"/>
+</g>
+<g id="NoelYer" transform="translate(8800 0)"><rect id="Cerceve" width="1000" height="1000" fill="#010203"/>
+  <path d="M746 496C758 501 772 494 780 486C788 494 802 501 814 496C814 526 800 542 780 542C760 542 746 526 746 496Z" fill="#8A1F35"/>
+  <g transform="translate(782 556)"><path d="M3 5m-43 0a43 43 0 1 0 86 0a43 43 0 1 0 -86 0Z" fill="#A8621E" transform="translate(0 1)"/><path d="M-36 -22C-30 -14 -20 -18 -18 -26C-10 -18 0 -20 2 -28C8 -20 20 -20 22 -30C32 -22 34 -18 38 -19C46 -2 44 22 28 34C12 47 -14 46 -29 32C-44 18 -46 -6 -36 -22Z" fill="#F0B267"/><g fill="#7A3B1C"><circle cx="-12" cy="0" r="6.5"/><circle cx="18" cy="-4" r="6"/><circle cx="6" cy="18" r="7"/><circle cx="-22" cy="18" r="5.5"/><circle cx="28" cy="14" r="5.5"/></g></g>
+  <g fill="#F0B267" stroke="#A8621E" stroke-width="2.5"><circle cx="832" cy="520" r="6"/><circle cx="848" cy="546" r="4.5"/><circle cx="724" cy="524" r="5"/><circle cx="846" cy="506" r="3.5"/></g>
+</g>
+<g id="NoelKolYer" transform="translate(9900 0)"><rect id="Cerceve" width="1000" height="1000" fill="#010203"/>
+  <path d="M628 556C598 582 582 650 594 704C610 734 654 730 690 696L734 646L694 600L660 622C664 598 658 572 646 552Z" fill="#B01F3C" transform="translate(3 5)"/>
+  <path d="M628 556C598 582 582 650 594 704C610 734 654 730 690 696L734 646L694 600L660 622C664 598 658 572 646 552Z" fill="#FF4A5E"/><path d="M613 602C602 624 601 650 606 672" fill="none" stroke="#FFB0B8" stroke-width="13" stroke-linecap="round"/><path d="M660 622C656 636 648 646 638 652" fill="none" stroke="#B01F3C" stroke-width="5" stroke-linecap="round"/>
+  <path d="M722 618C718 586 742 566 768 576C792 586 798 612 782 632C766 648 734 644 722 618Z" fill="#1F7A4A" transform="translate(2 5)"/><path d="M722 618C718 586 742 566 768 576C792 586 798 612 782 632C766 648 734 644 722 618Z" fill="#3BB273"/>
+  <path d="M736 594C728 574 738 560 750 562C764 564 768 580 764 596Z" fill="#3BB273"/><path d="M764 594C766 580 762 566 750 562" fill="none" stroke="#1F7A4A" stroke-width="4.5" stroke-linecap="round"/>
+  <g transform="rotate(48 714 626)"><rect x="678" y="612" width="76" height="34" rx="17" fill="#8D8FC4" transform="translate(4 2)"/><rect x="678" y="610" width="76" height="34" rx="17" fill="#FFF"/></g>
+</g>
+<g id="NoelKolAl" transform="translate(11000 0)"><rect id="Cerceve" width="1000" height="1000" fill="#010203"/>
+  <path d="M644 552C596 566 548 596 510 624L538 686C588 694 640 680 674 644C670 612 662 578 644 552Z" fill="#B01F3C" transform="translate(3 5)"/><path d="M644 552C596 566 548 596 510 624L538 686C588 694 640 680 674 644C670 612 662 578 644 552Z" fill="#FF4A5E"/><path d="M618 580C590 592 566 608 546 622" fill="none" stroke="#FFB0B8" stroke-width="13" stroke-linecap="round"/>
+  <path d="M514 634C500 620 474 622 456 634C440 646 438 672 454 686C474 702 506 698 522 682Z" fill="#1F7A4A" transform="translate(2 5)"/><path d="M514 634C500 620 474 622 456 634C440 646 438 672 454 686C474 702 506 698 522 682Z" fill="#3BB273"/><path d="M480 634C472 618 480 600 492 604C504 608 506 622 502 638Z" fill="#3BB273"/><path d="M502 634C506 622 504 608 492 604" fill="none" stroke="#1F7A4A" stroke-width="4.5" stroke-linecap="round"/>
+  <g transform="rotate(66 526 654)"><rect x="486" y="640" width="80" height="34" rx="17" fill="#8D8FC4" transform="translate(4 -1)"/><rect x="486" y="638" width="80" height="34" rx="17" fill="#FFF"/></g>
+</g>
+</svg>
