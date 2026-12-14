@@ -1,11 +1,13 @@
 #if UNITY_EDITOR
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using System.IO;
 using System.Reflection;
 using NUnit.Framework;
 using UnityEditor.SceneManagement;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
@@ -14,19 +16,61 @@ public abstract class TestTemeli
 {
     protected const float Sure = 0.02f; // bir kare
     protected const string Bolum1 = "Assets/_Oyun/Scenes/Bolum1.unity";
-    protected const string Deneme = "Assets/_Oyun/Scenes/Deneme.unity";
+    protected const string Bolum2 = "Assets/_Oyun/Scenes/Bolum2.unity";
+    protected const string Bolum3 = "Assets/_Oyun/Scenes/Bolum3.unity";
+    protected const string Menu = "Assets/_Oyun/Scenes/Menu.unity";
 
     protected BolumYoneticisi bolum;
     protected NoelBaba noel;
     protected OyunPenceresi pencere;
 
-    protected IEnumerator SahneAc(string yol)
+    // Testler ayrı bir kayıt kullanır; oyuncunun rozetleri ve skorları bozulmaz.
+    [SetUp]
+    public void KaydiAyir()
+    {
+        Kayit.OnEk = "Test_";
+        Kayit.Sifirla();
+    }
+
+    [TearDown]
+    public void KaydiGeriVer()
+    {
+        Kayit.Sifirla();
+        Kayit.OnEk = "";
+        Akis.HikayeyiAtla = false;
+    }
+
+    protected IEnumerator SahneAc(string yol, bool hikaye = false)
     {
         UnityEngine.Random.InitState(7);
+        Akis.HikayeyiAtla = !hikaye;
         EditorSceneManager.LoadSceneInPlayMode(yol, new LoadSceneParameters(LoadSceneMode.Single));
         yield return null;
-        SahneyiBul();
+        if (yol != Menu) SahneyiBul();
     }
+
+    // Düğmenin açtığı sahne yüklensin diye iki kare bekler.
+    protected IEnumerator GecisiBekle(string beklenenSahne)
+    {
+        yield return null;
+        yield return null;
+        Assert.AreEqual(beklenenSahne, SceneManager.GetActiveScene().name);
+        if (beklenenSahne != "Menu") SahneyiBul();
+    }
+
+    // Beş oyunu da bitirir; Noel Baba hiç gelmez.
+    protected void HepsiniBitir()
+    {
+        NoelGelmesin();
+        foreach (Gorev gorev in Oyunlar())
+        {
+            Ac(gorev.name);
+            OynaBitir(gorev);
+            Bekle(1.2f);
+        }
+    }
+
+    protected Gorev[] Oyunlar() => pencere.transform.Find("Icerik").GetComponentsInChildren<Gorev>(true);
 
     protected void SahneyiBul()
     {
@@ -60,6 +104,7 @@ public abstract class TestTemeli
     {
         if (noel.Durum == NoelDurumu.ArkasiDonuk && durum != NoelDurumu.ArkasiDonuk) NoelSuresi(0.1f);
         for (int i = 0; i < 2000 && noel.Durum != durum; i++) bolum.Ilerle(Sure, basili, pencere.Dunya(yerel));
+        if (bolum.BolumBitti) return; // beklerken bölüm bittiyse Noel Baba olduğu yerde kalır
         Assert.AreEqual(durum, noel.Durum);
     }
 
@@ -76,6 +121,7 @@ public abstract class TestTemeli
     // Bir kare oynar. Noel Baba geldiyse fareyi bırakıp gitmesini bekler ve "kesildi" anlamında false döner.
     protected bool Kare(bool basili, Vector2 yerel)
     {
+        if (bolum.BolumBitti) return false; // artık kimse gelip gitmez
         if (noel.Durum != NoelDurumu.ArkasiDonuk)
         {
             DurumaKadar(NoelDurumu.ArkasiDonuk, false, yerel);
@@ -138,7 +184,7 @@ public abstract class TestTemeli
             case DikmeGorevi _:
                 int nokta = 1;
                 while (!Gorunur(gorev, "Nokta" + nokta)) nokta++;
-                TikVer(Yeri(gorev, "Nokta" + nokta));
+                Surukle(Yeri(gorev, "Nokta" + nokta), Yeri(gorev, "Nokta" + (nokta + 1)));
                 break;
 
             case BoyamaGorevi _:
@@ -203,6 +249,15 @@ public abstract class TestTemeli
                 Kare(false, yer);
                 break;
         }
+    }
+
+    // Gerçek fare bu noktaya bassa hangi arayüz nesnesi tıklanır; arayüz yoksa null.
+    protected static string Alttaki(Vector3 dunya)
+    {
+        var olay = new PointerEventData(EventSystem.current) { position = Camera.main.WorldToScreenPoint(dunya) };
+        var bulunan = new List<RaycastResult>();
+        EventSystem.current.RaycastAll(olay, bulunan);
+        return bulunan.Count == 0 ? null : bulunan[0].gameObject.name;
     }
 
     // --- Görüntü ---

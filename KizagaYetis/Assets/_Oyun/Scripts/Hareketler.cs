@@ -55,7 +55,7 @@ public class Surukleme
 
 public enum TikSonucu { Bos, Dogru, Yanlis }
 
-// 2) Sırayla tıkla: dikme, ksilofon, kutu kapakları.
+// 2) Sırayla tıkla: ksilofon, kutu kapakları.
 public class SiraliTiklama
 {
     private readonly IReadOnlyList<Parca> parcalar;
@@ -99,7 +99,7 @@ public class SiraliTiklama
     }
 }
 
-// 3) Basılı tutup gezdir: boyama, kızak parlatma.
+// 3) Basılı tutup gezdir: boyama, kızak parlatma, dikme.
 public class Gezdirme
 {
     private Vector2 son;

@@ -2,7 +2,6 @@
 using System.Collections;
 using System.Reflection;
 using NUnit.Framework;
-using UnityEditor;
 using UnityEngine;
 using UnityEngine.TestTools;
 
@@ -24,7 +23,7 @@ public class OyunTestleri : TestTemeli
         Assert.IsNull(bolum.AcikGorev, "Pencere kendi kapanmalı");
         Transform yuva = GameObject.Find("GorevYuvasi" + (gorev.transform.GetSiblingIndex() + 1)).transform;
         Assert.IsTrue(yuva.Find("Tik").gameObject.activeSelf, "Biten oyunun yuvası tiklenmeli");
-        Assert.AreEqual(2, bolum.KalanHak);
+        Assert.AreEqual(0, bolum.Yakalanma);
     }
 
     [UnityTest]
@@ -47,21 +46,32 @@ public class OyunTestleri : TestTemeli
     {
         yield return Baslat(Bolum1);
         Gorev gorev = Ac("Dikme");
-        TikVer(Yeri(gorev, "Nokta2"));
-        Assert.AreEqual(0f, gorev.Ilerleme, "Sırası gelmeyen nokta sayılmaz");
+        Surukle(Yeri(gorev, "Nokta2"), Yeri(gorev, "Nokta3"));
+        Assert.AreEqual(0f, gorev.Ilerleme, "Sırası gelmeyen noktadan başlanmaz");
         TikVer(Yeri(gorev, "Nokta1"));
         TikVer(Yeri(gorev, "Nokta2"));
+        Assert.AreEqual(0f, gorev.Ilerleme, "Tıklamak yetmez, sürüklemek gerekir");
+        Surukle(Yeri(gorev, "Nokta1"), Yeri(gorev, "Nokta2"));
+        Surukle(Yeri(gorev, "Nokta2"), Yeri(gorev, "Nokta3"));
         float ilerleme = gorev.Ilerleme;
         Assert.AreEqual(2f / 6f, ilerleme, 0.001f);
         BakipGitsin();
         Assert.AreEqual(ilerleme, gorev.Ilerleme, "Dikişler kalmalı");
+
+        Vector2 uc = Yeri(gorev, "Nokta3");
+        Kare(true, uc);
+        for (int i = 1; i <= 8; i++) Kare(true, Vector2.Lerp(uc, Yeri(gorev, "Nokta4"), i / 16f));
+        Assert.IsTrue(Gorunur(gorev, "Iplik"));
+        Goruntu("dikme_iplik");
+        Kare(false, uc);
+        Assert.IsFalse(gorev.ParcaElde);
         BitirVeKontrolEt(gorev);
     }
 
     [UnityTest]
     public IEnumerator Paketleme()
     {
-        yield return Baslat(Deneme);
+        yield return Baslat(Bolum2);
         Gorev gorev = Ac("Paketleme");
         TikVer(Yeri(gorev, "Kapak3"));
         Assert.IsTrue(Gorunur(gorev, "Kapak3"), "Sırası gelmeyen kapak kapanmaz");
@@ -77,7 +87,7 @@ public class OyunTestleri : TestTemeli
     [UnityTest]
     public IEnumerator RobotPili()
     {
-        yield return Baslat(Deneme);
+        yield return Baslat(Bolum3);
         var gorev = (RobotPiliGorevi)Ac("RobotPili");
         Vector2 ev = Yeri(gorev, "Pil1");
         Surukle(ev, Yeri(gorev, "PilYuvasi1"));
@@ -137,7 +147,7 @@ public class OyunTestleri : TestTemeli
     [UnityTest]
     public IEnumerator Ksilofon()
     {
-        yield return Baslat(Deneme);
+        yield return Baslat(Bolum2);
         var gorev = (KsilofonGorevi)Ac("Ksilofon");
         TikVer(Yeri(gorev, "Cubuk1"));
         Assert.AreEqual(0f, gorev.Ilerleme, "Sıra gösterilirken basmak sayılmaz");
@@ -180,37 +190,32 @@ public class OyunTestleri : TestTemeli
         BitirVeKontrolEt(gorev);
     }
 
-    // PLAN.md'deki "ikinci gelişinde" sayıları: prefab'daki sayı değişince oyun ona göre kurulmalı ve bitmeli.
+    // PLAN.md bölüm 4'teki "ikinci gelişinde" sayıları: oyun sonraki bölümde daha zor olmalı ve yine bitmeli.
     [UnityTest]
-    public IEnumerator ZorlukSayilariDegisinceDeBiter()
+    public IEnumerator IkinciGelisiDahaZordur()
     {
-        yield return Baslat(Deneme);
-        ZorlugunuDene("Dikme", "dikisSayisi", 9);
-        ZorlugunuDene("Boyama", "fircaYaricapi", 17f);
-        ZorlugunuDene("Tren", "vagonSayisi", 4);
-        ZorlugunuDene("Paketleme", "kutuSayisi", 2);
-        ZorlugunuDene("Ksilofon", "notaSayilari", new[] { 3, 4, 5 });
-        ZorlugunuDene("Kurma", "gerekenTur", 6f);
+        yield return Baslat(Bolum2);
+        ZoruDene("Dikme", "dikisSayisi", 9);
+        ZoruDene("Boyama", "fircaYaricapi", 17f);
+        ZoruDene("Tren", "vagonSayisi", 4);
+        yield return Baslat(Bolum3);
+        ZoruDene("Paketleme", "kutuSayisi", 2);
+        ZoruDene("Ksilofon", "notaSayilari", new[] { 3, 4, 5 });
+        ZoruDene("Kurma", "gerekenTur", 6f);
     }
 
-    private void ZorlugunuDene(string ad, string alan, object deger)
+    private void ZoruDene(string ad, string alan, object beklenen)
     {
-        var prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Oyun/Prefabs/Gorev/" + ad + ".prefab");
-        Gorev gorev = Object.Instantiate(prefab, pencere.transform.Find("Icerik")).GetComponent<Gorev>();
-        gorev.name = ad;
-        gorev.GetType().GetField(alan, BindingFlags.NonPublic | BindingFlags.Instance).SetValue(gorev, deger);
-        gorev.Hazirla();
-        pencere.Ac(gorev);
-        bool cekildi = false;
-        OynaBitir(gorev, () => { Goruntu("zor_" + ad); cekildi = true; });
-        Assert.IsTrue(cekildi);
-        pencere.Kapat();
+        Gorev gorev = Ac(ad);
+        Assert.AreEqual(beklenen, gorev.GetType().GetField(alan, BindingFlags.NonPublic | BindingFlags.Instance).GetValue(gorev), ad);
+        OynaBitir(gorev, () => Goruntu("zor_" + ad));
+        Bekle(1.2f);
     }
 
     [UnityTest]
     public IEnumerator KizakParlatma()
     {
-        yield return Baslat(Deneme);
+        yield return Baslat(Bolum3);
         Gorev gorev = Ac("KizakParlatma");
         Surukle(new Vector2(-400f, 200f), new Vector2(400f, 200f));
         Assert.AreEqual(0f, gorev.Ilerleme, "Lekenin dışını ovmak sayılmaz");

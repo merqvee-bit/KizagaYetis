@@ -161,6 +161,7 @@ public class KsilofonGorevi : Gorev
     {
         Sondur();
         haleler[no].SetActive(true);
+        Sesler.Cal(Ses.Nota1 + no); // uzun çubuk kalın, kısa çubuk ince
         parlamaKalan = ParlamaSuresi;
     }
 

@@ -93,6 +93,7 @@ public class BoyamaGorevi : Gorev
         gezdirme.Gez(fare, fircaYaricapi * 0.35f, (nokta, yol) =>
         {
             if (RoketMi(nokta)) roketteyiz = true;
+            if (roketteyiz && yol > 0f) Sesler.Surdur(Ses.Surtme, 0.9f);
             Boya(nokta);
         });
         if (Bitti) HepsiniAc();

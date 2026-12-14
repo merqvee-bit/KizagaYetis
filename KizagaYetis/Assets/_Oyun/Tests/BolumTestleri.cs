@@ -1,9 +1,7 @@
 #if UNITY_EDITOR
 using System.Collections;
-using System.Collections.Generic;
 using NUnit.Framework;
 using UnityEngine;
-using UnityEngine.EventSystems;
 using UnityEngine.TestTools;
 using UnityEngine.UI;
 
@@ -18,26 +16,31 @@ public class BolumTestleri : TestTemeli
         yield return SahneAc(Bolum1);
     }
 
+    // Üç bölüm de gerçek Noel Baba ile, dikkatli oynayınca hiç yakalanmadan ve süresinde bitmeli.
     [UnityTest]
-    public IEnumerator DikkatliOyuncuBeslisiniBitiripKazanir()
+    public IEnumerator DikkatliOyuncuUcBolumuDeBitirir([Values(1, 2, 3)] int no)
     {
-        Goruntu("1_baslangic");
+        yield return SahneAc(new[] { Bolum1, Bolum2, Bolum3 }[no - 1]);
+        Goruntu("bolum" + no + "_baslangic");
         Assert.IsNotNull(GameObject.Find("SecYazisi"), "Başta ne yapılacağı yazmalı");
-        int puan = 0;
-        foreach (string ad in new[] { "Dikme", "Boyama", "Pamuk", "Kurma", "Tren" })
+        int hak = bolum.KalanHak, oyun = 0, puan = 0;
+        Assert.AreEqual(no == 1 ? 2 : 1, hak);
+        Assert.AreEqual(new[] { 100f, 120f, 150f }[no - 1], bolum.KalanSure, 1f);
+        foreach (Gorev gorev in Oyunlar())
         {
-            Gorev gorev = Ac(ad);
+            puan += new[] { 300, 330, 360, 390, 420 }[oyun++]; // seri her oyunda 0,1 büyür
+            Ac(gorev.name);
             while (!gorev.Bitti && !bolum.BolumBitti) HareketYap(gorev);
+            Assert.AreEqual(puan, bolum.Skor, gorev.name + " bitince");
             while (bolum.AcikGorev != null && !bolum.BolumBitti) Bekle(0.1f);
-            puan += 300;
-            Assert.AreEqual(puan, bolum.Skor, ad + " bitince");
         }
-        Debug.Log("ROBOT_BOLUM_KALAN " + bolum.KalanSure.ToString("0.0") + " sn");
-        Goruntu("5_kazandi");
-        Assert.IsTrue(bolum.BolumBitti);
+        Debug.Log("ROBOT_BOLUM_KALAN " + no + ": " + bolum.KalanSure.ToString("0.0") + " sn");
         Assert.IsTrue(bolum.Kazandi);
-        Assert.AreEqual(2, bolum.KalanHak, "Uyarıda bırakan hiç yakalanmamalı");
-        yield return null;
+        Assert.AreEqual(5, oyun);
+        Assert.AreEqual(hak, bolum.KalanHak, "Uyarıda bırakan hiç yakalanmamalı");
+        Assert.AreEqual(1800 + Mathf.CeilToInt(bolum.KalanSure) * 10 + hak * 200, bolum.Skor, "Süre ve hak puanı");
+        Assert.AreEqual(bolum.Skor, Kayit.BolumPuani(no));
+        Assert.IsTrue(Kayit.RozetVar(Rozet.GorunmezElf));
     }
 
     [UnityTest]
@@ -48,7 +51,7 @@ public class BolumTestleri : TestTemeli
         Assert.IsNull(GameObject.Find("PencereKapat"));
 
         Gorev dikme = Ac("Dikme");
-        TikVer(Yeri(dikme, "Nokta1"));
+        Surukle(Yeri(dikme, "Nokta1"), Yeri(dikme, "Nokta2"));
         Gorev tren = Ac("Tren"); // başka yuvaya basınca pencere o oyuna geçer
         Assert.IsFalse(dikme.gameObject.activeSelf);
         Assert.IsTrue(tren.gameObject.activeSelf);
@@ -76,24 +79,21 @@ public class BolumTestleri : TestTemeli
         Assert.AreEqual("DugmeDurdur", Alttaki(GameObject.Find("DugmeDurdur").transform.position));
     }
 
-    private static string Alttaki(Vector3 dunya)
-    {
-        var olay = new PointerEventData(EventSystem.current) { position = Camera.main.WorldToScreenPoint(dunya) };
-        var bulunan = new List<RaycastResult>();
-        EventSystem.current.RaycastAll(olay, bulunan);
-        return bulunan.Count == 0 ? null : bulunan[0].gameObject.name;
-    }
-
-    // Sahne Play'e basmadan da temiz görünsün: paneller kapalı kaydedilir.
+    // Sahne Play'e basmadan da temiz görünsün: açılıp kapanan her şey kapalı kaydedilir.
     [Test]
     public void SahnedePanellerKapaliKayitli()
     {
-        foreach (string yol in new[] { Bolum1, Deneme })
-        {
-            string sahne = System.IO.File.ReadAllText(yol);
-            foreach (string ad in new[] { "DuraklatmaPaneli", "SonucPaneli", "Yakalandin", "OyunPenceresi", "SeciliHalkasi", "Unlem" })
-                StringAssert.IsMatch(@"m_Name: " + ad + @"\r?\n(  .*\r?\n)*?  m_IsActive: 0", sahne, yol + " " + ad);
-        }
+        foreach (string yol in new[] { Bolum1, Bolum2, Bolum3 })
+            KapaliMi(yol, "DuraklatmaPaneli", "SonucPaneli", "HikayePaneli", "IsimPaneli", "RozetBildirimi", "Yakalandin",
+                "SeriYazisi", "KazancYazisi", "OyunPenceresi", "PencereKapat", "SeciliHalkasi", "Unlem", "YemeBalonu", "NoelBaba_Yiyor");
+        KapaliMi(Menu, "BolumSecimiPaneli", "SkorPaneli", "RozetPaneli");
+    }
+
+    private static void KapaliMi(string yol, params string[] adlar)
+    {
+        string sahne = System.IO.File.ReadAllText(yol);
+        foreach (string ad in adlar)
+            StringAssert.IsMatch(@"m_Name: " + ad + @"\r?\n(  .*\r?\n)*?  m_IsActive: 0", sahne, yol + " " + ad);
     }
 
     [UnityTest]
@@ -142,8 +142,9 @@ public class BolumTestleri : TestTemeli
         }
         Assert.AreEqual(NoelDurumu.Bakiyor, noel.Durum);
         Assert.AreEqual(1, bolum.KalanHak, "Aynı bakışta bir kez sayılır");
+        Assert.AreEqual(Ses.Yakalandi, Sesler.SonCalan);
         Assert.AreEqual(0f, gorev.Ilerleme, "Yakalanınca dikiş olmaz");
-        Goruntu("4_yakalandi");
+        Goruntu("yakalandi");
         yield return null;
     }
 
@@ -169,9 +170,14 @@ public class BolumTestleri : TestTemeli
         Gorev gorev = Ac("Boyama");
         Kare(true, Vector2.zero);
         DurumaKadar(NoelDurumu.Uyariyor, true, Vector2.zero);
-        Goruntu("3_uyari");
+        Assert.AreEqual(Ses.Uyari, Sesler.SonCalan);
+        float uyari = 0f;
+        for (; uyari < 0.6f; uyari += Sure) bolum.Ilerle(Sure, false, pencere.Dunya(Vector2.zero));
+        Goruntu("noel_uyari");
+        for (; noel.Durum == NoelDurumu.Uyariyor; uyari += Sure) bolum.Ilerle(Sure, false, pencere.Dunya(Vector2.zero));
+        Assert.AreEqual(2f, uyari, 0.1f, "Uyarı 2 saniye sürer");
         DurumaKadar(NoelDurumu.Bakiyor, false, Vector2.zero);
-        Goruntu("3_bakiyor");
+        Goruntu("noel_bakiyor");
         DurumaKadar(NoelDurumu.ArkasiDonuk);
         Assert.AreEqual(2, bolum.KalanHak);
         Assert.Greater(gorev.Ilerleme, 0f);
@@ -232,12 +238,14 @@ public class BolumTestleri : TestTemeli
         for (int i = 0; i < 6100 && !bolum.BolumBitti; i++) bolum.Ilerle(Sure, false, Vector2.zero);
         Assert.IsTrue(bolum.BolumBitti);
         Assert.IsFalse(bolum.Kazandi);
-        Tikla("YenidenDugmesi");
-        yield return null;
-        yield return null;
-        SahneyiBul();
+        Goruntu("sonuc_kaybetti");
+        Assert.AreEqual(1, Kayit.AcikBolum, "Kaybedince sıradaki bölüm açılmaz");
+        Assert.IsNull(GameObject.Find("YenidenDugmesi"), "Kaybedince tek düğme: Yeniden dene");
+        Tikla("AnaDugme");
+        yield return GecisiBekle("Bolum1");
+        Assert.IsFalse(bolum.HikayeAcik, "Yeniden oynarken hikâye tekrar gösterilmez");
         Assert.IsFalse(bolum.BolumBitti);
-        Assert.Greater(bolum.KalanSure, 115f);
+        Assert.Greater(bolum.KalanSure, 95f);
     }
 
     [UnityTest]
@@ -248,16 +256,48 @@ public class BolumTestleri : TestTemeli
         float sure = bolum.KalanSure;
         Tikla("DugmeDurdur");
         Assert.IsTrue(bolum.Duraklatildi);
-        Goruntu("6_duraklatildi");
+        yield return null;
+        Goruntu("duraklatildi");
         for (int i = 0; i < 100; i++) bolum.Ilerle(Sure, true, Vector2.zero);
         Tikla("PencereKapat");
         Assert.IsNotNull(bolum.AcikGorev, "Duraklatılmışken pencere değişmez");
         Assert.AreEqual(sure, bolum.KalanSure, "Duraklatılmışken süre akmamalı");
 
-        Tikla("DugmeDurdur");
+        Tikla("DevamDugmesi");
+        Assert.IsFalse(bolum.Duraklatildi);
         bolum.Ilerle(1f, false, Vector2.zero);
         Assert.Less(bolum.KalanSure, sure);
+
+        Tikla("DugmeDurdur");
+        Tikla("MenuDugmesi");
+        yield return GecisiBekle("Menu");
+    }
+
+    // Noel Baba gelince bölüm müziği susar, onunki çalar; duraklatınca o da bekler, gidince bölüm müziği geri gelir.
+    [UnityTest]
+    public IEnumerator NoelBabaGelinceKendiMuzigiCalar()
+    {
+        AudioSource[] kaynaklar = Object.FindAnyObjectByType<Sesler>().GetComponents<AudioSource>();
+        AudioSource muzik = System.Array.Find(kaynaklar, k => k.clip != null && k.clip.name == "MuzikOyun");
+        float normal = muzik.volume;
+        DurumaKadar(NoelDurumu.Uyariyor);
+        AudioSource noelinki = System.Array.Find(kaynaklar, k => k.clip != null && k.clip.name == "Uyari");
+        yield return new WaitForSecondsRealtime(0.6f);
+        Assert.IsTrue(noelinki.isPlaying);
+        Assert.AreEqual(0f, muzik.volume, 0.001f, "İki müzik üst üste binmez");
+
+        Tikla("DugmeDurdur");
         yield return null;
+        Assert.IsFalse(noelinki.isPlaying, "Duraklatınca Noel Baba'nın müziği de durur");
+        Tikla("DevamDugmesi");
+        yield return null;
+        Assert.IsTrue(noelinki.isPlaying);
+
+        DurumaKadar(NoelDurumu.ArkasiDonuk);
+        NoelGelmesin();
+        yield return new WaitForSecondsRealtime(1.5f);
+        Assert.IsFalse(noelinki.isPlaying);
+        Assert.AreEqual(normal, muzik.volume, 0.001f);
     }
 
     [UnityTest]
@@ -269,6 +309,8 @@ public class BolumTestleri : TestTemeli
         dugme.onClick.Invoke();
         Assert.AreEqual(!bastaAcik, ses.SesAcik);
         Assert.AreEqual(ses.SesAcik ? 1f : 0f, AudioListener.volume);
+        Assert.AreEqual(ses.SesAcik ? "DugmeSes" : "DugmeSesKapali", ses.GetComponent<Image>().sprite.name);
+        Goruntu("ses_" + (ses.SesAcik ? "acik" : "kapali"));
         dugme.onClick.Invoke(); // eski hâline döndür ki kayıtlı tercih bozulmasın
         Assert.AreEqual(bastaAcik, ses.SesAcik);
         yield return null;

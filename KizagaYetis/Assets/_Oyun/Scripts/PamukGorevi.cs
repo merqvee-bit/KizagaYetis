@@ -5,7 +5,7 @@ using UnityEngine;
 public class PamukGorevi : Gorev
 {
     [Header("Zorluk")]
-    [SerializeField, Range(1, 8)] private int doldurmaSayisi = 3;
+    [SerializeField, Range(1, 8)] private int doldurmaSayisi = 4;
     [SerializeField] private float tamDolmaSuresi = 2.8f; // gösterge en üste kaç saniyede çıkar
     [SerializeField, Range(0f, 1f)] private float yesilAlt = 0.5f; // çizimdeki yeşil alanla aynı olmalı
     [SerializeField, Range(0f, 1f)] private float yesilUst = 0.77f;
@@ -78,13 +78,18 @@ public class PamukGorevi : Gorev
     {
         if (!tutma.Basili) return;
         Doluluk = Mathf.Min(1f, Doluluk + gecenSure / tamDolmaSuresi);
+        Sesler.Surdur(Ses.Pamuk, 0.8f + 0.9f * Doluluk); // gösterge yükseldikçe ses incelir
         Goster();
     }
 
     public override void Birak()
     {
         if (!tutma.Basili) return;
-        if (Yesilde) dolan++;
+        if (Yesilde)
+        {
+            dolan++;
+            Sesler.Cal(Ses.Tak);
+        }
         else Olmadi();
         Iptal();
     }

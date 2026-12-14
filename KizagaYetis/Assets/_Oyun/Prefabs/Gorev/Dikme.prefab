@@ -45,7 +45,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Oyun::DikmeGorevi
   baslik: "Ay\u0131c\u0131k dikme"
-  ipucu: "Noktalara s\u0131rayla t\u0131kla!"
+  ipucu: "\u0130\u011Fneyi noktalara s\u0131rayla s\xFCr\xFCkle!"
   tamPuan: 300
   cizimler:
   - ad: Ayi
@@ -85,4 +85,4 @@ MonoBehaviour:
     font: {fileID: 11400000, guid: 7e9fa97d861cf3945a8b601ccdab00ae, type: 2}
   dikisSayisi: 6
   noktaCapi: 44
-  tiklamaPayi: 4
+  tiklamaPayi: 10

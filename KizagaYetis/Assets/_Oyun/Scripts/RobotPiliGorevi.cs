@@ -118,6 +118,7 @@ public class RobotPiliGorevi : Gorev
         {
             surukleme.Birak();
             pil.Aci -= 90f;
+            Sesler.Cal(Ses.Tik);
             return;
         }
 
@@ -135,6 +136,7 @@ public class RobotPiliGorevi : Gorev
         yuvaDolu[yuva] = true;
         pilTakili[piller.IndexOf(pil)] = true;
         takilan++;
+        Sesler.Cal(Ses.Tak);
         if (takilan < PilSayisi) return;
         sagGoz.color = Renk("#FFE14A"); // robot uyandı
         bitenRobot++;

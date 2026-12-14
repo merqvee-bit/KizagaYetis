@@ -4,7 +4,7 @@ using System.IO;
 using UnityEditor;
 using UnityEngine;
 
-// Dokuz oyunun prefab'larını üretir: Prefabs/Gorev/<Oyun>.prefab. Sadece editörde çalışır.
+// Dokuz oyunun prefab'larını üretir: Prefabs/Gorev/<Oyun>.prefab, ikinci gelişi daha zorsa <Oyun>Zor.prefab. Sadece editörde çalışır.
 // Prefab bir kez oluşturulur; sonraki kurulumlarda sadece çizimleri yenilenir.
 // Yani prefab'ın Inspector'ında değiştirilen zorluk sayıları sahne yeniden kurulunca KAYBOLMAZ.
 public static class GorevKurucu
@@ -23,7 +23,7 @@ public static class GorevKurucu
     private static readonly Dictionary<string, Tanim> Oyunlar = new Dictionary<string, Tanim>
     {
         { "Boyama", new Tanim(typeof(BoyamaGorevi), "Boyama", "Basılı tut, fırçayı gezdir!") },
-        { "Dikme", new Tanim(typeof(DikmeGorevi), "Ayıcık dikme", "Noktalara sırayla tıkla!") },
+        { "Dikme", new Tanim(typeof(DikmeGorevi), "Ayıcık dikme", "İğneyi noktalara sırayla sürükle!") },
         { "Paketleme", new Tanim(typeof(PaketlemeGorevi), "Hediye paketleme", "Kapakları sırayla kapat, fiyongu tak!") },
         { "RobotPili", new Tanim(typeof(RobotPiliGorevi), "Robot pili", "Tıkla döndür, doğru yöne tak!") },
         { "Tren", new Tanim(typeof(TrenGorevi), "Tren dizme", "Vagonları sırasına diz!") },
@@ -33,22 +33,41 @@ public static class GorevKurucu
         { "KizakParlatma", new Tanim(typeof(KizakParlatmaGorevi), "Kızak parlatma", "Lekeleri ileri geri ov!") },
     };
 
-    public static string KisaAd(string oyun) => Oyunlar[oyun].Baslik;
+    // İkinci gelişteki zorluk (PLAN.md bölüm 4). Ayrı prefab olur: Dikme.prefab kolay, DikmeZor.prefab zor.
+    private const string ZorEki = "Zor";
+    private static readonly Dictionary<string, Action<SerializedObject>> Zorluklar = new Dictionary<string, Action<SerializedObject>>
+    {
+        { "Dikme", so => so.FindProperty("dikisSayisi").intValue = 9 },
+        { "Boyama", so => so.FindProperty("fircaYaricapi").floatValue = 17f },
+        { "Kurma", so => so.FindProperty("gerekenTur").floatValue = 6f },
+        { "Tren", so => so.FindProperty("vagonSayisi").intValue = 4 },
+        { "Paketleme", so => so.FindProperty("kutuSayisi").intValue = 2 },
+        { "Ksilofon", so => NotalariYaz(so.FindProperty("notaSayilari"), 3, 4, 5) },
+    };
 
-    // Prefab'ı hazırlar ve sahneye bir kopyasını koyar.
-    public static Gorev Koy(string oyun, Transform ust, TemelSekiller sekiller)
+    private static void NotalariYaz(SerializedProperty liste, params int[] notalar)
+    {
+        liste.arraySize = notalar.Length;
+        for (int i = 0; i < notalar.Length; i++) liste.GetArrayElementAtIndex(i).intValue = notalar[i];
+    }
+
+    // Prefab'ı hazırlar ve sahneye bir kopyasını koyar. prefabAdi: "Dikme" ya da "DikmeZor".
+    public static Gorev Koy(string prefabAdi, Transform ust, TemelSekiller sekiller)
     {
         Directory.CreateDirectory(PrefabKlasoru);
-        string yol = PrefabKlasoru + oyun + ".prefab";
+        string yol = PrefabKlasoru + prefabAdi + ".prefab";
+        bool zor = prefabAdi.EndsWith(ZorEki);
+        string oyun = zor ? prefabAdi.Substring(0, prefabAdi.Length - ZorEki.Length) : prefabAdi; // çizim ve ikonun adı
         Tanim tanim = Oyunlar[oyun];
         bool yeni = !File.Exists(yol);
 
-        GameObject kok = yeni ? new GameObject(oyun, tanim.Tip) : PrefabUtility.LoadPrefabContents(yol);
+        GameObject kok = yeni ? new GameObject(prefabAdi, tanim.Tip) : PrefabUtility.LoadPrefabContents(yol);
         var so = new SerializedObject(kok.GetComponent<Gorev>());
         if (yeni)
         {
             so.FindProperty("baslik").stringValue = tanim.Baslik;
             so.FindProperty("ipucu").stringValue = tanim.Ipucu;
+            if (zor) Zorluklar[oyun](so);
         }
         CizimleriYaz(so.FindProperty("cizimler"), CizimleriBul(oyun));
         SerializedProperty temel = so.FindProperty("sekiller");
@@ -63,6 +82,7 @@ public static class GorevKurucu
         else PrefabUtility.UnloadPrefabContents(kok);
 
         var kopya = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(yol), ust);
+        kopya.name = oyun;
         return kopya.GetComponent<Gorev>();
     }
 

@@ -1,15 +1,16 @@
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
-using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-// Bölümün hakemi: fareyi okur, süreyi, hakları ve skoru sayar, açık oyunu oynatır, yakalanmaya ve bitişe karar verir.
+// Bölümün hakemi: fareyi okur, süreyi, hakları, seriyi ve skoru sayar, açık oyunu oynatır, yakalanmaya ve bitişe karar verir.
 public class BolumYoneticisi : MonoBehaviour
 {
-    [Header("Bölüm ayarları")]
-    [SerializeField] private float bolumSuresi = 120f;
-    [SerializeField] private int hakSayisi = 2;
+    private const float KazancSuresi = 1.3f; // "+330" yazısı ekranda ne kadar kalır
+
+    [Header("Bölüm ayarları (sayılar bu dosyanın içinde)")]
+    [SerializeField] private BolumAyari ayar;
 
     [Header("Sahnedeki parçalar")]
     [SerializeField] private NoelBaba noelBaba;
@@ -21,28 +22,43 @@ public class BolumYoneticisi : MonoBehaviour
     [Header("Arayüz")]
     [SerializeField] private TMP_Text sureYazisi;
     [SerializeField] private TMP_Text skorYazisi;
+    [SerializeField] private TMP_Text seriYazisi;   // "Seri x1,2"; seri yokken gizli
+    [SerializeField] private TMP_Text kazancYazisi; // oyun bitince kısa süre "+330"
     [SerializeField] private Image[] canlar; // her hak bir çan
     [SerializeField] private Sprite canDolu;
     [SerializeField] private Sprite canSoluk;
     [SerializeField] private TMP_Text yakalandinYazisi;
     [SerializeField] private GameObject secYazisi; // "Soldan bir oyuncak seç!"; ilk oyun açılınca gider
     [SerializeField] private GameObject duraklatmaPaneli;
-    [SerializeField] private GameObject sonucPaneli;
-    [SerializeField] private TMP_Text sonucYazisi;
+    [SerializeField] private HikayePaneli hikayePaneli;
+    [SerializeField] private SonucEkrani sonucEkrani;
+    [SerializeField] private RozetBildirimi rozetBildirimi;
 
     [Header("Soldaki görev şeridi")]
     [SerializeField] private RectTransform[] gorevYuvalari;
     [SerializeField] private GameObject[] yuvaTikleri; // biten görevin yuvasını örter
     [SerializeField] private RectTransform seciliHalkasi;
+    [SerializeField] private CanvasGroup kurabiyeResmi; // verilince soluklaşır
+    [SerializeField] private TMP_Text kurabiyeSayisi;
 
     public float KalanSure { get; private set; }
     public int KalanHak { get; private set; }
     public int Skor { get; private set; }
+    public int Seri { get; private set; }        // yakalanmadan art arda biten oyun sayısı
+    public int Yakalanma { get; private set; }
+    public bool KurabiyeVar { get; private set; } = true;
+    public bool HikayeAcik { get; private set; } // hikâye karesi açıkken süre akmaz
     public bool Duraklatildi { get; private set; }
     public bool BolumBitti { get; private set; }
     public bool Kazandi { get; private set; }
     public Gorev AcikGorev => pencere.Acik;
 
+    private bool Duruyor => BolumBitti || Duraklatildi || HikayeAcik;
+
+    private readonly List<Rozet> yeniRozetler = new List<Rozet>();
+    private SonucBilgisi sonuc;
+    private int seriBonusu;
+    private float kazancKalan;
     private bool fareBasiliydi;
     private bool bakiyordu;
     private bool buBakistaYakalandi;
@@ -51,11 +67,11 @@ public class BolumYoneticisi : MonoBehaviour
 
     private void Awake()
     {
-        KalanSure = bolumSuresi;
-        KalanHak = hakSayisi;
-        sonucPaneli.SetActive(false);
-        duraklatmaPaneli.SetActive(false);
+        KalanSure = ayar.sure;
+        KalanHak = ayar.hak;
+        noelBaba.ArayiAyarla(ayar.noelEnAzAra, ayar.noelEnCokAra);
         yakalandinYazisi.gameObject.SetActive(false);
+        kazancYazisi.gameObject.SetActive(false);
         foreach (Gorev gorev in gorevler)
         {
             gorev.Hazirla();
@@ -63,6 +79,13 @@ public class BolumYoneticisi : MonoBehaviour
         }
         pencere.Kapat(); // bölüm pencere kapalı başlar
         ArayuzuGuncelle();
+
+        if (!Akis.HikayeyiAtla)
+        {
+            HikayeAcik = true;
+            hikayePaneli.Ac(false, ayar.Baslik, ayar.hikaye, "Başla!", () => HikayeAcik = false);
+        }
+        Akis.HikayeyiAtla = false;
     }
 
     private void Update()
@@ -80,7 +103,7 @@ public class BolumYoneticisi : MonoBehaviour
     // Oyunun bir karesi. Sıra önemli: süre -> Noel Baba -> yakalanma ya da oyun -> bitiş.
     public void Ilerle(float gecenSure, bool fareBasili, Vector2 dunyaFare)
     {
-        if (BolumBitti || Duraklatildi) return;
+        if (Duruyor) return;
 
         if (!hepsiBitti) KalanSure = Mathf.Max(0f, KalanSure - gecenSure); // son tik görünürken süre dolup kaybettirmesin
         noelBaba.Ilerle(gecenSure);
@@ -99,7 +122,7 @@ public class BolumYoneticisi : MonoBehaviour
         bakiyordu = noelBaba.Bakiyor;
         fareBasiliydi = fareBasili;
 
-        Skor = 0;
+        Skor = seriBonusu;
         hepsiBitti = true;
         foreach (Gorev g in gorevler)
         {
@@ -110,6 +133,8 @@ public class BolumYoneticisi : MonoBehaviour
 
         elfGozleri.enabled = !noelBaba.Bakiyor; // donduğu sadece gözünün durmasından anlaşılır
         yakalandinYazisi.gameObject.SetActive(buBakistaYakalandi);
+        kazancKalan -= gecenSure;
+        if (kazancKalan <= 0f) kazancYazisi.gameObject.SetActive(false);
         ArayuzuGuncelle();
 
         if (BolumBitti) return;
@@ -128,7 +153,8 @@ public class BolumYoneticisi : MonoBehaviour
 
     private void GoreviOynat(Gorev gorev, float gecenSure, bool fareBasili, bool yeniBasis, Vector2 fare)
     {
-        if (!gorev.Bitti)
+        bool bitmisti = gorev.Bitti;
+        if (!bitmisti)
         {
             gorev.Gezin(fare);
             if (yeniBasis) gorev.Bas(fare);
@@ -136,12 +162,25 @@ public class BolumYoneticisi : MonoBehaviour
             else if (fareBasiliydi) gorev.Birak();
         }
         gorev.Ilerle(gecenSure);
+        if (!bitmisti && gorev.Bitti) OyunBitti(gorev);
+    }
+
+    // Oyunun puanı serinin çarpanıyla büyür, sonra seri bir uzar.
+    private void OyunBitti(Gorev gorev)
+    {
+        int bonus = Puanlama.SeriBonusu(gorev.Puan, Seri);
+        seriBonusu += bonus;
+        kazancYazisi.text = "+" + (gorev.Puan + bonus);
+        kazancYazisi.gameObject.SetActive(true);
+        kazancKalan = KazancSuresi;
+        Sesler.Cal(Ses.Puan);
+        Seri++;
     }
 
     // Şeritteki yuvalar çağırır: pencere o oyunla açılır. Yarım kalan oyun kaldığı yerde bekler.
     public void GorevAc(int no)
     {
-        if (BolumBitti || Duraklatildi || gorevler[no].Bitti) return;
+        if (Duruyor || gorevler[no].Bitti) return;
         secYazisi.SetActive(false);
         pencere.Ac(gorevler[no]);
         ArayuzuGuncelle();
@@ -150,8 +189,17 @@ public class BolumYoneticisi : MonoBehaviour
     // Penceredeki X çağırır.
     public void PencereyiKapat()
     {
-        if (BolumBitti || Duraklatildi) return;
+        if (Duruyor) return;
         pencere.Kapat();
+        ArayuzuGuncelle();
+    }
+
+    // Şeridin altındaki kurabiye çağırır. Bölümde bir kez; Noel Baba bakarken bile verilebilir.
+    public void KurabiyeVer()
+    {
+        if (Duruyor || hepsiBitti || !KurabiyeVar) return;
+        KurabiyeVar = false;
+        noelBaba.KurabiyeYe();
         ArayuzuGuncelle();
     }
 
@@ -159,17 +207,58 @@ public class BolumYoneticisi : MonoBehaviour
     private void Yakalan()
     {
         buBakistaYakalandi = true;
-        if (KalanHak > 0) KalanHak--;
-        else Bitir(false, "Noel Baba her şeyi gördü!");
+        Yakalanma++;
+        Seri = 0;
+        if (KalanHak > 0)
+        {
+            KalanHak--;
+            Sesler.Cal(Ses.Yakalandi);
+        }
+        else Bitir(false, "Yakalandın!");
     }
 
-    private void Bitir(bool kazandi, string yazi)
+    private void Bitir(bool kazandi, string baslik)
     {
         BolumBitti = true;
+        Sesler.NoelGitti();
         Kazandi = kazandi;
-        sonucYazisi.text = yazi + "\nSkor: " + Skor;
         secYazisi.SetActive(false);
-        sonucPaneli.SetActive(true);
+        kazancYazisi.gameObject.SetActive(false);
+
+        sonuc = new SonucBilgisi { bolum = ayar.no, kazandi = kazandi, baslik = baslik, seri = seriBonusu, oyuncaklar = Skor - seriBonusu };
+        if (kazandi)
+        {
+            sonuc.sure = Puanlama.SureBonusu(KalanSure);
+            sonuc.hak = KalanHak * Puanlama.HakPuani;
+            Skor += sonuc.sure + sonuc.hak;
+            Kayit.BolumuKaydet(ayar.no, Skor);
+            if (Yakalanma == 0) RozetVer(Rozet.GorunmezElf);
+            if (KalanSure >= Puanlama.HizliEllerSaniye) RozetVer(Rozet.HizliEller);
+        }
+        sonuc.bolumPuani = Skor;
+        ArayuzuGuncelle();
+
+        if (kazandi && ayar.no == Akis.BolumSayisi) hikayePaneli.Ac(true, "Son hediye", ayar.sonHikaye, "Hediyeyi ver!", HediyeyiVer);
+        else SonucuGoster();
+    }
+
+    // Son karedeki düğme: elf son oyuncağı Noel Baba'ya verir.
+    private void HediyeyiVer()
+    {
+        RozetVer(Rozet.PaylasanKalp);
+        SonucuGoster();
+    }
+
+    private void RozetVer(Rozet rozet)
+    {
+        if (Kayit.RozetKazan(rozet)) yeniRozetler.Add(rozet);
+    }
+
+    private void SonucuGoster()
+    {
+        Sesler.Cal(Kazandi ? Ses.Seviye : Ses.Kaybetti);
+        sonucEkrani.Ac(sonuc);
+        rozetBildirimi.Goster(yeniRozetler);
     }
 
     private void ArayuzuGuncelle()
@@ -177,8 +266,12 @@ public class BolumYoneticisi : MonoBehaviour
         int saniye = Mathf.CeilToInt(KalanSure);
         sureYazisi.text = $"{saniye / 60}:{saniye % 60:00}";
         skorYazisi.text = Skor.ToString();
+        seriYazisi.gameObject.SetActive(Seri > 0);
+        seriYazisi.text = "Seri " + Puanlama.CarpanYazisi(Seri); // sıradaki oyunun çarpanı
         for (int i = 0; i < canlar.Length; i++)
             canlar[i].sprite = i < KalanHak ? canDolu : canSoluk;
+        kurabiyeResmi.alpha = KurabiyeVar ? 1f : 0.35f;
+        kurabiyeSayisi.text = KurabiyeVar ? "x1" : "x0";
 
         seciliHalkasi.gameObject.SetActive(AcikGorev != null);
         for (int i = 0; i < gorevler.Length; i++)
@@ -188,25 +281,17 @@ public class BolumYoneticisi : MonoBehaviour
         }
     }
 
-    // Durdurma düğmesi çağırır: bir basış durdurur, ikincisi devam ettirir.
+    // Durdurma düğmesi ve duraklatma panelindeki "Devam et" çağırır.
     public void DuraklatDegistir()
     {
-        if (BolumBitti) return;
+        if (BolumBitti || HikayeAcik) return;
         Duraklatildi = !Duraklatildi;
         duraklatmaPaneli.SetActive(Duraklatildi);
+        Sesler.NoelDuraklat(Duraklatildi);
         noelGozleri.enabled = !Duraklatildi;
         elfGozleri.enabled = !Duraklatildi && !noelBaba.Bakiyor;
     }
 
-    // Sonuç panelindeki düğme çağırır.
-    public void YenidenBasla()
-    {
-        Scene sahne = SceneManager.GetActiveScene();
-#if UNITY_EDITOR
-        // Geçici Deneme sahnesi build listesinde yok; editörde dosya yoluyla yüklenir.
-        UnityEditor.SceneManagement.EditorSceneManager.LoadSceneInPlayMode(sahne.path, new LoadSceneParameters(LoadSceneMode.Single));
-#else
-        SceneManager.LoadScene(sahne.buildIndex);
-#endif
-    }
+    // Duraklatma panelindeki düğme çağırır.
+    public void MenuyeDon() => Akis.MenuyeDon();
 }

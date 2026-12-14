@@ -107,6 +107,7 @@ public class PaketlemeGorevi : Gorev
         if (sonuc == TikSonucu.Yanlis) Olmadi();
         if (sonuc != TikSonucu.Dogru) return;
         kapaklar[basilan].Gorunur = false;
+        Sesler.Cal(Ses.Tik);
         if (!tiklama.Bitti) return;
         acikKutu.Gorunur = false;
         kapaliKutu.Gorunur = true;
@@ -128,6 +129,7 @@ public class PaketlemeGorevi : Gorev
         surukleme.Birak();
         fiyonk.Yer = fiyonkYeri.Yer;
         fiyonkYeri.Gorunur = false;
+        Sesler.Cal(Ses.Tak);
         bitenKutu++;
         if (!Bitti) bekleme = yeniKutuBekleme;
     }

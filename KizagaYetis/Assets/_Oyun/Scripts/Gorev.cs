@@ -61,10 +61,11 @@ public abstract class Gorev : MonoBehaviour
         transform.localPosition = new Vector3(Mathf.Sin(titreme * 60f) * 14f * titreme / TitremeSuresi, 0f, 0f);
     }
 
-    // Yanlış hareket: ceza yok, oyun kısa süre titrer. "Olmadı" sesi Paket 3'te buraya eklenecek.
+    // Yanlış hareket: ceza yok, oyun kısa süre titrer ve "olmadı" sesi çıkar.
     protected void Olmadi()
     {
         titreme = TitremeSuresi;
+        Sesler.Cal(Ses.Olmadi);
     }
 
     // --- Parça yerleştirme yardımcıları ---

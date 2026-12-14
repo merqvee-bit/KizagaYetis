@@ -93,6 +93,7 @@ public class KizakParlatmaGorevi : Gorev
     {
         int i = LekeBul(nokta);
         if (i < 0) return;
+        if (yol > 0f) Sesler.Surdur(Ses.Surtme, 1.2f); // bez fırçadan biraz ince ses çıkarır
         temizlik[i] = Mathf.Min(1f, temizlik[i] + yol / ovmaYolu);
         lekeler[i].Saydamlik(1f - temizlik[i]);
         if (temizlik[i] >= 1f) lekeler[i].Gorunur = false;

@@ -10,6 +10,7 @@ public class KurmaGorevi : Gorev
     [SerializeField] private float tutmaYaricapi = 120f;
 
     private const float EnAzUzaklik = 12f;
+    private const int DisSayisi = 8; // bir turda kaç "tık" duyulur
 
     private readonly BasiliTutma tutma = new BasiliTutma();
     private Parca anahtar;
@@ -79,7 +80,9 @@ public class KurmaGorevi : Gorev
 
     private void TurDegistir(float miktar)
     {
+        int eskiDis = Mathf.FloorToInt(Tur * DisSayisi);
         Tur = Mathf.Clamp(Tur + miktar, 0f, gerekenTur);
+        if (Mathf.FloorToInt(Tur * DisSayisi) > eskiDis) Sesler.Cal(Ses.Kurma);
         // Anahtar sapının çevresinde döner: önden bakınca daralıp genişler.
         anahtar.Kok.localScale = new Vector3(Mathf.Cos(Tur * 2f * Mathf.PI), 1f, 1f);
         cubuk.Doldur(Ilerleme);

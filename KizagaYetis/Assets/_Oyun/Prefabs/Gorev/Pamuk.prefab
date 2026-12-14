@@ -83,7 +83,7 @@ MonoBehaviour:
     daire: {fileID: 21300000, guid: 7931587ea8a6042449cf3bbba6190607, type: 3}
     kutu: {fileID: 21300000, guid: 8c8c5bb4378cfb14cbd9674458e346dd, type: 3}
     font: {fileID: 11400000, guid: 7e9fa97d861cf3945a8b601ccdab00ae, type: 2}
-  doldurmaSayisi: 3
+  doldurmaSayisi: 4
   tamDolmaSuresi: 2.8
   yesilAlt: 0.5
   yesilUst: 0.77

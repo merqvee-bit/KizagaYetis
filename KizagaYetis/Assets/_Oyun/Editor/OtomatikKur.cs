@@ -7,12 +7,14 @@ using UnityEngine;
 // Geliştirme aracı (oyuna girmez). Proje klasöründe şu dosyalar varsa derlemeden sonra çalışır, yoksa hiçbir şey yapmaz:
 //   Temp/SahneKurIstegi.txt -> sahneleri kurar, Logs/Goruntu/ altına ekran görüntüsü alır.
 //   Temp/TestIstegi.txt     -> otomatik testleri çalıştırır, sonucu Logs/TestSonucu.txt dosyasına yazar.
+//   Temp/BuildIstegi.txt    -> içinde "web" ve/veya "windows" yazanı build alır, sonucu Logs/BuildSonucu.txt dosyasına yazar.
 // Editör açıkken sahne kurma, test ve build işlerini elle tıklamadan yaptırmak için var.
 [InitializeOnLoad]
 public static class OtomatikKur
 {
     private const string KurIstegi = "Temp/SahneKurIstegi.txt";
     private const string TestIstegi = "Temp/TestIstegi.txt";
+    private const string BuildIstegi = "Temp/BuildIstegi.txt";
     private const string TestSonucu = "Logs/TestSonucu.txt";
 
     private static readonly TestRunnerApi testler;
@@ -34,7 +36,7 @@ public static class OtomatikKur
         if (EditorApplication.timeSinceStartup < sonrakiYoklama) return;
         sonrakiYoklama = EditorApplication.timeSinceStartup + 1.0;
         if (EditorApplication.isPlayingOrWillChangePlaymode || EditorApplication.isCompiling) return;
-        if (!File.Exists(KurIstegi) && !File.Exists(TestIstegi)) return;
+        if (!File.Exists(KurIstegi) && !File.Exists(TestIstegi) && !File.Exists(BuildIstegi)) return;
 
         // Önce değişen betikler derlensin: yoksa eski kodla kurulur. Derleme olursa betikler yeniden yüklenir, buraya baştan gelinir.
         if (!yenilendi)
@@ -54,6 +56,14 @@ public static class OtomatikKur
         {
             File.Delete(KurIstegi);
             Kur();
+        }
+        if (File.Exists(BuildIstegi))
+        {
+            string istek = File.ReadAllText(BuildIstegi);
+            File.Delete(BuildIstegi);
+            if (File.Exists(OyunBuild.Sonuc)) File.Delete(OyunBuild.Sonuc);
+            if (istek.Contains("web")) OyunBuild.Web();
+            if (istek.Contains("windows")) OyunBuild.Windows();
         }
         if (File.Exists(TestIstegi))
         {

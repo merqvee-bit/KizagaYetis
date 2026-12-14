@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fdb75f9f40be2bc4c98c679cf03db0ec, type: 3}
+  m_Name: Bolum2
+  m_EditorClassIdentifier: Oyun::BolumAyari
+  no: 2
+  ad: "Paketleme odas\u0131"
+  sure: 120
+  hak: 1
+  noelEnAzAra: 2.5
+  noelEnCokAra: 5
+  hikaye: "Oyuncaklar haz\u0131r. \u015Eimdi onlar\u0131 hediyeye \xE7evirme zaman\u0131!"
+  sonHikaye: 

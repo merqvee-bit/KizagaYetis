@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using TMPro;
 using UnityEditor;
 using UnityEditor.Events;
@@ -8,16 +9,19 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-// Bolum1 ve geçici Deneme sahnesini çizimlerle kurar. Sadece editörde çalışır, oyunun içine girmez.
+// Ana menüyü ve üç bölümü çizimlerle kurar. Sadece editörde çalışır, oyunun içine girmez.
 // DİKKAT: Yeniden çalıştırınca bu sahnelerin üstüne yazar; sahnede elle yapılan değişiklik kaybolur.
-// Oyunların zorluk sayıları prefab'larda durur (Prefabs/Gorev), onlar kaybolmaz.
+// Kaybolmayanlar: oyunların zorluk sayıları (Prefabs/Gorev) ve bölümlerin süre, hak, hikâye ayarları (Ayarlar/Bolum1-3).
 // Konumlar Unity birimiyle: ekran 19,2 x 10,8 birim, orta nokta (0,0). Arayüz 1920 x 1080 piksel, orta nokta (0,0).
-public static class SahneKurucu
+// Dosyalar: bu dosya bölüm sahnesi, SahneKurucuPaneller paneller, SahneKurucuMenu ana menü, SahneKurucuYardimci ortak araçlar.
+public static partial class SahneKurucu
 {
     private const string SpriteKlasoru = "Assets/_Oyun/Sprites/";
     private const string FontKlasoru = "Assets/_Oyun/Fonts/";
-    public const string Bolum1Yolu = "Assets/_Oyun/Scenes/Bolum1.unity";
-    public const string DenemeYolu = "Assets/_Oyun/Scenes/Deneme.unity";
+    private const string AyarKlasoru = "Assets/_Oyun/Ayarlar/";
+    private const string SahneKlasoru = "Assets/_Oyun/Scenes/";
+    public const string MenuYolu = SahneKlasoru + "Menu.unity";
+    public static string BolumYolu(int no) => SahneKlasoru + "Bolum" + no + ".unity";
 
     // Görev şeridi: Zaman kutusuyla aynı genişlikte, ekranın altına kadar (piksel x 27-363, y 130-1055).
     private const float SeritX = -765f, SeritY = -52f, SeritEn = 339f, SeritBoy = 928f;
@@ -27,29 +31,39 @@ public static class SahneKurucu
     private static readonly Vector2 PencereYeri = new Vector2(0.9f, -1.72f); // sarı alanın ortası: piksel 1050, 712
     private const float PencereOlcegi = 7f / 900f; // çizimde 900 olan en, ekranda 700 piksel
 
-    private static readonly string[] Bolum1Oyunlari = { "Dikme", "Boyama", "Pamuk", "Kurma", "Tren" };
-    private static readonly string[] DenemeOyunlari = { "Paketleme", "Ksilofon", "RobotPili", "KizakParlatma" };
+    // Bölümlerin oyunları (PLAN.md bölüm 5). "Zor" yazan, oyunun ikinci gelişidir (PLAN.md bölüm 4).
+    private static readonly string[][] BolumOyunlari =
+    {
+        new[] { "Dikme", "Boyama", "Pamuk", "Kurma", "Tren" },
+        new[] { "Paketleme", "TrenZor", "Ksilofon", "BoyamaZor", "DikmeZor" },
+        new[] { "RobotPili", "KizakParlatma", "KurmaZor", "PaketlemeZor", "KsilofonZor" },
+    };
 
     private static Sprite kare;
     private static Sprite daire;
     private static Sprite kutu;
+    private static Sprite logo; // Toyzz Shop; dosya yoksa null
+    private static BolumAyari[] ayarlar; // static: yeni sahne açılınca Unity bellekten atmasın
     private static TMP_FontAsset font;
     private static Material kenarliYazi;
-    private static Material beyazKenarliYazi; // "YAKALANDIN!"
+    private static Material beyazKenarliYazi; // "YAKALANDIN!" ve oyunun adı
     private static Material yesilKenarliYazi; // kurabiyenin yanındaki "x1"
 
     [MenuItem("Kizaga Yetis/Sahneleri yeniden kur")]
     public static void Kur()
     {
-        Directory.CreateDirectory("Assets/_Oyun/Scenes");
+        Directory.CreateDirectory(SahneKlasoru);
         kare = SpriteUret("Kare", (x, y) => 1f, 0);
         daire = SpriteUret("Daire", (x, y) => Mathf.Clamp01(128f - Vector2.Distance(new Vector2(x, y), Vector2.one * 128f)), 0);
         kutu = SpriteUret("Kutu", (x, y) => Mathf.Clamp01(KoseYaricapi + 0.5f - KoseUzakligi(x, y)), KoseYaricapi);
+        logo = LogoHazirla();
         FontHazirla();
 
-        SahneKur(DenemeYolu, DenemeOyunlari, 600f);
-        SahneKur(Bolum1Yolu, Bolum1Oyunlari, 120f); // sonda: editörde açık kalan sahne bu olsun
-        EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(Bolum1Yolu, true) }; // Deneme build'e girmez
+        ayarlar = AyarlariHazirla();
+        for (int i = ayarlar.Length - 1; i >= 0; i--) BolumKur(ayarlar[i], BolumOyunlari[i]);
+        MenuKur(); // sonda: editörde açık kalan sahne bu olsun
+        EditorBuildSettings.scenes = new[] { MenuYolu, BolumYolu(1), BolumYolu(2), BolumYolu(3) }
+            .Select(yol => new EditorBuildSettingsScene(yol, true)).ToArray();
 
         PlayerSettings.productName = "Kizaga Yetis";
         PlayerSettings.defaultScreenWidth = 1920;
@@ -63,28 +77,79 @@ public static class SahneKurucu
         Debug.Log("SAHNE_KURULDU");
     }
 
-    // Geçici deneme menüsü: 2. ve 3. bölüm gelince Deneme sahnesiyle birlikte silinecek.
-    [MenuItem("Kizaga Yetis/Deneme/Bolum 1'i oyna")]
-    private static void Bolum1Oyna() => Oyna(Bolum1Yolu);
-
-    [MenuItem("Kizaga Yetis/Deneme/Diger 4 oyunu oyna")]
-    private static void DenemeOyna() => Oyna(DenemeYolu);
-
-    [MenuItem("Kizaga Yetis/Deneme/Bolum 1'i oyna", true)]
-    [MenuItem("Kizaga Yetis/Deneme/Diger 4 oyunu oyna", true)]
-    private static bool OynanabilirMi() => !EditorApplication.isPlayingOrWillChangePlaymode;
+    [MenuItem("Kizaga Yetis/Oyna/Ana menu")]
+    private static void MenuOyna() => Oyna(MenuYolu);
+    [MenuItem("Kizaga Yetis/Oyna/Bolum 1")]
+    private static void Bolum1Oyna() => Oyna(BolumYolu(1));
+    [MenuItem("Kizaga Yetis/Oyna/Bolum 2")]
+    private static void Bolum2Oyna() => Oyna(BolumYolu(2));
+    [MenuItem("Kizaga Yetis/Oyna/Bolum 3")]
+    private static void Bolum3Oyna() => Oyna(BolumYolu(3));
 
     private static void Oyna(string yol)
     {
+        if (EditorApplication.isPlayingOrWillChangePlaymode) return;
         if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
         EditorSceneManager.OpenScene(yol);
         EditorApplication.EnterPlaymode();
     }
 
-    private static void SahneKur(string yol, string[] oyunlar, float sure)
+    // Editördeki kilitleri, rozetleri ve skorları siler: oyunu ilk kez açan biri gibi denemek için.
+    [MenuItem("Kizaga Yetis/Kaydi sifirla")]
+    private static void KaydiSifirla()
+    {
+        Kayit.Sifirla();
+        Debug.Log("Kayıt silindi: bölümler kilitli, rozet ve skor yok.");
+    }
+
+    // Ayar dosyası yoksa PLAN.md bölüm 5'teki sayılarla oluşturur; varsa dokunmaz.
+    private static BolumAyari[] AyarlariHazirla()
+    {
+        Directory.CreateDirectory(AyarKlasoru);
+        return new[]
+        {
+            AyarHazirla(1, "Oyuncak atölyesi", 100f, 2, 2.5f, 5.5f, "Eyvah, uyuyakaldım! Oyuncaklar yarım kaldı."),
+            AyarHazirla(2, "Paketleme odası", 120f, 1, 2.5f, 5f, "Oyuncaklar hazır. Şimdi onları hediyeye çevirme zamanı!"),
+            AyarHazirla(3, "Kızak garajı", 150f, 1, 2f, 4.5f, "Kızak kalkmak üzere! Son bir oyuncak kaldı...",
+                "Bu da senin için Noel Baba. Emek verdiğin oyuncak, paylaşınca güzelleşir."),
+        };
+    }
+
+    private static BolumAyari AyarHazirla(int no, string ad, float sure, int hak, float enAzAra, float enCokAra, string hikaye, string sonHikaye = "")
+    {
+        string yol = AyarKlasoru + "Bolum" + no + ".asset";
+        var ayar = AssetDatabase.LoadAssetAtPath<BolumAyari>(yol);
+        if (ayar != null) return ayar;
+        ayar = ScriptableObject.CreateInstance<BolumAyari>();
+        ayar.no = no;
+        ayar.ad = ad;
+        ayar.sure = sure;
+        ayar.hak = hak;
+        ayar.noelEnAzAra = enAzAra;
+        ayar.noelEnCokAra = enCokAra;
+        ayar.hikaye = hikaye;
+        ayar.sonHikaye = sonHikaye;
+        AssetDatabase.CreateAsset(ayar, yol);
+        return ayar;
+    }
+
+    private static void BolumKur(BolumAyari ayar, string[] oyunlar)
     {
         var sahne = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+        Camera kamera = KameraKur();
+        OdaKur(ayar.no);
+        NoelBaba noel = NoelKur();
+        GozHareketi elfGozleri = ElfKur();
+        OyunPenceresi pencere = PencereKur(out Transform icerik);
+        var sekiller = new TemelSekiller { kare = kare, daire = daire, kutu = kutu, font = font };
+        Gorev[] gorevler = System.Array.ConvertAll(oyunlar, oyun => GorevKurucu.Koy(oyun, icerik, sekiller));
+        ArayuzKur(kamera, ayar, noel, pencere, gorevler, elfGozleri);
+        SeslerKoy("MuzikOyun");
+        EditorSceneManager.SaveScene(sahne, BolumYolu(ayar.no));
+    }
 
+    private static Camera KameraKur()
+    {
         // Ekran 16:9 değilse kenarda kalan şeritleri bu kamera boyar.
         var serit = new GameObject("KenarKamerasi").AddComponent<Camera>();
         serit.depth = -2;
@@ -101,51 +166,41 @@ public static class SahneKurucu
         kamera.backgroundColor = Renk("#141B33");
         kamera.gameObject.AddComponent<AudioListener>();
         kamera.gameObject.AddComponent<EkranOrani>();
-
-        OdaKur();
-        NoelBaba noel = NoelKur();
-        GozHareketi elfGozleri = ElfKur();
-        OyunPenceresi pencere = PencereKur(out Transform icerik);
-        var sekiller = new TemelSekiller { kare = kare, daire = daire, kutu = kutu, font = font };
-        Gorev[] gorevler = System.Array.ConvertAll(oyunlar, oyun => GorevKurucu.Koy(oyun, icerik, sekiller));
-        ArayuzKur(kamera, noel, pencere, oyunlar, gorevler, elfGozleri, sure);
-
-        EditorSceneManager.SaveScene(sahne, yol);
+        return kamera;
     }
 
-    // Geniş oda çizimi geldiyse yerleri Sprites/Sahne/Yerlesim1.json'dan okunur. Gelmediyse eski kare oda yanlara aynalanır.
-    private static void OdaKur()
+    private static Transform TuvalKur(Camera kamera)
+    {
+        var nesne = new GameObject("Tuval", typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
+        var tuval = nesne.GetComponent<Canvas>();
+        tuval.renderMode = RenderMode.ScreenSpaceCamera;
+        tuval.worldCamera = kamera;
+        tuval.planeDistance = 5f;
+        tuval.sortingOrder = 100;
+        var olcek = nesne.GetComponent<CanvasScaler>();
+        olcek.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+        olcek.referenceResolution = new Vector2(1920f, 1080f);
+        olcek.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
+        new GameObject("EventSystem", typeof(EventSystem), typeof(StandaloneInputModule));
+        return nesne.transform;
+    }
+
+    // Odanın parçaları ve yerleri Sprites/Sahne/Yerlesim<no>.json'dan okunur.
+    private static void OdaKur(int no)
     {
         var oda = new GameObject("Oda").transform;
-        bool yerlesimVar = false;
-        foreach (YerlesimSatiri satir in YerlesimSatiri.Oku(SpriteKlasoru + "Sahne/Yerlesim1.json"))
+        foreach (YerlesimSatiri satir in YerlesimSatiri.Oku(SpriteKlasoru + "Sahne/Yerlesim" + no + ".json"))
         {
-            var sprite = AssetDatabase.LoadAssetAtPath<Sprite>(SpriteKlasoru + "Sahne/" + satir.ad + ".png");
-            if (sprite == null) sprite = AssetDatabase.LoadAssetAtPath<Sprite>(SpriteKlasoru + "Gorev/" + satir.ad + ".png"); // kamyon
+            Sprite sprite = SpriteBul("Sahne/" + satir.ad);
+            if (sprite == null) sprite = SpriteBul("Gorev/" + satir.ad); // kamyon
             if (sprite == null) { Debug.LogWarning("Süs resmi bulunamadı: " + satir.ad); continue; }
-            float kayma = satir.ad == "YilbasiAgaci" ? 0.65f : 0f; // genis seridin ve elfin kulaginin arkasinda kalmasin
+            float kayma = no == 1 && satir.ad == "YilbasiAgaci" ? 0.65f : 0f; // genis seridin ve elfin kulaginin arkasinda kalmasin
             BoyluResim(satir.ad, oda, sprite, satir.x + kayma, satir.y, satir.en, satir.boy, satir.sira);
-            yerlesimVar = true;
         }
-        if (yerlesimVar) return;
-
-        foreach (int yan in new[] { -1, 0, 1 })
-        {
-            float yon = yan == 0 ? 1f : -1f;
-            Resim("Sahne", "ArkaPlan", oda, 10.8f * yan, 0f, -20).transform.localScale = new Vector3(yon, 1f, 1f);
-            Resim("Sahne", "Tezgah", oda, 10.8f * yan, -4.374f, 10).transform.localScale = new Vector3(yon, 1f, 1f);
-        }
-        Resim("Sahne", "Dolap", oda, 3.0f, -0.491f, -18);
-        Resim("Sahne", "Ayicik1", oda, 0.28f, 1.879f, -17);
-        Resim("Sahne", "Ayicik2", oda, 1.38f, 1.647f, -17);
-        Resim("Sahne", "Ayicik3", oda, 2.26f, 1.496f, -17);
-        Resim("Sahne", "YilbasiAgaci", oda, -2.0f, 1.291f, -16);
-        Resim("Gorev", "Kamyon", oda, -8.0f, -2.93f, 14); // sadece süs
-        Resim("Gorev", "Tekerlek", oda, -8.98f, -3.22f, 15);
     }
 
     // "NoelBaba" nesnesinin yeri = durup baktığı yer (piksel 1440-1860). "Gorunus" sağdan kayarak gelir ve gider.
-    // Resim üç kat: alt, göz bebekleri, üst. Sadece göz bebekleri kayar. Uyarıda duracağı yerin üstünde "!" çıkar.
+    // Resim üç kat: alt, göz bebekleri, üst. Sadece göz bebekleri kayar. Uyarıda duracağı yerin üstünde "!", pencerenin üstünde "Noel Baba geliyor!" çıkar.
     private static NoelBaba NoelKur()
     {
         var kok = new GameObject("NoelBaba");
@@ -153,24 +208,65 @@ public static class SahneKurucu
 
         var gorunus = new GameObject("Gorunus").transform;
         gorunus.SetParent(kok.transform, false);
-        Resim("Karakter", "NoelBaba_Alt", gorunus, 0f, 0f, -5);
-        SpriteRenderer bebekler = Resim("Karakter", "NoelBaba_Bebekler", gorunus, 0f, 0f, -4);
-        Resim("Karakter", "NoelBaba_Ust", gorunus, 0f, 0f, -3);
+        var normal = new GameObject("Normal").transform;
+        normal.SetParent(gorunus, false);
+        Resim("Karakter", "NoelBaba_Alt", normal, 0f, 0f, -5);
+        SpriteRenderer bebekler = Resim("Karakter", "NoelBaba_Bebekler", normal, 0f, 0f, -4);
+        Resim("Karakter", "NoelBaba_Ust", normal, 0f, 0f, -3);
+        GameObject yiyen = Resim("Karakter", "NoelBaba_Yiyor", gorunus, 0f, 0f, -5).gameObject; // aynı boy, aynı yer
+        yiyen.SetActive(false);
         GozKur(kok, bebekler.transform, 0f, 0.41f); // çizimde sola bakıyor; sağa kayabilir
 
         var unlem = new GameObject("Unlem");
         unlem.transform.SetParent(kok.transform, false);
-        Sekil("CizgiKenar", unlem.transform, kare, "#7A3B12", 0f, 4.0f, 0.46f, 1.16f, 20);
-        Sekil("NoktaKenar", unlem.transform, daire, "#7A3B12", 0f, 3.1f, 0.5f, 0.5f, 20);
-        Sekil("Cizgi", unlem.transform, kare, "#FFD24A", 0f, 4.0f, 0.3f, 1f, 21);
-        Sekil("Nokta", unlem.transform, daire, "#FFD24A", 0f, 3.1f, 0.34f, 0.34f, 21);
+        // Noel Baba'nın duracağı yerin üstünde kırmızı yuvarlak içinde "!"
+        var isaret = new GameObject("Isaret").transform;
+        isaret.SetParent(unlem.transform, false);
+        isaret.localPosition = new Vector3(0f, 3.85f, 0f);
+        Sekil("Kenar", isaret, daire, "#FFFFFF", 0f, 0f, 1.6f, 1.6f, 20);
+        Sekil("Zemin", isaret, daire, "#FF3B47", 0f, 0f, 1.4f, 1.4f, 21);
+        Sekil("Cizgi", isaret, kare, "#FFFFFF", 0f, 0.17f, 0.24f, 0.66f, 22);
+        Sekil("Nokta", isaret, daire, "#FFFFFF", 0f, -0.4f, 0.28f, 0.28f, 22);
+        // Oyuncunun baktığı yerde, oyun penceresinin üstünde yazı
+        var serit = new GameObject("Serit").transform;
+        serit.SetParent(unlem.transform, false);
+        serit.localPosition = new Vector3(PencereYeri.x - 6.9f, 2.85f, 0f);
+        var seritIci = new GameObject("Ic").transform; // ölçüler piksel
+        seritIci.SetParent(serit, false);
+        seritIci.localScale = Vector3.one * 0.01f;
+        BalonKutusu(seritIci, "#FFFFFF", 532f, 96f, 30);
+        BalonKutusu(seritIci, "#FF3B47", 516f, 80f, 31);
+        DunyaYazisi("Yazi", seritIci, 50f, 0f, 0f, "#FFFFFF", 32).text = "Noel Baba geliyor!";
         unlem.SetActive(false);
 
+        // Kurabiye yerken başının üstünde balon
+        var balon = new GameObject("YemeBalonu");
+        balon.transform.SetParent(kok.transform, false);
+        balon.transform.localPosition = new Vector3(-0.4f, 3.55f, 0f);
+        balon.transform.localScale = Vector3.one * 0.01f; // içindeki ölçüler piksel
+        BalonKutusu(balon.transform, "#7A3B12", 372f, 92f, 20);
+        BalonKutusu(balon.transform, "#FFFFFF", 360f, 80f, 21);
+        TMP_Text yemeYazisi = DunyaYazisi("Yazi", balon.transform, 44f, 0f, 0f, "#1C7A5E", 22);
+        yemeYazisi.text = "Afiyet olsun! 5";
+        balon.SetActive(false);
+
         var noel = kok.AddComponent<NoelBaba>();
+        Bagla(noel, "yemeBalonu", balon);
+        Bagla(noel, "yemeYazisi", yemeYazisi);
+        Bagla(noel, "normalResim", normal.gameObject);
+        Bagla(noel, "yiyenResim", yiyen);
         Bagla(noel, "gorunus", gorunus);
         Bagla(noel, "unlem", unlem);
+        ListeBagla(noel, "atanUyarilar", new Object[] { isaret, serit });
         SayiBagla(noel, "disariX", 5.4f); // ekranın sağ dışı
         return noel;
+    }
+
+    private static void BalonKutusu(Transform ust, string renk, float en, float boy, int sira)
+    {
+        SpriteRenderer zemin = Sekil("Balon", ust, kutu, renk, 0f, 0f, 1f, 1f, sira);
+        zemin.drawMode = SpriteDrawMode.Sliced;
+        zemin.size = new Vector2(en, boy);
     }
 
     // Elf tezgâhın arkasında, elleri tezgâhın önünde (o yüzden kollar ayrı parça). Gövde de üç kat: alt, göz bebekleri, üst.
@@ -239,29 +335,22 @@ public static class SahneKurucu
         return yer;
     }
 
-    private static void ArayuzKur(Camera kamera, NoelBaba noel, OyunPenceresi pencere, string[] oyunlar, Gorev[] gorevler,
-        GozHareketi elfGozleri, float bolumSuresi)
+    private static void ArayuzKur(Camera kamera, BolumAyari ayar, NoelBaba noel, OyunPenceresi pencere, Gorev[] gorevler, GozHareketi elfGozleri)
     {
-        var tuvalNesnesi = new GameObject("Tuval", typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
-        var tuval = tuvalNesnesi.GetComponent<Canvas>();
-        tuval.renderMode = RenderMode.ScreenSpaceCamera;
-        tuval.worldCamera = kamera;
-        tuval.planeDistance = 5f;
-        tuval.sortingOrder = 100;
-        var olcek = tuvalNesnesi.GetComponent<CanvasScaler>();
-        olcek.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-        olcek.referenceResolution = new Vector2(1920f, 1080f);
-        olcek.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
-        new GameObject("EventSystem", typeof(EventSystem), typeof(StandaloneInputModule));
-
-        Transform t = tuvalNesnesi.transform;
+        Transform t = TuvalKur(kamera);
+        var bolum = new GameObject("BolumYoneticisi").AddComponent<BolumYoneticisi>();
+        Bagla(bolum, "ayar", ayar);
 
         // Soldaki görev şeridi: yuvalar + altta kurabiye.
         Image serit = Gorsel("Panel", "GorevSeridi", t, SeritX, SeritY, true); // tıklamayı tutar: şeride basmak oyun hareketi sayılmaz
         serit.rectTransform.sizeDelta = new Vector2(SeritEn, SeritBoy);
-        Gorsel("Kurabiye", "Kurabiye", serit.transform, -52f, -358f, false); // şimdilik sadece resim (Paket 2)
+        Image kurabiye = Gorsel("Kurabiye", "Kurabiye", serit.transform, -52f, -358f, true);
+        var kurabiyeDugmesi = kurabiye.gameObject.AddComponent<Button>();
+        UnityEventTools.AddPersistentListener(kurabiyeDugmesi.onClick, bolum.KurabiyeVer);
+        Bagla(bolum, "kurabiyeResmi", kurabiye.gameObject.AddComponent<CanvasGroup>());
         TMP_Text kurabiyeSayisi = Yazi("KurabiyeSayisi", serit.transform, "x1", 62f, 72f, -358f, 110f, 80f, TextAlignmentOptions.Center, "#FFFFFF", true);
         if (yesilKenarliYazi != null) kurabiyeSayisi.fontSharedMaterial = yesilKenarliYazi;
+        Bagla(bolum, "kurabiyeSayisi", kurabiyeSayisi);
 
         var halka = new GameObject("SeciliHalkasi", typeof(Image));
         Yerlestir(halka, serit.transform, 0f, 0f, 152f, 152f);
@@ -270,15 +359,16 @@ public static class SahneKurucu
         halka.GetComponent<Image>().raycastTarget = false;
         halka.SetActive(false);
 
-        var yuvalar = new Object[oyunlar.Length];
-        var tikler = new Object[oyunlar.Length];
-        var yuvaDugmeleri = new Button[oyunlar.Length];
-        for (int i = 0; i < oyunlar.Length; i++)
+        var yuvalar = new Object[gorevler.Length];
+        var tikler = new Object[gorevler.Length];
+        var yuvaDugmeleri = new Button[gorevler.Length];
+        for (int i = 0; i < gorevler.Length; i++)
         {
-            bool ikonVar = File.Exists(SpriteKlasoru + "Arayuz/Ikon" + oyunlar[i] + ".png");
-            Image yuva = Gorsel(ikonVar ? "Ikon" + oyunlar[i] : "IkonBos", "GorevYuvasi" + (i + 1), serit.transform, YuvaYerleri[i].x, YuvaYerleri[i].y, true);
+            string oyun = gorevler[i].name;
+            bool ikonVar = SpriteBul("Arayuz/Ikon" + oyun) != null;
+            Image yuva = Gorsel(ikonVar ? "Ikon" + oyun : "IkonBos", "GorevYuvasi" + (i + 1), serit.transform, YuvaYerleri[i].x, YuvaYerleri[i].y, true);
             if (!ikonVar) // ikon çizimi gelene kadar oyunun adı yazar
-                Yazi("Ad", yuva.transform, GorevKurucu.KisaAd(oyunlar[i]).Replace(" ", "\n"), 25f, 0f, 0f, 126f, 80f, TextAlignmentOptions.Center, "#7A3B12", false);
+                Yazi("Ad", yuva.transform, gorevler[i].Baslik.Replace(" ", "\n"), 25f, 0f, 0f, 126f, 80f, TextAlignmentOptions.Center, "#7A3B12", false);
             yuvaDugmeleri[i] = yuva.gameObject.AddComponent<Button>();
             GameObject tik = Gorsel("IkonTik", "Tik", yuva.transform, 0f, 0f, false).gameObject;
             tik.SetActive(false);
@@ -305,60 +395,43 @@ public static class SahneKurucu
         // Üst sıra: Zaman (sol), çanlar = haklar (orta), Skor (sağ)
         Image zaman = Gorsel("ZamanCubugu", "ZamanCubugu", t, -765f, 469f, false);
         Yazi("Etiket", zaman.transform, "Zaman", 38f, -57f, -1f, 170f, 60f, TextAlignmentOptions.Left, "#FFFFFF", false);
-        TMP_Text sure = Yazi("Sure", zaman.transform, "2:00", 46f, 81f, -1f, 130f, 60f, TextAlignmentOptions.Right, "#FFE14D", true);
+        TMP_Text sure = Yazi("Sure", zaman.transform, $"{(int)ayar.sure / 60}:{(int)ayar.sure % 60:00}", 46f, 81f, -1f, 130f, 60f, TextAlignmentOptions.Right, "#FFE14D", true);
 
         Image skorCubugu = Gorsel("SkorCubugu", "SkorCubugu", t, 765f, 469f, false);
         Yazi("Etiket", skorCubugu.transform, "Skor", 38f, -57f, -1f, 170f, 60f, TextAlignmentOptions.Left, "#FFFFFF", false);
         TMP_Text skor = Yazi("Skor", skorCubugu.transform, "0", 46f, 81f, -1f, 130f, 60f, TextAlignmentOptions.Right, "#FFE14D", true);
 
-        var canlar = new Object[]
-        {
-            Gorsel("Can", "Can1", t, -40f, 469f, false),
-            Gorsel("Can", "Can2", t, 40f, 469f, false),
-        };
+        var canlar = new Object[ayar.hak];
+        for (int i = 0; i < canlar.Length; i++)
+            canlar[i] = Gorsel("Can", "Can" + (i + 1), t, 80f * (i - (canlar.Length - 1) / 2f), 469f, false);
+
+        TMP_Text seri = Yazi("SeriYazisi", t, "Seri x1,1", 40f, 0f, 400f, 240f, 60f, TextAlignmentOptions.Center, "#FFE14D", true);
+        seri.gameObject.SetActive(false);
+        TMP_Text kazanc = Yazi("KazancYazisi", t, "+300", 84f, 90f, 130f, 500f, 110f, TextAlignmentOptions.Center, "#FFE14D", true);
+        kazanc.gameObject.SetActive(false);
 
         TMP_Text yakalandin = Yazi("Yakalandin", t, "YAKALANDIN!", 96f, 0f, 240f, 900f, 130f, TextAlignmentOptions.Center, "#FF3B47", true);
         if (beyazKenarliYazi != null) yakalandin.fontSharedMaterial = beyazKenarliYazi;
         yakalandin.gameObject.SetActive(false);
 
-        // Pencerenin açılacağı yerde durur; ilk oyun açılınca kaybolur.
-        TMP_Text sec = Yazi("SecYazisi", t, "Soldan bir oyuncak seç!", 56f, 90f, -60f, 700f, 90f, TextAlignmentOptions.Center, "#FFFFFF", true);
+        // Pencerenin açılacağı yerde, oyun ipucuyla aynı sarı kutuda durur; ilk oyun açılınca kaybolur.
+        Image sec = ResimKoy("Arayuz/PencereIpucu", t, 90f, -60f, 704f);
+        sec.name = "SecYazisi";
+        Yazi("Yazi", sec.transform, "Soldan bir oyuncak seç!", 44f, 0f, 1f, 680f, 76f, TextAlignmentOptions.Center, "#8A3410", false);
 
-        // Duraklatma perdesi düğmelerden ÖNCE kurulur ki düğmeler üstünde kalsın ve tıklanabilsin.
-        var perde = new GameObject("DuraklatmaPaneli", typeof(Image));
-        var perdeRt = (RectTransform)perde.transform;
-        perdeRt.SetParent(t, false);
-        perdeRt.anchorMin = Vector2.zero;
-        perdeRt.anchorMax = Vector2.one;
-        perdeRt.sizeDelta = Vector2.zero;
-        perde.GetComponent<Image>().color = new Color(0.08f, 0.1f, 0.2f, 0.65f);
-        perde.GetComponent<Image>().raycastTarget = false;
-        Yazi("Yazi", perde.transform, "Duraklatıldı", 90f, 0f, 40f, 900f, 130f, TextAlignmentOptions.Center, "#FFFFFF", true);
-        Yazi("Ipucu", perde.transform, "Devam etmek için düğmeye tekrar bas", 36f, 0f, -50f, 900f, 60f, TextAlignmentOptions.Center, "#FFFFFF", false);
-        perde.SetActive(false);
+        // Duraklatma paneli düğmelerden ÖNCE kurulur ki sağ üstteki düğmeler üstünde kalsın ve tıklanabilsin.
+        Bagla(bolum, "duraklatmaPaneli", DuraklatmaKur(t, bolum, ayar));
 
         // Skor'un altında, en sağda alt alta; Noel Baba'nın yüzünü kapatmaz.
         Image durdur = Gorsel("DugmeDurdur", "DugmeDurdur", t, 888f, 378f, true);
         durdur.gameObject.AddComponent<Button>();
-        Image sesResmi = Gorsel("DugmeSes", "DugmeSes", t, 888f, 296f, true);
-        sesResmi.gameObject.AddComponent<Button>();
-        var ses = sesResmi.gameObject.AddComponent<SesDugmesi>();
-        Bagla(ses, "simge", sesResmi);
+        SesDugmesiKoy(t, 888f, 296f);
 
-        // Sonuç paneli (gerçek ekranı Paket 2'de; şimdilik düz şekil)
-        var panel = new GameObject("SonucPaneli", typeof(Image));
-        Yerlestir(panel, t, 0f, 0f, 760f, 460f);
-        panel.GetComponent<Image>().color = Renk("#2B3A67");
-        TMP_Text sonuc = Yazi("SonucYazisi", panel.transform, "", 56f, 0f, 90f, 700f, 200f, TextAlignmentOptions.Center, "#FFFFFF", false);
+        // Sona kurulan önde görünür.
+        Bagla(bolum, "sonucEkrani", SonucKur(t));
+        Bagla(bolum, "hikayePaneli", HikayeKur(t, ayar));
+        Bagla(bolum, "rozetBildirimi", BildirimKur(t));
 
-        var dugme = new GameObject("YenidenDugmesi", typeof(Image), typeof(Button));
-        Yerlestir(dugme, panel.transform, 0f, -120f, 420f, 110f);
-        dugme.GetComponent<Image>().color = Renk("#3FA873");
-        Yazi("Yazi", dugme.transform, "Yeniden oyna", 46f, 0f, 0f, 400f, 100f, TextAlignmentOptions.Center, "#FFFFFF", false);
-        panel.SetActive(false);
-
-        var bolum = new GameObject("BolumYoneticisi").AddComponent<BolumYoneticisi>();
-        SayiBagla(bolum, "bolumSuresi", bolumSuresi);
         Bagla(bolum, "noelBaba", noel);
         Bagla(bolum, "pencere", pencere);
         ListeBagla(bolum, "gorevler", gorevler);
@@ -372,224 +445,13 @@ public static class SahneKurucu
         UnityEventTools.AddPersistentListener(kapat.GetComponent<Button>().onClick, bolum.PencereyiKapat);
         Bagla(bolum, "sureYazisi", sure);
         Bagla(bolum, "skorYazisi", skor);
+        Bagla(bolum, "seriYazisi", seri);
+        Bagla(bolum, "kazancYazisi", kazanc);
         ListeBagla(bolum, "canlar", canlar);
         Bagla(bolum, "canDolu", ArayuzSprite("Can"));
         Bagla(bolum, "canSoluk", ArayuzSprite("CanSoluk"));
         Bagla(bolum, "yakalandinYazisi", yakalandin);
         Bagla(bolum, "secYazisi", sec.gameObject);
-        Bagla(bolum, "duraklatmaPaneli", perde);
-        Bagla(bolum, "sonucPaneli", panel);
-        Bagla(bolum, "sonucYazisi", sonuc);
         UnityEventTools.AddPersistentListener(durdur.GetComponent<Button>().onClick, bolum.DuraklatDegistir);
-        UnityEventTools.AddPersistentListener(sesResmi.GetComponent<Button>().onClick, ses.Degistir);
-        UnityEventTools.AddPersistentListener(dugme.GetComponent<Button>().onClick, bolum.YenidenBasla);
-    }
-    // --- Yardımcılar ---
-
-    // Çizim klasöründen bir resmi sahneye koyar.
-    private static SpriteRenderer Resim(string klasor, string ad, Transform ust, float x, float y, int sira, float olcek = 1f)
-    {
-        var sprite = AssetDatabase.LoadAssetAtPath<Sprite>(SpriteKlasoru + klasor + "/" + ad + ".png");
-        if (sprite == null) Debug.LogError("Resim bulunamadı: " + klasor + "/" + ad);
-        var sr = new GameObject(ad).AddComponent<SpriteRenderer>();
-        sr.transform.SetParent(ust, false);
-        sr.transform.localPosition = new Vector3(x, y, 0f);
-        sr.transform.localScale = new Vector3(olcek, olcek, 1f);
-        sr.sprite = sprite;
-        sr.sortingOrder = sira;
-        return sr;
-    }
-
-    // Resmi verilen en ve boya getirir (piksel sayısından bağımsız).
-    private static SpriteRenderer BoyluResim(string ad, Transform ust, Sprite sprite, float x, float y, float en, float boy, int sira)
-    {
-        Vector2 asil = sprite.bounds.size;
-        return Sekil(ad, ust, sprite, "#FFFFFF", x, y, en / asil.x, boy / asil.y, sira);
-    }
-
-    private static TMP_Text DunyaYazisi(string ad, Transform ust, float punto, float x, float y, string renk, int sira)
-    {
-        var yazi = new GameObject(ad).AddComponent<TextMeshPro>();
-        yazi.transform.SetParent(ust, false);
-        yazi.transform.localPosition = new Vector3(x, y, 0f);
-        yazi.rectTransform.sizeDelta = new Vector2(860f, 100f);
-        yazi.font = font;
-        yazi.fontStyle = FontStyles.Bold;
-        yazi.fontSize = punto * 10f; // TextMeshPro'da 10 punto = 1 birim
-        yazi.alignment = TextAlignmentOptions.Center;
-        yazi.textWrappingMode = TextWrappingModes.NoWrap;
-        yazi.color = Renk(renk);
-        yazi.sortingOrder = sira;
-        return yazi;
-    }
-
-    private static Sprite ArayuzSprite(string ad)
-    {
-        var sprite = AssetDatabase.LoadAssetAtPath<Sprite>(SpriteKlasoru + "Arayuz/" + ad + ".png");
-        if (sprite == null) Debug.LogError("Arayüz resmi bulunamadı: " + ad);
-        return sprite;
-    }
-
-    // Arayüz resmi. Çizimler 2 kat çözünürlükte olduğu için boyut pikselin yarısıdır.
-    private static Image Gorsel(string ad, string nesneAdi, Transform ust, float x, float y, bool tiklanir)
-    {
-        Sprite sprite = ArayuzSprite(ad);
-        var nesne = new GameObject(nesneAdi, typeof(Image));
-        Yerlestir(nesne, ust, x, y, sprite.rect.width / 2f, sprite.rect.height / 2f);
-        var resim = nesne.GetComponent<Image>();
-        resim.sprite = sprite;
-        resim.raycastTarget = tiklanir; // tıklanmayan resim fareyi tutmasın
-        return resim;
-    }
-
-    private static SpriteRenderer Sekil(string ad, Transform ust, Sprite sprite, string renk,
-        float x, float y, float en, float boy, int sira)
-    {
-        var sr = new GameObject(ad).AddComponent<SpriteRenderer>();
-        sr.transform.SetParent(ust, false);
-        sr.transform.localPosition = new Vector3(x, y, 0f);
-        sr.transform.localScale = new Vector3(en, boy, 1f);
-        sr.sprite = sprite;
-        sr.color = Renk(renk);
-        sr.sortingOrder = sira;
-        return sr;
-    }
-
-    private static TMP_Text Yazi(string ad, Transform ust, string metin, float punto, float x, float y, float en, float boy,
-        TextAlignmentOptions hiza, string renk, bool kenarli)
-    {
-        var nesne = new GameObject(ad, typeof(TextMeshProUGUI));
-        Yerlestir(nesne, ust, x, y, en, boy);
-        var yazi = nesne.GetComponent<TextMeshProUGUI>();
-        yazi.font = font;
-        if (kenarli && kenarliYazi != null) yazi.fontSharedMaterial = kenarliYazi;
-        yazi.fontStyle = FontStyles.Bold;
-        yazi.text = metin;
-        yazi.fontSize = punto;
-        yazi.alignment = hiza;
-        yazi.textWrappingMode = TextWrappingModes.NoWrap;
-        yazi.color = Renk(renk);
-        yazi.raycastTarget = false;
-        return yazi;
-    }
-
-    private static void Yerlestir(GameObject nesne, Transform ust, float x, float y, float en, float boy)
-    {
-        var rt = (RectTransform)nesne.transform;
-        rt.SetParent(ust, false);
-        rt.anchoredPosition = new Vector2(x, y);
-        rt.sizeDelta = new Vector2(en, boy);
-    }
-
-    // Fredoka'dan TextMeshPro fontu ve koyu kenarlı yazı malzemesi üretir (bir kez).
-    private static void FontHazirla()
-    {
-        string fontYolu = FontKlasoru + "FredokaSDF.asset";
-        font = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(fontYolu);
-        if (font == null)
-        {
-            var kaynak = AssetDatabase.LoadAssetAtPath<Font>(FontKlasoru + "Fredoka-Regular.ttf");
-            if (kaynak == null)
-            {
-                Debug.LogWarning("Fredoka-Regular.ttf bulunamadı; TextMeshPro'nun varsayılan fontu kullanılıyor.");
-                font = TMP_Settings.defaultFontAsset;
-                kenarliYazi = beyazKenarliYazi = yesilKenarliYazi = null;
-                return;
-            }
-            font = TMP_FontAsset.CreateFontAsset(kaynak);
-            AssetDatabase.CreateAsset(font, fontYolu);
-            font.material.name = "FredokaSDF Malzeme";
-            font.atlasTexture.name = "FredokaSDF Atlas";
-            AssetDatabase.AddObjectToAsset(font.material, font);
-            AssetDatabase.AddObjectToAsset(font.atlasTexture, font);
-            AssetDatabase.SaveAssets();
-        }
-
-        kenarliYazi = KenarliMalzeme("FredokaKenarli", "#7A3B12", 0.1f, 0.22f);
-        beyazKenarliYazi = KenarliMalzeme("FredokaBeyazKenarli", "#FFFFFF", 0.35f, 0.45f); // fontun izin verdiği en kalın kenar
-        yesilKenarliYazi = KenarliMalzeme("FredokaYesilKenarli", "#1C7A5E", 0.25f, 0.35f);
-    }
-
-    private static Material KenarliMalzeme(string ad, string renk, float dolgunluk, float kalinlik)
-    {
-        string yol = FontKlasoru + ad + ".mat";
-        var malzeme = AssetDatabase.LoadAssetAtPath<Material>(yol);
-        if (malzeme != null) return malzeme;
-        malzeme = new Material(font.material);
-        malzeme.SetFloat(ShaderUtilities.ID_FaceDilate, dolgunluk);
-        malzeme.SetFloat(ShaderUtilities.ID_OutlineWidth, kalinlik);
-        malzeme.SetColor(ShaderUtilities.ID_OutlineColor, Renk(renk));
-        malzeme.EnableKeyword("OUTLINE_ON");
-        AssetDatabase.CreateAsset(malzeme, yol);
-        return malzeme;
-    }
-
-    private static Color Renk(string kod)
-    {
-        ColorUtility.TryParseHtmlString(kod, out Color renk);
-        return renk;
-    }
-
-    private static void Bagla(Object hedef, string alan, Object deger)
-    {
-        var so = new SerializedObject(hedef);
-        so.FindProperty(alan).objectReferenceValue = deger;
-        so.ApplyModifiedPropertiesWithoutUndo();
-    }
-
-    private static void SayiBagla(Object hedef, string alan, float deger)
-    {
-        var so = new SerializedObject(hedef);
-        so.FindProperty(alan).floatValue = deger;
-        so.ApplyModifiedPropertiesWithoutUndo();
-    }
-
-    private static void ListeBagla(Object hedef, string alan, Object[] degerler)
-    {
-        var so = new SerializedObject(hedef);
-        SerializedProperty liste = so.FindProperty(alan);
-        liste.arraySize = degerler.Length;
-        for (int i = 0; i < degerler.Length; i++)
-            liste.GetArrayElementAtIndex(i).objectReferenceValue = degerler[i];
-        so.ApplyModifiedPropertiesWithoutUndo();
-    }
-
-    private const int KoseYaricapi = 40;
-
-    // Yuvarlak köşeli kutu için: noktanın, köşe dairelerinin merkezlerinin oluşturduğu iç dikdörtgene uzaklığı.
-    private static float KoseUzakligi(float x, float y)
-    {
-        float dx = Mathf.Max(0f, Mathf.Abs(x - 128f) - (128f - KoseYaricapi));
-        float dy = Mathf.Max(0f, Mathf.Abs(y - 128f) - (128f - KoseYaricapi));
-        return Mathf.Sqrt(dx * dx + dy * dy);
-    }
-
-    // Beyaz temel şekil (kare, daire, kutu) üretir; zaten varsa dokunmaz. kenar > 0 ise köşeleri bozulmadan uzatılabilir.
-    private static Sprite SpriteUret(string ad, System.Func<float, float, float> saydamlik, int kenar)
-    {
-        const int n = 256;
-        string yol = SpriteKlasoru + ad + ".png";
-        if (File.Exists(yol)) return AssetDatabase.LoadAssetAtPath<Sprite>(yol);
-
-        var doku = new Texture2D(n, n, TextureFormat.RGBA32, false);
-        for (int y = 0; y < n; y++)
-            for (int x = 0; x < n; x++)
-                doku.SetPixel(x, y, new Color(1f, 1f, 1f, saydamlik(x + 0.5f, y + 0.5f)));
-        File.WriteAllBytes(yol, doku.EncodeToPNG());
-        Object.DestroyImmediate(doku);
-
-        AssetDatabase.ImportAsset(yol);
-        var ayar = (TextureImporter)AssetImporter.GetAtPath(yol);
-        ayar.textureType = TextureImporterType.Sprite;
-        ayar.spriteImportMode = SpriteImportMode.Single;
-        ayar.spritePixelsPerUnit = kenar > 0 ? 1f : n; // kare ve daire 1 birim; kutuda 1 piksel = 1 birim (pencere ölçüsü)
-        ayar.spriteBorder = Vector4.one * kenar;
-        ayar.mipmapEnabled = false;
-        var ayrinti = new TextureImporterSettings();
-        ayar.ReadTextureSettings(ayrinti);
-        ayrinti.spriteMeshType = SpriteMeshType.FullRect;
-        ayar.SetTextureSettings(ayrinti);
-        ayar.SaveAndReimport();
-        return AssetDatabase.LoadAssetAtPath<Sprite>(yol);
     }
 }

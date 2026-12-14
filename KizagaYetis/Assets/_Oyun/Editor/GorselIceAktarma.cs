@@ -1,6 +1,6 @@
 using UnityEditor;
 
-// Çizim klasörlerine (Sahne, Karakter, Arayuz, Gorev) giren PNG'leri ilk içe aktarımda oyunun ölçüsüne göre ayarlar.
+// Çizim klasörlerine (Sahne, Karakter, Arayuz, Gorev, Menu, Logo) giren PNG'leri ilk içe aktarımda oyunun ölçüsüne göre ayarlar.
 // 200 piksel = 1 birim: Illustrator'daki 1000 birimlik sayfa, kameranın gördüğü 10,8 birime denk gelir.
 // Sadece editörde çalışır. Sonradan elle değiştirilen ayarlara dokunmaz.
 public class GorselIceAktarma : AssetPostprocessor
@@ -13,6 +13,8 @@ public class GorselIceAktarma : AssetPostprocessor
         "Assets/_Oyun/Sprites/Karakter/",
         "Assets/_Oyun/Sprites/Arayuz/",
         "Assets/_Oyun/Sprites/Gorev/",
+        "Assets/_Oyun/Sprites/Menu/",
+        "Assets/_Oyun/Sprites/Logo/",
     };
 
     private void OnPreprocessTexture()

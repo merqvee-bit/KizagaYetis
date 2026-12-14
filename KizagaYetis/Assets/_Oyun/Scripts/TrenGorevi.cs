@@ -124,6 +124,7 @@ public class TrenGorevi : Gorev
             yuvalar[no].Gorunur = false;
             yerlesti[no] = true;
             yerlesen++;
+            Sesler.Cal(Ses.Tak);
             return;
         }
 
