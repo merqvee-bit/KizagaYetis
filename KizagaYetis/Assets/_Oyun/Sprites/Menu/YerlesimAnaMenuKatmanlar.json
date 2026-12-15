@@ -1,0 +1,12 @@
+[
+  {"ad":"MenuArkaPlan","x":0.000,"y":0.000,"en":19.200,"boy":10.800,"sira":0},
+  {"ad":"MenuSusler","x":-7.210,"y":2.150,"en":3.580,"boy":3.500,"sira":1},
+  {"ad":"MenuAgac","x":7.325,"y":1.200,"en":3.330,"boy":6.260,"sira":2},
+  {"ad":"MenuNoelBaba","x":3.785,"y":-1.115,"en":4.150,"boy":4.850,"sira":3},
+  {"ad":"MenuNoelBebekler","x":3.525,"y":0.355,"en":1.490,"boy":0.870,"sira":4},
+  {"ad":"MenuNoelKapaklar","x":0.240,"y":0.370,"en":11.180,"boy":4.340,"sira":5},
+  {"ad":"MenuElf","x":-1.180,"y":-0.495,"en":5.860,"boy":5.810,"sira":6},
+  {"ad":"MenuTezgah","x":0.000,"y":-4.320,"en":19.200,"boy":2.160,"sira":7},
+  {"ad":"MenuElfElleri","x":-1.180,"y":-3.110,"en":2.500,"boy":1.400,"sira":8},
+  {"ad":"MenuZzz","x":0.665,"y":2.545,"en":0.950,"boy":1.010,"sira":9}
+]
