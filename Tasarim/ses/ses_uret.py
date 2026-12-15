@@ -1,5 +1,7 @@
-# Oyunun bütün müzik ve seslerini sıfırdan üretir (hazır ses dosyası kullanılmaz). İki yılbaşı ezgisi telifsizdir, gerisi bu oyun için yazıldı.
+# Oyunun bütün müzik ve seslerini üretir. Birkaç efekt kayitlar/ klasöründeki gerçek kayıtlardan kesilir (CC0, bkz. Kaynaklar.md). İki yılbaşı ezgisi telifsizdir, gerisi bu oyun için yazıldı.
 # Kullanım: python ses_uret.py <çıktı klasörü>    (numpy ister)
+import glob
+import os
 import sys
 import wave
 
@@ -243,7 +245,7 @@ def tuba(f, sure):  # kalın, tombul üflemeli: Noel Baba'nın adımları
 NOEL_BAKAR = 2.0  # NoelBaba.cs'deki uyariSuresi ile aynı olmalı: müzik tam bu anda "durur"
 
 
-def uyari():  # Noel Baba'nın müziği: 2 sn yürüyüş (tuba adımları + çıngırak), bakınca "dan!", sonra parmak ucunda bekleyiş
+def uyari():  # Noel Baba'nın müziği: 2 sn yürüyüş (tuba adımları + çıngırak), bakınca "dan!", sonra duvar saatinin tik-takı
     p = Parca(5.4)
     for i, n in enumerate(['C3', 'G2', 'C3', 'G2', 'C3', 'D3', 'E3', 'F#3']):
         p.ekle(i * 0.25, tuba(frekans(n), 0.20), 0.55 + 0.03 * i)
@@ -255,11 +257,20 @@ def uyari():  # Noel Baba'nın müziği: 2 sn yürüyüş (tuba adımları + ç�
     for n in ('G2', 'G3', 'B3', 'D4', 'F4'):  # çözülmeyen akor: "kıpırdama!"
         p.ekle(NOEL_BAKAR, tuba(frekans(n), 0.55), 0.34)
     p.ekle(NOEL_BAKAR, cingirak(), 0.5)
-    bekleyis = ['C3', 'D#3', 'G3', 'D#3', 'C3', 'D#3', 'F#3', 'D#3', 'C3', 'D#3']
-    for i, n in enumerate(bekleyis):
-        an = NOEL_BAKAR + 0.7 + i * 0.25
-        p.ekle(an, tel(frekans(n) * 2, 0.22, 12), 0.34)
-        p.ekle(an, tahta(1100 if i % 2 == 0 else 900), 0.10)
+    yuruyus = np.abs(p.x[:int((NOEL_BAKAR + 0.6) * HZ)]).max()
+    saat = kayit('1567')  # bakarken odada sadece duvar saati duyulur (CC0 kayıt); kayıt yoksa yapay bekleyiş
+    if saat is not None:
+        saat = suz(saat, 80, 5000)
+        vurus = vuruslar(saat, 0.4, 0.5)
+        for i in range(5):  # gerçek saatten biraz hızlı: Noel Baba en çok 3 sn bakar
+            tik = kes(saat, vurus[i] - 0.01, 0.5, 0.003, 0.25)
+            p.ekle(NOEL_BAKAR + 0.45 + i * 0.6, tik / np.abs(tik).max(), 0.4 * yuruyus)
+    else:
+        bekleyis = ['C3', 'D#3', 'G3', 'D#3', 'C3', 'D#3', 'F#3', 'D#3', 'C3', 'D#3']
+        for i, n in enumerate(bekleyis):
+            an = NOEL_BAKAR + 0.7 + i * 0.25
+            p.ekle(an, tel(frekans(n) * 2, 0.22, 12), 0.34)
+            p.ekle(an, tahta(1100 if i % 2 == 0 else 900), 0.10)
     return yumusat(p.x, 0.002, 0.15)
 
 def yakalandi():  # "dı-dınn": şaşkın, korkutmayan iki vuruş
@@ -328,6 +339,131 @@ def kurma():  # yayın tek dişi
     return p.x
 
 
+# --- Gerçek kayıtlar (kayitlar/ klasörü) ---
+
+def kayit(no, perde=1.0):  # dosya adındaki numarayla bulur; perde < 1 kalınlaştırır. Dosya yoksa None
+    dosyalar = glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'kayitlar', '*' + no + '*.wav'))
+    if not dosyalar:
+        return None
+    with wave.open(dosyalar[0], 'rb') as w:
+        kanal, bayt, hiz = w.getnchannels(), w.getsampwidth(), w.getframerate()
+        ham = np.frombuffer(w.readframes(w.getnframes()), np.uint8).reshape(-1, bayt)
+    tam = np.zeros((len(ham), 4), np.uint8)
+    tam[:, 4 - bayt:] = ham  # 16 ve 24 bit aynı yoldan okunur
+    x = tam.reshape(-1).view('<i4').astype(float).reshape(-1, kanal).mean(axis=1) / 2 ** 31
+    n = int(len(x) * HZ / hiz / perde)
+    tayf = np.fft.rfft(x)
+    yeni = np.zeros(n // 2 + 1, complex)
+    m = min(len(tayf), len(yeni))
+    yeni[:m] = tayf[:m]
+    return np.fft.irfft(yeni, n) * n / len(x)
+
+
+def suz(x, alt, ust):  # alt-ust dışını yumuşakça kısar
+    f = np.maximum(np.fft.rfftfreq(len(x), 1 / HZ), 1e-3)
+    return np.fft.irfft(np.fft.rfft(x) / np.sqrt(1 + (alt / f) ** 4) / np.sqrt(1 + (f / ust) ** 4), len(x))
+
+
+def kes(x, an, sure, bas=0.003, son=0.04):
+    return yumusat(x[int(an * HZ):int((an + sure) * HZ)], bas, son)
+
+
+def vuruslar(x, esik, ara):  # sesin birden yükseldiği anlar (sn): adım, çıngırak, diş
+    s = int(0.005 * HZ)
+    guc = np.sqrt((x[:len(x) // s * s].reshape(-1, s) ** 2).mean(axis=1))
+    anlar = []
+    for i in range(len(guc)):
+        if guc[i] > esik * guc.max() and (not anlar or i * 0.005 - anlar[-1] >= ara):
+            anlar.append(i * 0.005)
+    return anlar
+
+
+def kulak(x):  # kulağın duyduğu gürlük: A ağırlıklı, en gür 0,1 saniye
+    x = np.concatenate([x, np.zeros(int(0.1 * HZ))])
+    f2 = np.fft.rfftfreq(len(x), 1 / HZ) ** 2
+    a = 1.259 * 12194 ** 2 * f2 ** 2 / ((f2 + 20.6 ** 2) * np.sqrt((f2 + 107.7 ** 2) * (f2 + 737.9 ** 2)) * (f2 + 12194 ** 2))
+    y = np.fft.irfft(np.fft.rfft(x) * a, len(x)) ** 2
+    return np.sqrt(np.convolve(y, np.ones(int(0.1 * HZ)) / int(0.1 * HZ), 'valid').max()) if len(y) < 3 * HZ \
+        else np.sqrt(max(y[i:i + int(0.1 * HZ)].mean() for i in range(0, len(y) - int(0.1 * HZ), 441)))
+
+
+def yaz_gercek(ad, gercek, yapay, tepe, oran=1.0):  # kaydı, yerine geçtiği yapay sesle aynı gürlükte yazar; kayıt yoksa yapayı yazar
+    yapay = np.asarray(yapay) * tepe / np.abs(yapay).max()
+    if gercek is None:
+        yaz(ad, yapay, tepe)
+        return
+    gercek = gercek * kulak(yapay) * oran / kulak(gercek)
+    yaz(ad, gercek, min(0.7, np.abs(gercek).max()))  # ani tepeler kulağı rahatsız etmesin
+
+
+def gercek_kurabiye():  # cips kaydından beş ısırık; Noel Baba 1 saniyede yerine gelir
+    x = kayit('1432')
+    if x is None:
+        return None
+    x = suz(x, 150, 9000)
+    p = Parca(4.2)
+    for an, yer, sure in [(1.0, 1.50, .45), (1.6, 2.05, .50), (2.3, 8.25, .45), (2.95, 14.60, .50), (3.6, 9.20, .45)]:
+        isirik = kes(x, yer, sure, 0.01, 0.08)
+        p.ekle(an, isirik / kulak(isirik))
+    return p.x
+
+
+def doku_dongusu(x, adet=3, adim=0.30, gecis=0.10):  # hışırtının en dolu yerlerinden kesilir, uçları karışarak ucuca eklenir:
+    s = int(0.1 * HZ)                                # döngüde boşluk ve kesilme duyulmaz
+    zarf = np.sqrt(np.convolve(x ** 2, np.ones(s) / s, 'same'))
+    n, g = int((adim + gecis) * HZ), int(gecis * HZ)
+    en_az = np.array([zarf[i:i + n].min() for i in range(0, len(x) - n, 441)])  # parçanın en sessiz anı bile dolu olsun
+    p = Parca(adet * adim, True)
+    for i in range(adet):
+        bas = int(en_az.argmax())
+        en_az[max(0, bas - 50):bas + 50] = 0  # bir daha aynı yeri seçmesin
+        parca = x[bas * 441:bas * 441 + n] / zarf[bas * 441:bas * 441 + n] ** 0.5
+        r = np.sqrt(np.linspace(0, 1, g))
+        parca[:g] *= r
+        parca[-g:] *= r[::-1]
+        p.ekle(i * adim, parca)
+    return p.x
+
+
+def gercek_surtme():  # tahtada fırça
+    x = kayit('1106')
+    return None if x is None else doku_dongusu(suz(x, 250, 8000))
+
+
+def gercek_pamuk():  # kumaş hışırtısı; oyun gösterge yükseldikçe tizleştirir, o yüzden çok tiz yeri kısılır
+    x = kayit('1104')
+    return None if x is None else doku_dongusu(suz(x, 300, 6000), 4, 0.25)
+
+def gercek_kurma():  # müzik kutusu kurulurken tek diş
+    x = kayit('1674')
+    if x is None:
+        return None
+    x = suz(x, 200, 9000)
+    anlar = [a for a in vuruslar(x, 0.45, 0.04) if a > 0.01]
+    en_iyi = max(anlar, key=lambda a: np.abs(x[int(a * HZ):int((a + 0.03) * HZ)]).max())
+    return kes(x, en_iyi - 0.004, 0.07, 0.001, 0.02)
+
+
+def gercek_tak():  # tahta tokmak
+    x = kayit('1588')
+    return None if x is None else kes(suz(x, 80, 6000), vuruslar(x, 0.3, 0.1)[0] - 0.004, 0.22, 0.002, 0.08)
+
+
+def noel_adimlari():  # yürüyüş müziğinin vuruşlarında dört ağır adım ve çıngırak; Noel Baba durunca biter
+    adim, can = kayit('0165', 0.85), kayit('0585')
+    if adim is None or can is None:
+        return np.zeros(HZ) + 1e-9
+    adim, can = suz(adim, 40, 3000), suz(can, 800, 9000)
+    adimlar = vuruslar(adim, 0.25, 0.45)[2:6]
+    canlar = vuruslar(can, 0.35, 0.45)[:4]
+    p = Parca(2.3)
+    for i in range(4):
+        a, c = kes(adim, adimlar[i] - 0.01, 0.35, 0.004, 0.12), kes(can, canlar[i] - 0.01, 0.48, 0.004, 0.2)
+        p.ekle(i * 0.5, a / np.abs(a).max(), 0.8 + 0.06 * i)
+        p.ekle(i * 0.5, c / np.abs(c).max(), 0.22 + 0.05 * i)
+    return p.x
+
+
 yaz('MuzikMenu', muzik_menu(), 0.70)
 yaz('MuzikOyun', muzik_oyun(), 0.70)
 yaz('Dugme', dugme(), 0.45)
@@ -336,13 +472,14 @@ yaz('Rozet', dizi(['C5', 'G5', 'C6', 'E6', 'G6', 'C6+E6+G6'], 0.11, kutu, 1.3), 
 yaz('Seviye', seviye(), 0.80)
 yaz('Kaybetti', kaybetti(), 0.65)
 yaz('Uyari', uyari(), 0.70)
+yaz_gercek('NoelAdimlari', noel_adimlari(), uyari(), 0.70, 0.6)
 yaz('Yakalandi', yakalandi(), 0.80)
 yaz('Olmadi', olmadi(), 0.50)
-yaz('Kurabiye', kurabiye(), 0.55)
+yaz_gercek('Kurabiye', gercek_kurabiye(), kurabiye(), 0.55)
 yaz('Tik', tik(), 0.55)
-yaz('Tak', tak(), 0.70)
-yaz('Surtme', surtme(), 0.30)
-yaz('Pamuk', pamuk(), 0.35)
-yaz('Kurma', kurma(), 0.45)
+yaz_gercek('Tak', gercek_tak(), tak(), 0.70)
+yaz_gercek('Surtme', gercek_surtme(), surtme(), 0.30)
+yaz_gercek('Pamuk', gercek_pamuk(), pamuk(), 0.35)
+yaz_gercek('Kurma', gercek_kurma(), kurma(), 0.45)
 for no, nota in enumerate(['C5', 'E5', 'G5', 'C6'], 1):
     yaz('Nota%d' % no, ksilofon(frekans(nota), 0.7), 0.75)

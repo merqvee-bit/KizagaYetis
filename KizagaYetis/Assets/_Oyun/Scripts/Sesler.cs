@@ -5,7 +5,7 @@ using UnityEngine.UI;
 public enum Ses
 {
     Dugme, Puan, Rozet, Seviye, Kaybetti, Uyari, Yakalandi, Olmadi, Kurabiye,
-    Tik, Tak, Kurma, Surtme, Pamuk, Nota1, Nota2, Nota3, Nota4
+    Tik, Tak, Kurma, Surtme, Pamuk, Nota1, Nota2, Nota3, Nota4, NoelAdimlari
 }
 
 // Oyunun bütün müziği ve sesleri. Her sahnede bir tane var; ilk açılan sahneler arasında yaşar, sonrakiler
@@ -18,9 +18,9 @@ public class Sesler : MonoBehaviour
 
     [SerializeField] private AudioClip muzik; // bu sahnenin müziği
     [SerializeField] private AudioClip[] sesler; // Ses sırasıyla
-    [SerializeField, Range(0f, 1f)] private float muzikGucu = 0.22f;
-    [SerializeField, Range(0f, 1f)] private float sesGucu = 0.5f;
-    [SerializeField, Range(0f, 1f)] private float noelGucu = 0.5f; // Noel Baba'nın müziği
+    [SerializeField, Range(0f, 1f)] private float muzikGucu = 0.08f; // 15 Aralık: kullanıcı bilgisayar sesi %40'ta rahat oynuyordu, hepsi yaklaşık üçte bire indi
+    [SerializeField, Range(0f, 1f)] private float sesGucu = 0.18f;
+    [SerializeField, Range(0f, 1f)] private float noelGucu = 0.18f; // Noel Baba'nın müziği
 
     private static Sesler ornek;
 
@@ -103,6 +103,7 @@ public class Sesler : MonoBehaviour
         ornek.noelKaynagi.clip = ornek.sesler[(int)Ses.Uyari];
         ornek.noelKaynagi.volume = ornek.noelGucu;
         ornek.noelKaynagi.Play();
+        ornek.noelKaynagi.PlayOneShot(ornek.sesler[(int)Ses.NoelAdimlari]); // gerçek ayak sesi ve çıngırak, müziğin vuruşlarında
     }
 
     public static void NoelGitti()
