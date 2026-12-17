@@ -1,0 +1,12 @@
+Kizaga Yetis! - Linkler
+
+GitHub (proje kaynak kodu):
+https://github.com/merqvee-bit/KizagaYetis
+
+Netlify (tarayicida oyna):
+https://lively-griffin-a4f8e3.netlify.app
+
+Notlar:
+- Oyun ilk acilista yaklasik 30 saniye "Yukleniyor... %90" ekraninda bekleyebilir, sonra ana menu gelir.
+- 01_Build_Web klasorundeki index.html cift tiklayinca ACILMAZ (tarayici dosyadan yuklemeye izin vermez, %0'da kalir). Web surumu icin yukaridaki Netlify linkini kullanin.
+- Windows surumu: 02_Build_Windows klasorundeki .exe dosyasi.
