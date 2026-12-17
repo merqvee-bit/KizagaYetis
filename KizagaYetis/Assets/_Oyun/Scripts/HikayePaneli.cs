@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using TMPro;
 using UnityEngine;
 
@@ -10,6 +10,7 @@ public class HikayePaneli : MonoBehaviour
     [SerializeField] private TMP_Text dugmeYazisi;
     [SerializeField] private GameObject acilisResmi;
     [SerializeField] private GameObject sonResmi; // sadece son bölümde var
+    [SerializeField] private GameObject zorlukUyarisi; // 2. ve 3. bölümde "Noel Baba artık daha sık bakıyor!"; son karede gizli
 
     private Action devamEdince;
 
@@ -21,6 +22,7 @@ public class HikayePaneli : MonoBehaviour
         dugmeYazisi.text = dugme;
         acilisResmi.SetActive(!son);
         if (sonResmi != null) sonResmi.SetActive(son);
+        if (zorlukUyarisi != null) zorlukUyarisi.SetActive(!son);
         gameObject.SetActive(true);
     }
 

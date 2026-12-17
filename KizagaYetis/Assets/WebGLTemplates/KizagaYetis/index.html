@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kızağa Yetiş!</title>
+    <link rel="icon" type="image/png" href="TemplateData/simge.png">
     <style>
       html, body { margin: 0; height: 100%; background: #141B33; overflow: hidden; }
       /* Oyun 16:9 kalır ve pencereye sığan en büyük boyu alır. */
@@ -12,18 +13,33 @@
         width: min(100vw, 177.778vh); height: min(56.25vw, 100vh);
       }
       #tuval { display: block; width: 100%; height: 100%; background: #141B33; }
+      /* Yükleme ekranı: bölüm seçiminin gece mavisi, Toyzz Shop logosu ve oyunun adı (acilis.png), pembe kenarlı çubuk */
       #yukleme {
-        position: absolute; left: 30%; right: 30%; top: 50%; height: 18px;
-        border: 4px solid #FFFFFF; border-radius: 13px; overflow: hidden;
+        position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+        background: radial-gradient(ellipse at 50% 35%, #5C68C8 0%, #4752B4 55%, #343E92 100%);
       }
-      #dolgu { width: 0; height: 100%; background: #3DBE7B; }
+      #acilis { width: 52%; max-width: 900px; height: auto; }
+      #cubuk {
+        width: 46%; height: 4.2%; min-height: 16px; margin-top: 2.5%; box-sizing: border-box;
+        background: #FFFFFF; border: 0.45vw solid #FF5C7A; border-radius: 999px; overflow: hidden;
+        box-shadow: 0 0.35vw 0 #A81E45;
+      }
+      #dolgu {
+        width: 0; height: 100%; border-radius: 999px; transition: width 0.2s;
+        background: repeating-linear-gradient(-45deg, #3DBE7B 0 14px, #4FD6A0 14px 28px);
+      }
+      #yuzde { margin-top: 1.4%; color: #FFE14D; font: bold 2vw "Trebuchet MS", sans-serif; letter-spacing: 0.05em; }
       #mesaj { position: absolute; left: 0; right: 0; bottom: 0; color: #FFFFFF; background: #A81E45; font: 16px sans-serif; text-align: center; }
     </style>
   </head>
   <body>
     <div id="oyun">
       <canvas id="tuval" tabindex="-1"></canvas>
-      <div id="yukleme"><div id="dolgu"></div></div>
+      <div id="yukleme">
+        <img id="acilis" src="TemplateData/acilis.png" alt="Toyzz Shop - Kızağa Yetiş!">
+        <div id="cubuk"><div id="dolgu"></div></div>
+        <div id="yuzde">Yükleniyor... %0</div>
+      </div>
       <div id="mesaj"></div>
     </div>
     <script>
@@ -54,6 +70,7 @@
       betik.onload = function () {
         createUnityInstance(document.getElementById("tuval"), config, function (oran) {
           document.getElementById("dolgu").style.width = 100 * oran + "%";
+          document.getElementById("yuzde").textContent = "Yükleniyor... %" + Math.round(100 * oran);
         }).then(function () {
           document.getElementById("yukleme").style.display = "none";
         }).catch(function (hata) {

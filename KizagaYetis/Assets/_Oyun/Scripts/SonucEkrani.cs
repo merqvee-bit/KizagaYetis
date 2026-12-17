@@ -21,6 +21,7 @@ public class SonucEkrani : MonoBehaviour
     [SerializeField] private TMP_Text anaDugmeYazisi;
     [SerializeField] private GameObject yenidenDugmesi;
     [SerializeField] private IsimPaneli isimPaneli; // son bölümden sonra skor tablosu
+    [SerializeField] private YildizPatlamasi patlama; // kazanınca başlığın çevresinde büyük yıldız patlaması
 
     private SonucBilgisi sonuc;
 
@@ -48,6 +49,7 @@ public class SonucEkrani : MonoBehaviour
         else anaDugmeYazisi.text = SonBolum ? "Skor tablosu" : "Sıradaki bölüm";
         yenidenDugmesi.SetActive(bilgi.kazandi); // kaybedince yeşil düğme zaten bunu yapar
         gameObject.SetActive(true);
+        if (bilgi.kazandi && patlama != null) patlama.Patlat();
     }
 
     // Yeşil düğme: kaybedince aynı bölüm, kazanınca sıradaki adım.

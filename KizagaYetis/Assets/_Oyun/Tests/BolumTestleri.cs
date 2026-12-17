@@ -23,6 +23,8 @@ public class BolumTestleri : TestTemeli
         yield return SahneAc(new[] { Bolum1, Bolum2, Bolum3 }[no - 1]);
         Goruntu("bolum" + no + "_baslangic");
         Assert.IsNotNull(GameObject.Find("SecYazisi"), "Başta ne yapılacağı yazmalı");
+        Assert.IsNotNull(Object.FindAnyObjectByType<KarYagisi>(), "Pencerenin dışında kar yağmalı");
+        Assert.IsNotNull(Object.FindAnyObjectByType<SpriteMask>(), "Kar sadece gökyüzünde görünür");
         int hak = bolum.KalanHak, oyun = 0, puan = 0;
         Assert.AreEqual(no == 1 ? 2 : 1, hak);
         Assert.AreEqual(new[] { 100f, 120f, 150f }[no - 1], bolum.KalanSure, 1f);
@@ -32,6 +34,13 @@ public class BolumTestleri : TestTemeli
             Ac(gorev.name);
             while (!gorev.Bitti && !bolum.BolumBitti) HareketYap(gorev);
             Assert.AreEqual(puan, bolum.Skor, gorev.name + " bitince");
+            if (oyun == 1)
+            {
+                YildizPatlamasi patlama = pencere.GetComponentInChildren<YildizPatlamasi>();
+                Assert.IsTrue(patlama != null && patlama.Oynuyor, "Oyun bitince tikin çevresinde yıldız patlar");
+                patlama.Ilerle(0.25f);
+                if (no == 1) Goruntu("parilti_tik");
+            }
             while (bolum.AcikGorev != null && !bolum.BolumBitti) Bekle(0.1f);
             if (oyun == 2) Goruntu("seri_oda" + no); // "Seri x1,2" kutusu üç odada da okunmalı
         }

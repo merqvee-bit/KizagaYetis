@@ -42,6 +42,7 @@ public static partial class SahneKurucu
     private static Sprite kare;
     private static Sprite daire;
     private static Sprite kutu;
+    private static Sprite yildiz; // beş köşeli beyaz yıldız: zorluk, parıltı
     private static Sprite logo; // Toyzz Shop; dosya yoksa null
     private static BolumAyari[] ayarlar; // static: yeni sahne açılınca Unity bellekten atmasın
     private static TMP_FontAsset font;
@@ -56,6 +57,7 @@ public static partial class SahneKurucu
         kare = SpriteUret("Kare", (x, y) => 1f, 0);
         daire = SpriteUret("Daire", (x, y) => Mathf.Clamp01(128f - Vector2.Distance(new Vector2(x, y), Vector2.one * 128f)), 0);
         kutu = SpriteUret("Kutu", (x, y) => Mathf.Clamp01(KoseYaricapi + 0.5f - KoseUzakligi(x, y)), KoseYaricapi);
+        yildiz = SpriteUret("Yildiz", YildizSaydamligi, 0);
         logo = LogoHazirla();
         FontHazirla();
 
@@ -66,6 +68,7 @@ public static partial class SahneKurucu
             .Select(yol => new EditorBuildSettingsScene(yol, true)).ToArray();
 
         PlayerSettings.productName = "Kizaga Yetis";
+        AcilisAyarla();
         PlayerSettings.defaultScreenWidth = 1920;
         PlayerSettings.defaultScreenHeight = 1080;
         PlayerSettings.defaultWebScreenWidth = 1280;
@@ -185,7 +188,7 @@ public static partial class SahneKurucu
         return nesne.transform;
     }
 
-    // Odanın parçaları ve yerleri Sprites/Sahne/Yerlesim<no>.json'dan okunur.
+    // Odanın parçaları ve yerleri Sprites/Sahne/Yerlesim<no>.json'dan okunur. Pencerelerin (3. odada garaj kapısının) dışında kar yağar.
     private static void OdaKur(int no)
     {
         var oda = new GameObject("Oda").transform;
@@ -196,7 +199,28 @@ public static partial class SahneKurucu
             if (sprite == null) { Debug.LogWarning("Süs resmi bulunamadı: " + satir.ad); continue; }
             float kayma = no == 1 && satir.ad == "YilbasiAgaci" ? 0.65f : 0f; // genis seridin ve elfin kulaginin arkasinda kalmasin
             BoyluResim(satir.ad, oda, sprite, satir.x + kayma, satir.y, satir.en, satir.boy, satir.sira);
+            if (satir.ad == "ArkaPlan" + no)
+                KarKoy(SpriteKlasoru + "Sahne/" + satir.ad + ".png", "Sahne/KarMaskesi" + no, new Vector2(satir.x, satir.y), new Vector2(satir.en, satir.boy), satir.sira);
         }
+    }
+
+    // Windows açılış ekranı (Unity logosu yerine logo + oyunun adı), .exe simgesi (elfin yüzü), şirket adı.
+    // Resimleri Tasarim/acilis_simge.ps1 üretir: Sprites/Logo/AcilisEkrani.png ve Sprites/Logo/ElfSimgesi.png.
+    private const string SirketAdi = "Merve Nur Yılmaz";
+    private static void AcilisAyarla()
+    {
+        PlayerSettings.companyName = SirketAdi;
+        Sprite acilis = SpriteBul("Logo/AcilisEkrani");
+        PlayerSettings.SplashScreen.show = acilis != null;
+        PlayerSettings.SplashScreen.showUnityLogo = false; // Unity 6'da her lisansta kapatılabiliyor
+        PlayerSettings.SplashScreen.drawMode = PlayerSettings.SplashScreen.DrawMode.AllSequential;
+        PlayerSettings.SplashScreen.backgroundColor = Renk("#4752B4"); // bölüm seçiminin gece mavisi
+        PlayerSettings.SplashScreen.overlayOpacity = 0f;
+        PlayerSettings.SplashScreen.animationMode = PlayerSettings.SplashScreen.AnimationMode.Dolly;
+        if (acilis != null) PlayerSettings.SplashScreen.logos = new[] { PlayerSettings.SplashScreenLogo.Create(2.5f, acilis) };
+
+        var simge = AssetDatabase.LoadAssetAtPath<Texture2D>(SpriteKlasoru + "Logo/ElfSimgesi.png");
+        if (simge != null) PlayerSettings.SetIcons(UnityEditor.Build.NamedBuildTarget.Unknown, new[] { simge }, IconKind.Any);
     }
 
     // "NoelBaba" nesnesinin yeri = durup baktığı yer (piksel 1440-1860). "Gorunus" sağdan kayarak gelir ve gider.
@@ -310,8 +334,11 @@ public static partial class SahneKurucu
 
         SpriteRenderer tik = BoyluResim("BittiTiki", kok, ArayuzSprite("IkonTik"), 0f, 0f, 230f, 230f, 95);
         tik.gameObject.SetActive(false);
+        YildizPatlamasi patlama = PatlamaKoy(kok, 0f, 0f, 12, 250f, 62f, 96); // tikin çevresinde, önünde
+        patlama.gameObject.SetActive(false);
 
         var pencere = kok.gameObject.AddComponent<OyunPenceresi>();
+        Bagla(pencere, "patlama", patlama);
         Bagla(pencere, "baslikYazisi", baslikYazisi);
         Bagla(pencere, "ipucuYazisi", ipucuYazisi);
         Bagla(pencere, "bittiTiki", tik.gameObject);
@@ -432,6 +459,7 @@ public static partial class SahneKurucu
 
         // Sona kurulan önde görünür.
         Bagla(bolum, "sonucEkrani", SonucKur(t));
+        if (ayar.no == Akis.BolumSayisi) Bagla(bolum, "sonAnimasyonu", SonAnimasyonuKur(t)); // bütün ekranı örter; bitince kapanır, sonra sonuç açılır
         Bagla(bolum, "hikayePaneli", HikayeKur(t, ayar));
         Bagla(bolum, "rozetBildirimi", BildirimKur(t));
 

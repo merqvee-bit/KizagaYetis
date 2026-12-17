@@ -11,6 +11,7 @@ public class RozetBildirimi : MonoBehaviour
     [SerializeField] private float belirmeSuresi = 0.3f;
     [SerializeField] private GameObject[] ikonlar; // Rozet sırasıyla
     [SerializeField] private TMP_Text adYazisi;
+    [SerializeField] private YildizPatlamasi patlama; // rozet ikonunun çevresinde
 
     private readonly Queue<Rozet> sira = new Queue<Rozet>();
     private float gecen;
@@ -31,6 +32,7 @@ public class RozetBildirimi : MonoBehaviour
         for (int i = 0; i < ikonlar.Length; i++) ikonlar[i].SetActive(i == (int)rozet);
         adYazisi.text = Ad(rozet);
         Sesler.Cal(Ses.Rozet);
+        if (patlama != null) patlama.Patlat();
         gecen = 0f;
         Olcekle();
     }

@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using TMPro;
 using UnityEditor.Events;
 using UnityEngine;
@@ -30,6 +31,10 @@ public static partial class SahneKurucu
 
     // --- Hikâye ---
 
+    // Bölümün zorluğu (1-3 yıldız = bölüm numarası). Hikâye karesinde 2. ve 3. bölümde uyarı çıkar.
+    private static readonly string[] ZorlukUyarilari =
+        { "", "Dikkat! Noel Baba artık daha sık bakıyor!", "Dikkat! Noel Baba daha da sık bakıyor!" };
+
     private static HikayePaneli HikayeKur(Transform t, BolumAyari ayar)
     {
         Transform kok = PerdeKoy("HikayePaneli", t, 0.9f);
@@ -47,6 +52,15 @@ public static partial class SahneKurucu
         Sigdir(hikaye);
 
         var panel = kok.gameObject.AddComponent<HikayePaneli>();
+        if (ZorlukUyarilari[ayar.no - 1] != "") // resmin altındaki boş tezgâhın üstünde kırmızı şerit
+        {
+            Image uyari = KutuKoy("ZorlukUyarisi", kok, "#FFFFFF", 0f, -160f, 860f, 92f, 46f);
+            KutuKoy("Zemin", uyari.transform, "#FF3B47", 0f, 0f, 846f, 78f, 39f);
+            DaireKoy("UnlemZemini", uyari.transform, "#FFFFFF", -380f, 0f, 58f);
+            Yazi("Unlem", uyari.transform, "!", 46f, -380f, 2f, 58f, 58f, TextAlignmentOptions.Center, "#FF3B47", false);
+            Sigdir(Yazi("Yazi", uyari.transform, ZorlukUyarilari[ayar.no - 1], 40f, 30f, 1f, 740f, 70f, TextAlignmentOptions.Center, "#FFFFFF", false));
+            Bagla(panel, "zorlukUyarisi", uyari.gameObject);
+        }
         Button dugme = DugmeKoy("HikayeDugmesi", kok, "Başla!", 0f, -448f, 420f, 110f, true, panel.Devam);
         Bagla(panel, "baslikYazisi", baslik);
         Bagla(panel, "hikayeYazisi", hikaye);
@@ -55,6 +69,60 @@ public static partial class SahneKurucu
         if (son != null) Bagla(panel, "sonResmi", son.gameObject);
         kok.gameObject.SetActive(false);
         return panel;
+    }
+
+    // --- Son animasyon (sadece 3. bölüm) ---
+
+    // Parçalar ve ilk yerleri Sprites/Menu/YerlesimSon.json'dan (birim; 1 birim = 100 arayüz pikseli).
+    // Gökyüzü, ay ve tepeler yerinde durur; kızak yıldız iziyle birlikte uçar; sonda logo ve söz çıkar.
+    private static SonAnimasyonu SonAnimasyonuKur(Transform t)
+    {
+        List<YerlesimSatiri> yerler = YerlesimSatiri.Oku(SpriteKlasoru + "Menu/YerlesimSon.json");
+        Transform kok = PerdeKoy("SonAnimasyonu", t, 1f); // bütün ekranı örter, tıklanınca atlar
+        var anim = kok.gameObject.AddComponent<SonAnimasyonu>();
+        var atla = kok.gameObject.AddComponent<Button>();
+        atla.transition = Selectable.Transition.None;
+        UnityEventTools.AddPersistentListener(atla.onClick, anim.Atla);
+
+        foreach (string ad in new[] { "SonGokyuzu", "SonAy", "SonTepelerArka", "SonTepelerOn" })
+        {
+            YerlesimSatiri yer = yerler.Find(s => s.ad == ad);
+            if (yer != null) ResimKoy("Menu/" + ad, kok, yer.x * 100f, yer.y * 100f, yer.en * 100f);
+        }
+        var taneler = new GameObject("IzTaneleri", typeof(RectTransform));
+        Yerlestir(taneler, kok, 0f, 0f, 1920f, 1080f);
+
+        YerlesimSatiri kizakYeri = yerler.Find(s => s.ad == "SonKizak") ?? new YerlesimSatiri { en = 7.23f };
+        YerlesimSatiri izYeri = yerler.Find(s => s.ad == "SonYildizIzi") ?? new YerlesimSatiri { x = -8f, en = 10.79f };
+        var kizak = new GameObject("Kizak", typeof(RectTransform));
+        Yerlestir(kizak, kok, 0f, 0f, 10f, 10f);
+        Image iz = ResimKoy("Menu/SonYildizIzi", kizak.transform, (izYeri.x - kizakYeri.x) * 100f, (izYeri.y - kizakYeri.y) * 100f, izYeri.en * 100f);
+        ResimKoy("Menu/SonKizak", kizak.transform, 0f, 0f, kizakYeri.en * 100f);
+
+        // Sondaki kart: logo ve Toyzz Shop'un sözü.
+        var kapanis = new GameObject("Kapanis", typeof(RectTransform), typeof(CanvasGroup));
+        Yerlestir(kapanis, kok, 0f, 10f, 1240f, 500f);
+        KutuKoy("Kenar", kapanis.transform, "#FF5C7A", 0f, 0f, 1240f, 500f, 48f);
+        KutuKoy("Kart", kapanis.transform, "#FFFFFF", 0f, 0f, 1216f, 476f, 40f);
+        if (logo != null)
+        {
+            var logoNesnesi = new GameObject("ToyzzShopLogosu", typeof(Image));
+            Yerlestir(logoNesnesi, kapanis.transform, 0f, 78f, 640f, 270f);
+            var resim = logoNesnesi.GetComponent<Image>();
+            resim.sprite = logo;
+            resim.preserveAspect = true;
+            resim.raycastTarget = false;
+        }
+        Yazi("Marka", kapanis.transform, "Toyzz Shop:", 50f, 0f, -98f, 1160f, 70f, TextAlignmentOptions.Center, "#E8202A", false);
+        Sigdir(Yazi("Soz", kapanis.transform, "Oyuncak emek ister, paylaşınca güzelleşir.", 52f, 0f, -172f, 1160f, 76f, TextAlignmentOptions.Center, "#8A3410", false));
+
+        Bagla(anim, "kizak", kizak.transform);
+        Bagla(anim, "iz", iz.gameObject.AddComponent<CanvasGroup>());
+        Bagla(anim, "izTaneleri", taneler.transform);
+        Bagla(anim, "parilti", ArayuzSprite("Parilti"));
+        Bagla(anim, "kapanis", kapanis.GetComponent<CanvasGroup>());
+        kok.gameObject.SetActive(false);
+        return anim;
     }
 
     // --- Sonuç ve isim ---
@@ -85,6 +153,10 @@ public static partial class SahneKurucu
         DugmeKoy("MenuDugmesi", dugmeler, "Ana menü", 0f, 0f, 200f, 72f, false, sonuc.MenuyeDon);
         CikisKoy(dugmeler, 150f, 72f);
         LogoKoy(perde, 710f, -440f, 375f);
+        YildizPatlamasi patlama = PatlamaKoy(perde, 0f, 280f, 22, 620f, 84f, 0); // başlığın çevresinde, tikinkinden büyük
+        patlama.transform.SetSiblingIndex(0); // panelin arkasından taşar, puan yazılarını örtmez
+        patlama.gameObject.SetActive(false);
+        Bagla(sonuc, "patlama", patlama);
 
         Bagla(sonuc, "baslikYazisi", YaziBul(govde, "Baslik"));
         Bagla(sonuc, "etiketler", etiketler);
@@ -199,8 +271,11 @@ public static partial class SahneKurucu
         ResimKoy("Arayuz/Parilti", dis.transform, -296f, 48f, 44f);
         ResimKoy("Arayuz/Parilti", dis.transform, 280f, 36f, 56f);
         ResimKoy("Arayuz/Parilti", dis.transform, 250f, -36f, 34f);
+        YildizPatlamasi patlama = PatlamaKoy(dis.transform, -240f, 0f, 16, 300f, 66f, 0); // rozet ikonunun çevresinde
+        patlama.gameObject.SetActive(false);
 
         var bildirim = dis.gameObject.AddComponent<RozetBildirimi>();
+        Bagla(bildirim, "patlama", patlama);
         ListeBagla(bildirim, "ikonlar", ikonlar);
         Bagla(bildirim, "adYazisi", ad);
         dis.gameObject.SetActive(false);

@@ -13,6 +13,7 @@ public class OyunPenceresi : MonoBehaviour
     [SerializeField] private TMP_Text ipucuYazisi;
     [SerializeField] private GameObject bittiTiki;
     [SerializeField] private GameObject kapatDugmesi; // X; tıklanabilsin diye arayüz tuvalinde durur
+    [SerializeField] private YildizPatlamasi patlama; // tik çıkınca çevresinde yıldızlar
 
     private float kapanmayaKalan;
 
@@ -50,6 +51,7 @@ public class OyunPenceresi : MonoBehaviour
     public void Ilerle(float gecenSure)
     {
         if (Acik == null || !Acik.Bitti) return;
+        if (!bittiTiki.activeSelf && patlama != null) patlama.Patlat();
         bittiTiki.SetActive(true);
         kapanmayaKalan -= gecenSure;
         if (kapanmayaKalan <= 0f) Kapat();

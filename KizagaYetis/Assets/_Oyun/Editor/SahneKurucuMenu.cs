@@ -18,7 +18,7 @@ public static partial class SahneKurucu
     {
         var sahne = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
         Camera kamera = KameraKur();
-        BoyluResim("AnaMenuCizimi", null, SpriteBul("Menu/AnaMenu"), 0f, 0f, 19.2f, 10.8f, -20);
+        if (!MenuKatmanlariKur()) BoyluResim("AnaMenuCizimi", null, SpriteBul("Menu/AnaMenu"), 0f, 0f, 19.2f, 10.8f, -20);
         Transform t = TuvalKur(kamera);
         var menu = new GameObject("AnaMenu").AddComponent<AnaMenu>();
 
@@ -43,6 +43,52 @@ public static partial class SahneKurucu
         EditorSceneManager.SaveScene(sahne, MenuYolu);
     }
 
+    // Menü çizimi katman katman (Sprites/Menu/Menu*.png, yerleri YerlesimAnaMenuKatmanlar.json; sıra = çizim sırası).
+    // Elf nefes alır (ayak ucundan büyür), Zzz süzülüp söner, Noel Baba'nın göz bebekleri arada sağa sola bakar,
+    // pencerede kar yağar. Göz kapakları (MenuNoelKapaklar) bebeklerin önünde sabit durur. Dosya yoksa false döner.
+    private static bool MenuKatmanlariKur()
+    {
+        List<YerlesimSatiri> katmanlar = YerlesimSatiri.Oku(SpriteKlasoru + "Menu/YerlesimAnaMenuKatmanlar.json");
+        if (katmanlar.Count == 0) return false;
+        var kok = new GameObject("AnaMenuCizimi").transform;
+        var canlandirma = kok.gameObject.AddComponent<MenuCanlandirma>();
+        foreach (YerlesimSatiri k in katmanlar)
+        {
+            Sprite sprite = SpriteBul("Menu/" + k.ad);
+            if (sprite == null) { Debug.LogError("Menü katmanı bulunamadı: " + k.ad); continue; }
+            int sira = -20 + k.sira;
+            switch (k.ad)
+            {
+                case "MenuElf": // ayak ucu tezgâhın arkasında; nefes oradan büyür
+                    var nefes = new GameObject("ElfNefes").transform;
+                    nefes.SetParent(kok, false);
+                    nefes.localPosition = new Vector3(k.x, k.y - k.boy / 2f, 0f);
+                    BoyluResim(k.ad, nefes, sprite, 0f, k.boy / 2f, k.en, k.boy, sira);
+                    Bagla(canlandirma, "elf", nefes);
+                    break;
+                case "MenuNoelBebekler": // GozHareketi yerel konumu kaydırır; çizimin yeri üst nesnede durur
+                    var bebekKoku = new GameObject("NoelBebekleri");
+                    bebekKoku.transform.SetParent(kok, false);
+                    bebekKoku.transform.localPosition = new Vector3(k.x, k.y, 0f);
+                    SpriteRenderer bebekler = BoyluResim(k.ad, bebekKoku.transform, sprite, 0f, 0f, k.en, k.boy, sira);
+                    GozHareketi goz = GozKur(bebekKoku, bebekler.transform, 0f, 0.28f); // çizimde sola bakıyor; sağa kayabilir
+                    SayiBagla(goz, "enAzBekleme", 1.2f);
+                    SayiBagla(goz, "enCokBekleme", 3.5f);
+                    SayiBagla(goz, "hiz", 0.7f);
+                    break;
+                case "MenuZzz":
+                    Bagla(canlandirma, "zzz", BoyluResim(k.ad, kok, sprite, k.x, k.y, k.en, k.boy, sira));
+                    break;
+                default:
+                    BoyluResim(k.ad, kok, sprite, k.x, k.y, k.en, k.boy, sira);
+                    break;
+            }
+            if (k.ad == "MenuArkaPlan")
+                KarKoy(SpriteKlasoru + "Menu/MenuArkaPlan.png", "Menu/KarMaskesiMenu", new Vector2(k.x, k.y), new Vector2(k.en, k.boy), sira);
+        }
+        return true;
+    }
+
     // Bütün ekranı kaplar. Kart ve geri düğmesi yerleri Sprites/Menu/YerlesimBolumSecimi.json'dan okunur.
     // Kart çiziminde üç boş yer var: sol üstte madalya (numara), pembe şerit (bölümün adı), krem kutu (puan).
     private static GameObject BolumSecimiKur(Transform t, AnaMenu menu)
@@ -52,6 +98,9 @@ public static partial class SahneKurucu
         var arkaPlan = kok.GetComponent<Image>();
         arkaPlan.sprite = SpriteBul("Menu/BolumSecimiArkaPlan");
         arkaPlan.color = Color.white;
+        var kar = new GameObject("Kar", typeof(RectTransform)).AddComponent<KarYagisi>(); // kartların ve başlığın arkasında
+        Yerlestir(kar.gameObject, kok, 0f, 0f, 1920f, 1080f);
+        KarAyarla(kar, new Vector2(1940f, 1100f), 80, 7f, 17f, 55f, 0, false);
         TMP_Text baslik = Yazi("Baslik", kok, "Bölüm seç", 110f, 0f, 400f, 900f, 150f, TextAlignmentOptions.Center, "#FF3B47", true);
         if (beyazKenarliYazi != null) baslik.fontSharedMaterial = beyazKenarliYazi;
 
@@ -66,11 +115,11 @@ public static partial class SahneKurucu
             Image isik = KutuKoy(ad, kok, "#FFFFFF", yer.x * 100f + 10f, yer.y * 100f - 10f, 500f, 660f, 52f, true);
             Transform kart = ResimKoy("Menu/" + ad, isik.transform, -10f, 10f, yer.en * 100f).transform;
             kart.name = "Resim"; // adı düğmeyle karışmasın
-            KartYazilari(kart, i, "#7A3B12", "#FFFFFF");
+            KartYazilari(kart, i, "#7A3B12", "#FFFFFF", false);
             puanlar[i] = Yazi("Puan", kart, "Oyna!", 46f, 10f, -238f, 370f, 80f, TextAlignmentOptions.Center, "#A81E45", false);
 
             Transform kilit = ResimKoy("Menu/" + ad + "Kilitli", isik.transform, -10f, 10f, yer.en * 100f).transform;
-            KartYazilari(kilit, i, "#5F6478", "#FFFFFF");
+            KartYazilari(kilit, i, "#5F6478", "#FFFFFF", true);
             Yazi("Yazi", kilit, "Kilitli", 46f, 10f, -238f, 370f, 80f, TextAlignmentOptions.Center, "#5F6478", false);
             kilit.gameObject.SetActive(false);
 
@@ -93,10 +142,29 @@ public static partial class SahneKurucu
         return kok.gameObject;
     }
 
-    private static void KartYazilari(Transform kart, int i, string numaraRengi, string adRengi)
+    private static void KartYazilari(Transform kart, int i, string numaraRengi, string adRengi, bool kilitli)
     {
         Yazi("No", kart, (i + 1).ToString(), 64f, -186f, 267f, 90f, 90f, TextAlignmentOptions.Center, numaraRengi, false);
         Sigdir(Yazi("Ad", kart, ayarlar[i].ad, 42f, 10f, -112f, 380f, 70f, TextAlignmentOptions.Center, adRengi, false));
+        ZorlukYildizlari(kart, i + 1, kilitli);
+    }
+
+    // Kartın sağ üst kenarında beyaz rozet içinde 3 yıldız; bölümün zorluğu kadarı dolu (1. bölüm 1, 3. bölüm 3).
+    private static void ZorlukYildizlari(Transform kart, int dolu, bool kilitli)
+    {
+        Image zemin = KutuKoy("Zorluk", kart, kilitli ? "#5F6478" : "#E8A21A", 118f, 296f, 214f, 76f, 38f);
+        KutuKoy("Ic", zemin.transform, "#FFFFFF", 0f, 0f, 202f, 64f, 32f);
+        for (int s = 0; s < 3; s++)
+        {
+            bool dolar = s < dolu;
+            var nesne = new GameObject("Yildiz" + (s + 1), typeof(Image));
+            Yerlestir(nesne, zemin.transform, -62f + 62f * s, 1f, 54f, 54f);
+            var resim = nesne.GetComponent<Image>();
+            resim.sprite = yildiz;
+            resim.raycastTarget = false;
+            if (kilitli) resim.color = Renk(dolar ? "#8C93AA" : "#D3D6E0");
+            else resim.color = Renk(dolar ? "#FFC02E" : "#E9D6AE");
+        }
     }
     private static GameObject SkorPaneliKur(Transform t, AnaMenu menu, YerlesimSatiri logoYeri)
     {

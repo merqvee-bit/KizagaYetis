@@ -34,6 +34,7 @@ public class BolumYoneticisi : MonoBehaviour
     [SerializeField] private HikayePaneli hikayePaneli;
     [SerializeField] private SonucEkrani sonucEkrani;
     [SerializeField] private RozetBildirimi rozetBildirimi;
+    [SerializeField] private SonAnimasyonu sonAnimasyonu; // sadece son bölümde: hediyeden sonra kızak uçar
 
     [Header("Soldaki görev şeridi")]
     [SerializeField] private RectTransform[] gorevYuvalari;
@@ -243,11 +244,12 @@ public class BolumYoneticisi : MonoBehaviour
         else SonucuGoster();
     }
 
-    // Son karedeki düğme: elf son oyuncağı Noel Baba'ya verir.
+    // Son karedeki düğme: elf son oyuncağı Noel Baba'ya verir, kızak uçar, sonra sonuç gelir.
     private void HediyeyiVer()
     {
         RozetVer(Rozet.PaylasanKalp);
-        SonucuGoster();
+        if (sonAnimasyonu != null) sonAnimasyonu.Oynat(SonucuGoster);
+        else SonucuGoster();
     }
 
     private void RozetVer(Rozet rozet)

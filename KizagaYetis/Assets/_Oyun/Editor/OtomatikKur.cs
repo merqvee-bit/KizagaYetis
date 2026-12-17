@@ -25,6 +25,16 @@ public static class OtomatikKur
         testler = ScriptableObject.CreateInstance<TestRunnerApi>();
         testler.RegisterCallbacks(new SonucYazici());
         EditorApplication.update += Yokla;
+        if (!EditorApplication.isPlayingOrWillChangePlaymode) EditorApplication.delayCall += TestArtiklariniSil;
+    }
+
+    // Unity'nin test aracı oyunu başlatırken Assets/ içine InitTestScene<sayı>.unity bırakır; test yarıda kesilince silinmez.
+    // Testler bitince ve editör her açılışta bu artıklar silinir (oyun dosyası değiller).
+    public static void TestArtiklariniSil()
+    {
+        if (EditorApplication.isPlayingOrWillChangePlaymode) return;
+        foreach (string dosya in Directory.GetFiles("Assets", "InitTestScene*.unity"))
+            AssetDatabase.DeleteAsset(dosya.Replace('\\', '/'));
     }
 
     private static double sonrakiYoklama;
@@ -127,6 +137,7 @@ public static class OtomatikKur
             File.WriteAllText(TestSonucu,
                 "gecen:" + result.PassCount + " kalan:" + result.FailCount + " atlanan:" + result.SkipCount + "\n" + satirlar);
             Debug.Log("OTOMATIK_TEST_BITTI gecen:" + result.PassCount + " kalan:" + result.FailCount);
+            EditorApplication.delayCall += TestArtiklariniSil; // oyun modu tamamen kapandıktan sonra
         }
     }
 }

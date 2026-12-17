@@ -6,6 +6,8 @@
 /KizagaYetis/[Uu]ser[Ss]ettings/
 /KizagaYetis/[Mm]emoryCaptures/
 /KizagaYetis/[Rr]ecordings/
+# Unity'nin test araci oyunu baslatirken birakir (OtomatikKur siler)
+/KizagaYetis/Assets/InitTestScene*
 
 # Build ciktilari ve teslim klasoru
 /KizagaYetis/[Bb]uild/

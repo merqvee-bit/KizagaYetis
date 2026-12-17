@@ -1,4 +1,4 @@
-#if UNITY_EDITOR
+﻿#if UNITY_EDITOR
 using System.Collections;
 using System.Linq;
 using NUnit.Framework;
@@ -19,6 +19,9 @@ public class AkisTestleri : TestTemeli
         yield return null;
         Goruntu("menu_ana");
         LogoGorunmeli("ana menü");
+        Assert.IsNotNull(Object.FindAnyObjectByType<MenuCanlandirma>(), "Menü katmanlı kurulmalı (elf nefes alır, Zzz süzülür)");
+        Assert.IsNotNull(GameObject.Find("NoelBebekleri").GetComponent<GozHareketi>(), "Noel Baba'nın göz bebekleri oynar");
+        Assert.IsNotNull(Object.FindAnyObjectByType<KarYagisi>(), "Menü penceresinde kar yağar");
         Assert.AreEqual("OynaDugmesi", Alttaki(GameObject.Find("OynaDugmesi").transform.position), "Görünmeyen ışık da tıklanır");
         var dugmeler = (RectTransform)GameObject.Find("Dugmeler").transform;
         var ilk = (RectTransform)dugmeler.GetChild(0);
@@ -30,6 +33,12 @@ public class AkisTestleri : TestTemeli
         Assert.AreEqual(Ses.Dugme, Sesler.SonCalan);
         yield return null;
         Goruntu("menu_bolum_secimi");
+        for (int no = 1; no <= 3; no++)
+        {
+            Transform zorluk = GameObject.Find("BolumKarti" + no).transform.Find("Resim/Zorluk");
+            Assert.IsNotNull(zorluk, "Kartta zorluk yıldızları olmalı");
+            Assert.AreEqual(3, zorluk.GetComponentsInChildren<Image>().Length - 2, "Üç yıldız (zemin ve iç hariç)");
+        }
         foreach (string ad in new[] { "BolumKarti1", "GeriDugmesi" })
             Assert.AreEqual(ad, Alttaki(GameObject.Find(ad).transform.position));
         Assert.IsTrue(GameObject.Find("BolumKarti1").GetComponent<Button>().interactable);
@@ -42,6 +51,7 @@ public class AkisTestleri : TestTemeli
         {
             yield return GecisiBekle("Bolum" + no);
             Assert.IsTrue(bolum.HikayeAcik, "Bölüm hikâye karesiyle başlar");
+            Assert.AreEqual(no > 1, GameObject.Find("ZorlukUyarisi") != null, "2. ve 3. bölümde Noel Baba'nın sıklaştığı yazar");
             Goruntu("hikaye" + no);
             Assert.AreEqual("MuzikOyun", CalanMuzik());
             Assert.AreEqual(1, Object.FindObjectsByType<Sesler>(FindObjectsSortMode.None).Length, "Sahneler arasında tek ses çalar kalır");
@@ -60,9 +70,23 @@ public class AkisTestleri : TestTemeli
                 Assert.IsNull(GameObject.Find("SonucPaneli"), "Önce hediye karesi gelir");
                 Assert.IsFalse(Kayit.RozetVar(Rozet.PaylasanKalp));
                 yield return null;
+                Assert.IsNull(GameObject.Find("ZorlukUyarisi"), "Hediye karesinde zorluk uyarısı olmaz");
                 Goruntu("hikaye_son");
                 Tikla("HikayeDugmesi");
                 Assert.IsTrue(Kayit.RozetVar(Rozet.PaylasanKalp), "Hediyeyi veren rozeti alır");
+
+                SonAnimasyonu anim = Object.FindAnyObjectByType<SonAnimasyonu>();
+                Assert.IsNotNull(anim, "Hediyeden sonra kızak uçar");
+                Assert.IsNull(GameObject.Find("SonucPaneli"), "Sonuç animasyondan sonra gelir");
+                anim.Ilerle(1.6f - anim.Zaman);
+                Goruntu("son_kalkis");
+                anim.Ilerle(3.1f - anim.Zaman);
+                Goruntu("son_ay");
+                anim.Ilerle(5f - anim.Zaman);
+                Goruntu("son_logo");
+                LogoGorunmeli("son animasyon");
+                anim.Ilerle(1.1f); // süre dolar
+                Assert.IsNull(Object.FindAnyObjectByType<SonAnimasyonu>(), "Animasyon kendi biter");
             }
             Assert.IsNotNull(GameObject.Find("SonucPaneli"));
             yield return new WaitForSeconds(0.5f);
@@ -99,6 +123,20 @@ public class AkisTestleri : TestTemeli
         yield return null;
         Goruntu("menu_bolum_secimi_acik");
         Assert.IsTrue(GameObject.Find("BolumKarti3").GetComponent<Button>().interactable);
+    }
+
+    [UnityTest]
+    public IEnumerator SonAnimasyonuTiklayincaAtlanir()
+    {
+        yield return SahneAc(Bolum3);
+        HepsiniBitir();
+        yield return null;
+        Tikla("HikayeDugmesi");
+        Assert.IsNotNull(GameObject.Find("SonAnimasyonu"));
+        Assert.IsNull(GameObject.Find("SonucPaneli"));
+        Tikla("SonAnimasyonu");
+        Assert.IsNull(GameObject.Find("SonAnimasyonu"));
+        Assert.IsNotNull(GameObject.Find("SonucPaneli"), "Atlayınca sonuç hemen gelir");
     }
 
     private static int LogoGorunmeli(string ekran)

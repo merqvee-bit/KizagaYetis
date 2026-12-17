@@ -16,7 +16,11 @@ public static class OyunBuild
         // Sıkıştırılmış dosyaları sunucu ayarı istemeden açar: Netlify'da ve yerel sunucuda aynı klasör çalışır.
         PlayerSettings.WebGL.compressionFormat = WebGLCompressionFormat.Gzip;
         PlayerSettings.WebGL.decompressionFallback = true;
+        // Tarayıcıda logo ve oyunun adı zaten HTML yükleme ekranında (WebGLTemplates); aynı resim bir daha çıkmasın.
+        bool acilis = PlayerSettings.SplashScreen.show;
+        PlayerSettings.SplashScreen.show = false;
         Al(BuildTarget.WebGL, BuildTargetGroup.WebGL, "01_Build_Web");
+        PlayerSettings.SplashScreen.show = acilis;
     }
 
     [MenuItem("Kizaga Yetis/Build al/Windows")]

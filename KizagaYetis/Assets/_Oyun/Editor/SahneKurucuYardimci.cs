@@ -242,7 +242,8 @@ public static partial class SahneKurucu
 
     // --- Şirket logosu ---
 
-    // Logo Tasarim/Logo/ klasöründen projeye kopyalanır. Dosya yoksa hiçbir şey yapmaz, logonun yeri boş kalır.
+    // Logo Tasarim/Logo/ klasöründen projeye kopyalanır; çevresindeki boş beyaz kenar kesilir ki kartı doldurabilsin.
+    // Dosya yoksa hiçbir şey yapmaz, logonun yeri boş kalır.
     private static Sprite LogoHazirla()
     {
         const string klasor = SpriteKlasoru + "Logo/";
@@ -253,8 +254,8 @@ public static partial class SahneKurucu
                 string uzanti = Path.GetExtension(dosya).ToLowerInvariant();
                 if (uzanti != ".png" && uzanti != ".jpg" && uzanti != ".jpeg") continue;
                 Directory.CreateDirectory(klasor);
-                string hedef = klasor + "ToyzzShop" + uzanti;
-                File.Copy(dosya, hedef, true);
+                string hedef = klasor + "ToyzzShop.png";
+                File.WriteAllBytes(hedef, KenariKes(File.ReadAllBytes(dosya)));
                 AssetDatabase.ImportAsset(hedef);
                 return AssetDatabase.LoadAssetAtPath<Sprite>(hedef);
             }
@@ -262,21 +263,203 @@ public static partial class SahneKurucu
         return null;
     }
 
-    // Logo, LogoYeri çiziminin (boş beyaz kart) içine konur.
+    // Resmin çevresindeki saydam ya da beyaz boşluğu keser (birkaç piksel pay bırakır), PNG olarak döner.
+    public static byte[] KenariKes(byte[] dosya)
+    {
+        var kaynak = new Texture2D(2, 2);
+        kaynak.LoadImage(dosya);
+        Color32[] p = kaynak.GetPixels32();
+        int en = kaynak.width, boy = kaynak.height;
+        int sol = en, sag = -1, alt = boy, ust = -1;
+        for (int y = 0; y < boy; y++)
+            for (int x = 0; x < en; x++)
+            {
+                Color32 c = p[y * en + x];
+                if (c.a < 20 || (c.r > 245 && c.g > 245 && c.b > 245)) continue;
+                sol = Mathf.Min(sol, x); sag = Mathf.Max(sag, x);
+                alt = Mathf.Min(alt, y); ust = Mathf.Max(ust, y);
+            }
+        if (sag < 0) return dosya; // boş resim
+        const int pay = 4;
+        sol = Mathf.Max(0, sol - pay); alt = Mathf.Max(0, alt - pay);
+        sag = Mathf.Min(en - 1, sag + pay); ust = Mathf.Min(boy - 1, ust + pay);
+        var kesik = new Texture2D(sag - sol + 1, ust - alt + 1, TextureFormat.RGBA32, false);
+        kesik.SetPixels(kaynak.GetPixels(sol, alt, kesik.width, kesik.height));
+        byte[] png = kesik.EncodeToPNG();
+        Object.DestroyImmediate(kaynak);
+        Object.DestroyImmediate(kesik);
+        return png;
+    }
+
+    // Logo, LogoYeri çiziminin (mor kenarlı kart) içine konur ve kartı neredeyse doldurur.
+    // Kart logonun oranına göre uzar (köşeleri bozulmaz); kartın ekran kenarına bakan kenarı eski yerinde kalır.
     private static void LogoKoy(Transform ust, float x, float y, float en)
     {
-        float boy = en / 2.68f; // kartın oranı
+        float pay = en * 0.055f; // kenar çizgisi + az boşluk
+        float oran = logo != null ? logo.rect.width / logo.rect.height : 2.68f;
+        float logoBoyu = (en - 2f * pay) / oran;
+        float boy = logoBoyu + 2f * pay;
+        y += Mathf.Sign(y) * (en / 2.68f - boy) / 2f; // eski kart 2,68:1 idi
         var yer = new GameObject("LogoYeri", typeof(RectTransform));
         Yerlestir(yer, ust, x, y, en, boy);
         if (logo == null) return;
-        ResimKoy("Menu/LogoYeri", yer.transform, 0f, 0f, en);
-        KutuKoy("Beyaz", yer.transform, "#FFFFFF", 0f, 0f, en * 0.95f, boy * 0.86f, en * 0.045f); // logonun zemini beyaz, kartınki hafif mor; kare belli olmasın
+
+        Sprite kart = KenarliSprite("Menu/LogoYeri", 0.2f);
+        var kartNesnesi = new GameObject("Kart", typeof(Image));
+        Yerlestir(kartNesnesi, yer.transform, 0f, 0f, en, boy);
+        var kartResmi = kartNesnesi.GetComponent<Image>();
+        kartResmi.sprite = kart;
+        kartResmi.type = Image.Type.Sliced;
+        kartResmi.pixelsPerUnitMultiplier = kart.rect.width / en * 100f / kart.pixelsPerUnit; // köşeler kartla birlikte ölçeklenir
+        kartResmi.raycastTarget = false;
+        KutuKoy("Beyaz", yer.transform, "#FFFFFF", 0f, 0f, en - pay * 0.9f, boy - pay * 0.9f, en * 0.04f); // logonun zemini beyaz, kartınki hafif mor; kare belli olmasın
+
         var nesne = new GameObject("ToyzzShopLogosu", typeof(Image));
-        Yerlestir(nesne, yer.transform, 0f, 0f, en * 0.9f, boy * 0.85f);
+        Yerlestir(nesne, yer.transform, 0f, 0f, en - 2f * pay, logoBoyu);
         var resim = nesne.GetComponent<Image>();
         resim.sprite = logo;
         resim.preserveAspect = true; // logonun oranı bozulmaz
         resim.raycastTarget = false;
+    }
+
+    // Çizimin kenarlarını "uzamaz" diye işaretler (köşeler korunur, ortası uzar). oran: kenarın kısa kenara oranı.
+    private static Sprite KenarliSprite(string yol, float oran)
+    {
+        string dosya = SpriteKlasoru + yol + ".png";
+        var ayar = (TextureImporter)AssetImporter.GetAtPath(dosya);
+        Sprite sprite = SpriteBul(yol);
+        float kenar = Mathf.Round(Mathf.Min(sprite.rect.width, sprite.rect.height) * oran);
+        if (ayar.spriteBorder != Vector4.one * kenar)
+        {
+            ayar.spriteBorder = Vector4.one * kenar;
+            ayar.SaveAndReimport();
+            sprite = SpriteBul(yol);
+        }
+        return sprite;
+    }
+
+    // --- Yıldız, kar, parıltı ---
+
+    // Beş köşeli yıldız (beyaz; rengi kullanılan yerde verilir). Kenarları yumuşak olsun diye her piksel 4x4 örneklenir.
+    private static float YildizSaydamligi(float x, float y)
+    {
+        int icinde = 0;
+        for (int i = 0; i < 4; i++)
+            for (int j = 0; j < 4; j++)
+                if (YildizIcinde(x - 0.5f + (i + 0.5f) / 4f, y - 0.5f + (j + 0.5f) / 4f)) icinde++;
+        return icinde / 16f;
+    }
+
+    private static bool YildizIcinde(float x, float y)
+    {
+        var koseler = new Vector2[10];
+        for (int k = 0; k < 10; k++)
+        {
+            float aci = Mathf.PI / 2f + k * Mathf.PI / 5f;
+            float r = k % 2 == 0 ? 124f : 54f;
+            koseler[k] = new Vector2(128f + r * Mathf.Cos(aci), 122f + r * Mathf.Sin(aci));
+        }
+        bool icinde = false; // çokgenin içinde mi (ışın yöntemi)
+        for (int a = 0, b = 9; a < 10; b = a++)
+            if ((koseler[a].y > y) != (koseler[b].y > y) &&
+                x < (koseler[b].x - koseler[a].x) * (y - koseler[a].y) / (koseler[b].y - koseler[a].y) + koseler[a].x)
+                icinde = !icinde;
+        return icinde;
+    }
+
+    // Yıldızlar ortadan dışarı saçılır. Üst nesne arayüzdeyse ölçüler piksel, dünyadaysa üst nesnenin ölçüsü.
+    private static YildizPatlamasi PatlamaKoy(Transform ust, float x, float y, int sayi, float uzaklik, float boy, int sira)
+    {
+        bool arayuz = ust is RectTransform;
+        var nesne = arayuz ? new GameObject("YildizPatlamasi", typeof(RectTransform)) : new GameObject("YildizPatlamasi");
+        nesne.transform.SetParent(ust, false);
+        nesne.transform.localPosition = new Vector3(x, y, 0f);
+        var patlama = nesne.AddComponent<YildizPatlamasi>();
+        ListeBagla(patlama, "sekiller", new Object[] { yildiz, ArayuzSprite("Parilti") });
+        var so = new SerializedObject(patlama);
+        SerializedProperty renkler = so.FindProperty("renkler");
+        string[] kodlar = { "#FFD23F", "#FFFFFF", "#FF9A2E", "#FFF3A8", "#FF5C7A" };
+        renkler.arraySize = kodlar.Length;
+        for (int i = 0; i < kodlar.Length; i++) renkler.GetArrayElementAtIndex(i).colorValue = Renk(kodlar[i]);
+        so.FindProperty("sayi").intValue = sayi;
+        so.FindProperty("uzaklik").floatValue = uzaklik;
+        so.FindProperty("boy").floatValue = boy;
+        so.FindProperty("sira").intValue = sira;
+        so.ApplyModifiedPropertiesWithoutUndo();
+        return patlama;
+    }
+
+    // Kar. Dünyada: arka plandaki gökyüzü rengini (#5566C4, pencere ve garaj kapısının dışı) bulup oradan maske yapar;
+    // taneler sadece o gökyüzünde görünür, arka planın hemen önünde, her şeyin arkasında çizilir.
+    private static void KarKoy(string arkaPlanYolu, string maskeAdi, Vector2 yer, Vector2 boyut, int arkaPlanSirasi)
+    {
+        Rect gok = KarMaskesiYaz(arkaPlanYolu, maskeAdi); // gökyüzünün kapladığı alan, 0-1 arası
+        if (gok.width <= 0f) return;
+        Sprite maskeResmi = SpriteBul(maskeAdi);
+        var maske = new GameObject("KarMaskesi").AddComponent<SpriteMask>();
+        maske.sprite = maskeResmi;
+        maske.alphaCutoff = 0.5f;
+        maske.transform.position = yer;
+        maske.transform.localScale = new Vector3(boyut.x / maskeResmi.bounds.size.x, boyut.y / maskeResmi.bounds.size.y, 1f);
+
+        Vector2 alan = Vector2.Scale(gok.size, boyut) + Vector2.one * 0.4f;
+        Vector2 orta = yer - boyut / 2f + Vector2.Scale(gok.center, boyut);
+        var kar = new GameObject("Kar").AddComponent<KarYagisi>();
+        kar.transform.position = new Vector3(orta.x, orta.y, -0.05f); // aynı sıradaki arka planın önünde
+        KarAyarla(kar, alan, Mathf.Clamp(Mathf.RoundToInt(alan.x * alan.y * 5f), 12, 90), 0.05f, 0.13f, 0.55f, arkaPlanSirasi, true);
+    }
+
+    private static void KarAyarla(KarYagisi kar, Vector2 alan, int sayi, float enKucuk, float enBuyuk, float hiz, int sira, bool maskeIcinde)
+    {
+        Bagla(kar, "tane", daire);
+        var so = new SerializedObject(kar);
+        so.FindProperty("alan").vector2Value = alan;
+        so.FindProperty("sayi").intValue = sayi;
+        so.FindProperty("enKucuk").floatValue = enKucuk;
+        so.FindProperty("enBuyuk").floatValue = enBuyuk;
+        so.FindProperty("hiz").floatValue = hiz;
+        so.FindProperty("sira").intValue = sira;
+        so.FindProperty("maskeIcinde").boolValue = maskeIcinde;
+        so.ApplyModifiedPropertiesWithoutUndo();
+    }
+
+    // Gökyüzü rengindeki pikseller dolu, gerisi boş; en fazla 480 piksel enli küçük resim. Gökyüzünün kapladığı alanı döner.
+    private static Rect KarMaskesiYaz(string arkaPlanYolu, string maskeAdi)
+    {
+        var kaynak = new Texture2D(2, 2);
+        kaynak.LoadImage(File.ReadAllBytes(arkaPlanYolu));
+        Color32[] p = kaynak.GetPixels32();
+        int en = kaynak.width, boy = kaynak.height;
+        int k = Mathf.Max(1, en / 480); // bir maske pikseli = k x k arka plan pikseli
+        int men = en / k, mboy = boy / k;
+        var m = new Color32[men * mboy];
+        int sol = men, sag = -1, alt = mboy, ust = -1;
+        for (int my = 0; my < mboy; my++)
+            for (int mx = 0; mx < men; mx++)
+            {
+                int gokSayisi = 0;
+                for (int y = my * k; y < my * k + k; y++)
+                    for (int x = mx * k; x < mx * k + k; x++)
+                    {
+                        Color32 c = p[y * en + x];
+                        if (Mathf.Abs(c.r - 0x55) + Mathf.Abs(c.g - 0x66) + Mathf.Abs(c.b - 0xC4) < 40) gokSayisi++;
+                    }
+                byte a = (byte)(255 * gokSayisi / (k * k));
+                m[my * men + mx] = new Color32(255, 255, 255, a);
+                if (a < 128) continue;
+                sol = Mathf.Min(sol, mx); sag = Mathf.Max(sag, mx);
+                alt = Mathf.Min(alt, my); ust = Mathf.Max(ust, my);
+            }
+        Object.DestroyImmediate(kaynak);
+        if (sag < 0) { Debug.LogWarning("Kar: gökyüzü bulunamadı: " + arkaPlanYolu); return Rect.zero; }
+
+        var maske = new Texture2D(men, mboy, TextureFormat.RGBA32, false);
+        maske.SetPixels32(m);
+        string yol = SpriteKlasoru + maskeAdi + ".png";
+        File.WriteAllBytes(yol, maske.EncodeToPNG());
+        Object.DestroyImmediate(maske);
+        AssetDatabase.ImportAsset(yol);
+        return Rect.MinMaxRect(sol / (float)men, alt / (float)mboy, (sag + 1f) / men, (ust + 1f) / mboy);
     }
 
     // --- Yazı malzemeleri ---
